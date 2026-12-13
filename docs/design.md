@@ -1,0 +1,93 @@
+# Design direction
+
+Status: proposal · Owner: Olivier · Date: 2026-12-13
+Related: [architecture](architecture.md), [plan](plan.md)
+
+## 1. Character
+
+Lyra is a quiet tool for a church service. The operator is a volunteer, often under time pressure, often in a dim room.
+The design must be calm, clear and warm. Nothing blinks, nothing moves without a reason.
+
+Three words: **calm, natural, legible**.
+
+## 2. Sources
+
+- The church site (menschenfischer.ch) uses a sea green (`#00A88E`), white, light grey, and a large underwater photo with a school of fish in deep blue. Its font is Roboto.
+- The name "Menschenfischer" (fishers of men) points to water, lake, net, shore.
+- The songs speak of light, water, shepherd, morning.
+- The lyre gives the app its name.
+
+Result: a palette from a lake shore. Deep water, sea green, sand, reed, stone, morning light.
+
+## 3. Colour (first proposal, to tune in milestone 2)
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `surface.base` | `#F7F4EE` (sand white) | `#12191C` (night water) | Window background |
+| `surface.raised` | `#FFFFFF` | `#1A2428` | Panels, cards, editor |
+| `surface.sunken` | `#EEE9DF` | `#0D1316` | Lists, wells |
+| `line.soft` | `#DDD6C8` | `#2A373C` | Borders, dividers |
+| `text.strong` | `#1E2A2E` | `#ECE7DC` | Titles, song text |
+| `text.normal` | `#3D4B50` | `#C3C9C6` | Body |
+| `text.quiet` | `#7A857F` | `#8A9794` | Hints, meta |
+| `accent.base` | `#1F7A6C` (lake green) | `#4DB8A4` | Primary action, selection, live state |
+| `accent.soft` | `#DCEDE8` | `#1C3A36` | Selected row, hover |
+| `warm.base` | `#B98A4A` (reed) | `#D6A965` | Number highlight, anchor marks |
+| `danger.base` | `#A9483A` (clay) | `#D9786A` | Delete, errors |
+
+Rules:
+
+- The church green is the base of the accent, but darker and less loud, so that it works on large areas.
+- One accent only. The warm tone is for small marks.
+- Text contrast is 4.5:1 or more in both modes. A test checks the token pairs.
+- No pure black and no pure white in the app. The presentation can use both.
+
+## 4. Type
+
+- UI: one humanist sans with good German and English coverage, embedded in the EXE. Candidates: Source Sans 3, Inter, IBM Plex Sans.
+- Song titles and the presentation title: a calm serif as an option. Candidates: Source Serif 4, Literata.
+- Song text in the presentation: the sans, medium weight, large line height (about 1.35). The theme can select another font.
+- Song numbers: tabular figures, so that a list of numbers lines up.
+- All fonts have an open licence (OFL) and go into the EXE.
+
+## 5. Layout of the app
+
+One window, three zones. No tabs for the main tasks.
+
+```
++------------------------------------------------------------------+
+|  [ Search: number or text ............ ]        Lists  Themes  ⚙ |
++----------------------+-------------------------+-----------------+
+|  Results / all songs |  Song (preview or edit) |  Live           |
+|  12   Title          |                         |  [projector     |
+|  13   Title          |  Title                  |   preview]      |
+|  14   Title   ●live  |  text …                 |  Anchors 1 2 3  |
+|                      |                         |  ◀ prev  next ▶ |
++----------------------+-------------------------+-----------------+
+```
+
+- The search field has the focus at start. Number + Enter shows a song. This path needs zero mouse moves.
+- The live zone is always visible while a song is on show. It shows exactly what the projector shows.
+- Editor, themes and settings open in the middle zone or as a side sheet. No pile of dialogs.
+- Spacing on a 4 px grid, generous. Corners 6 px. Borders thin. Shadows almost none.
+- Motion: 150 to 250 ms, ease out. Scroll in the presentation is the only larger motion.
+- Each action has a key. A small key hint shows next to the action.
+
+## 6. Presentation themes
+
+- A theme has a light and a dark colour set. The operator selects the mode for the presentation, independent of the app mode.
+- Built-in themes (names to settle): "Night" (warm white on deep blue-black), "Paper" (dark ink on warm white), "Lake" (soft light text on deep green-blue).
+- Unsung text shows smaller, italic, in `text.quiet` of the theme.
+- A refrain shows with a thin accent line at the left and a small indent, or in bold. The theme selects which.
+- The title bar is optional (number and title, title only, none).
+- A song change uses a short cross-fade. The blank screen fades to the theme background, not to hard black, unless the theme says black.
+
+## 7. Homepage
+
+- One page, same tokens, same fonts, light and dark (follows the browser, with a switch), German and English.
+- Sections: what Lyra is, three screenshots (library, live control, projector), install in three steps, import of old data, version and download.
+- Screenshots come from the real app through headless rendering with the sample songs, in both modes and both languages.
+
+## 8. Icon
+
+A simple lyre mark with few lines, in lake green on sand white. It must read at 16 px. Drawn as SVG, exported to ICO in the build.

@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Web
+node_modules/
+dist/
+
+# Local and private
+private/
+.claude/worktrees/
+.claude/settings.local.json
+*.local.json
+
+# Real song data never goes in the repo. Samples live in samples/.
+current-data/
+/data/
+
+# OS
+Thumbs.db
+.DS_Store
