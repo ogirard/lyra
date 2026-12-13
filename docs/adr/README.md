@@ -24,3 +24,4 @@ Deciders: <names>
 | [0003](0003-song-markup-version-2.md) | Song markup version 2 | accepted |
 | [0004](0004-backup-zip-with-a-manifest.md) | Backup ZIP with a manifest | accepted |
 | [0005](0005-update-from-our-own-server.md) | Update from our own server | accepted |
+| [0006](0006-a-release-updates-the-pi-through-a-deploy-hook.md) | A release updates the Pi through a deploy hook | accepted |

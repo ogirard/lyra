@@ -129,3 +129,33 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "$GITHUB_REF_NAME" dist/Lyra.exe --clobber
+
+      # The deploy hook on the Pi runs `lyra update` (deploy/hook, docs/server-setup.md).
+      # The step fails when the hook fails or when the site does not show the new version.
+      - name: Update the Pi
+        if: github.event_name == 'release'
+        env:
+          TOKEN: ${{ secrets.DEPLOY_HOOK_TOKEN }}
+          VERSION: ${{ steps.tags.outputs.version }}
+          SITE: https://lyra.familiegirard.ch
+          APP: lyra
+        run: |
+          hook="$SITE/hooks/$APP"
+          auth="Authorization: Bearer $TOKEN"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "$auth" "$hook/update")
+            [ "$code" = 202 ] && break
+            [ "$code" = 409 ] || { echo "::error::The hook gave $code."; exit 1; }
+            sleep 10
+          done
+          for i in $(seq 1 90); do
+            sleep 5
+            status=$(curl -fsS -H "$auth" "$hook/status")
+            state=$(echo "$status" | jq -r .state)
+            [ "$state" = running ] || break
+          done
+          echo "$status" | jq -r .log
+          [ "$state" = done ] || { echo "::error::The update on the Pi ended with the state $state."; exit 1; }
+          live=$(curl -fsS "$SITE/api/info" | jq -r .version)
+          [ "$live" = "$VERSION" ] || { echo "::error::The site shows $live, not $VERSION."; exit 1; }
+          echo "The site shows $live."

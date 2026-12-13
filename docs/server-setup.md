@@ -7,6 +7,7 @@ This runbook sets up the Lyra web site on the Raspberry Pi `rasparis` (arm64, Do
 - DNS: `lyra.familiegirard.ch` is a CNAME to `fam-girard-fuchur.asuscomm.com`.
 - Caddy: the block `lyra.familiegirard.ch` in `/etc/caddy/Caddyfile` sends requests to `localhost:8090`. It shows a placeholder page when the container does not run.
 - The folder `~/lyra` holds `docker-compose.yml`. The command `/usr/local/bin/lyra` and the timer `lyra-update.timer` are installed.
+- The deploy hook `deploy-hook.service` runs. Caddy sends `/hooks/*` of the Lyra and the Blockwerk site to it.
 
 ## First setup
 
@@ -41,11 +42,51 @@ This runbook sets up the Lyra web site on the Raspberry Pi `rasparis` (arm64, Do
    curl -s https://lyra.familiegirard.ch/api/info
    ```
 
+## Deploy hook
+
+The release workflows of Lyra and Blockwerk update the Pi through a small service ([ADR 0006](adr/0006-a-release-updates-the-pi-through-a-deploy-hook.md)).
+
+| Item | Place |
+|---|---|
+| Source | `deploy/hook/deploy-hook.py`, installed to `/usr/local/lib/deploy-hook/` |
+| Service | `deploy-hook.service`, user `ogirard`, `127.0.0.1:9010` |
+| Tokens | `~/.config/deploy-hook/lyra.token` and `blockwerk.token` (mode 600), and the secret `DEPLOY_HOOK_TOKEN` in each repo |
+| Last run | `~/.local/state/deploy-hook/<app>.json` and `<app>.log` |
+| Service log | `journalctl -u deploy-hook` |
+
+Install or update the hook:
+
+1. Copy the files:
+
+   ```
+   scp deploy/hook/deploy-hook.py deploy/hook/deploy-hook.service rasparis:/tmp/
+   ```
+
+2. Install and start the service:
+
+   ```
+   ssh rasparis 'sudo install -D -m 755 /tmp/deploy-hook.py /usr/local/lib/deploy-hook/deploy-hook.py && sudo install -m 644 /tmp/deploy-hook.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now deploy-hook && sudo systemctl restart deploy-hook'
+   ```
+
+Make a new token for an app (here `lyra`). The commands never show the token:
+
+```
+tok=$(openssl rand -hex 32)
+printf %s "$tok" | ssh rasparis 'umask 077; mkdir -p ~/.config/deploy-hook; cat > ~/.config/deploy-hook/lyra.token'
+printf %s "$tok" | gh secret set DEPLOY_HOOK_TOKEN -R ogirard/lyra
+unset tok
+```
+
 ## Caddy block
 
 ```
 lyra.familiegirard.ch {
-    reverse_proxy localhost:8090
+    handle /hooks/* {
+        reverse_proxy localhost:9010
+    }
+    handle {
+        reverse_proxy localhost:8090
+    }
     handle_errors {
         header Content-Type "text/html; charset=utf-8"
         respond "<!doctype html>…Lyra · Bald hier. · Coming soon…" 503

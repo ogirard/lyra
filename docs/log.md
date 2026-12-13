@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-12-13 – A release updates the Pi
+
+- Added the deploy hook `deploy/hook/deploy-hook.py` with `deploy-hook.service`. It runs on the Pi, behind Caddy at `/hooks/*` of the Lyra and the Blockwerk site. ADR 0006.
+- `release.yml` has the step **Update the Pi**: it calls the hook with the secret `DEPLOY_HOOK_TOKEN`, waits for `lyra update` and checks the version in `/api/info`. Blockwerk has the same step (its ADR 0116).
+- `lyra update` now waits up to 30 seconds for the new container, so it prints the version and not "?".
+- Tested on the Pi: both hooks run the update, a wrong token gives 401, the step script finds 0.1.1 and fails for a wrong version.
+
 ## 2026-12-13 – Fix the homepage on a phone (0.1.1)
 
 - The install section was 691 px wide on a 375 px phone, so the browser showed the whole page small. Grid columns now use `minmax(0, 1fr)`, and the command and code blocks wrap.

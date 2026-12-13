@@ -38,13 +38,12 @@ This runbook makes a new version of Lyra. A release builds `Lyra.exe`, attaches 
    gh run watch
    ```
 
-4. Update the Pi (or wait for the nightly timer):
+4. The last step of the workflow, **Update the Pi**, calls the deploy hook on the Pi. It waits for `lyra update` and fails when `https://lyra.familiegirard.ch/api/info` does not show the new version.
+5. When that step fails, read its log on GitHub. Then update by hand:
 
    ```
    ssh rasparis lyra update
    ```
-
-5. Make sure that `https://lyra.familiegirard.ch/api/info` shows the new version.
 
 ## Test image
 

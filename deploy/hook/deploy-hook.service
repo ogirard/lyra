@@ -1,0 +1,14 @@
+[Unit]
+Description=Deploy hook for Lyra and Blockwerk (see docs/server-setup.md in the Lyra repo)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+User=ogirard
+ExecStart=/usr/bin/python3 /usr/local/lib/deploy-hook/deploy-hook.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

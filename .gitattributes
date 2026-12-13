@@ -8,3 +8,5 @@
 *.ttf binary
 *.otf binary
 deploy/lyra text eol=lf
+*.py text eol=lf
+deploy/hook/* text eol=lf

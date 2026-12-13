@@ -17,7 +17,14 @@ case "${1:-status}" in
     if [ "$before" != "$after" ] || [ -z "$(compose ps --quiet web)" ]; then
       compose up -d --remove-orphans
       docker image prune -f >/dev/null
-      echo "Lyra web: updated to $(curl -fsS http://127.0.0.1:8090/api/version || echo '?')."
+      # The new container needs a few seconds before it answers.
+      version='?'
+      for _ in $(seq 1 30); do
+        version="$(curl -fsS http://127.0.0.1:8090/api/version 2>/dev/null)" && break
+        version='?'
+        sleep 1
+      done
+      echo "Lyra web: updated to $version."
     else
       echo "Lyra web: no new image."
     fi
