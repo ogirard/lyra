@@ -128,6 +128,8 @@ public static class ScreenshotCommand
                 Pump();
                 Save(window, $"themes-{lang}-{mode}");
                 vm.Themes.CancelCommand.Execute(null);
+                Pump();
+                Save(window, $"themes-view-{lang}-{mode}");
 
                 // 5. Settings.
                 vm.Section = Section.Settings;

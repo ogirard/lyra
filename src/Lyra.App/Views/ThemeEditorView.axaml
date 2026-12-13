@@ -16,11 +16,12 @@
         <Button
           Grid.Column="1"
           Classes="swatch"
-          Background="{Binding Swatch}"
           Margin="8,0"
           Click="OnPickColor"
           ToolTip.Tip="{l:Tr themes.pickTip}"
-        />
+        >
+          <Ellipse Fill="{Binding Swatch}" />
+        </Button>
         <TextBox
           Grid.Column="2"
           Text="{Binding Hex}"

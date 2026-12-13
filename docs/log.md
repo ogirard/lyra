@@ -4,6 +4,8 @@ Newest entry first.
 
 ## 2026-12-13 – Theme edit mode, colour picker, picture per mode, window controls
 
+- The colour circles show their colour also in the view mode, at full strength and without a click. The colour is the content of the swatch button, so the disabled style does not hide it. The screenshots include `themes-view-*`.
+
 - The theme editor opens in a view mode. "Bearbeiten" opens the fields, "Speichern" writes the theme, "Abbrechen" drops the changes. The theme list waits during the edit. The auto-save is gone.
 - A click on a colour circle opens the Avalonia colour picker (package `Avalonia.Controls.ColorPicker`). "Übernehmen" sets the hex value. The hex box stays.
 - Each mode has its own background picture and opacity. They moved from `Theme` into `ThemeColors` (`light.backgroundImage`, `dark.backgroundImage`). The format stays at version 1, because there are no users yet.

@@ -314,18 +314,22 @@
     <Setter Property="Background" Value="{DynamicResource Lyra.DangerSoft}" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />
   </Style>
-  <!-- The round colour swatch of a theme colour. A click opens the colour picker. -->
+  <!-- The round colour swatch of a theme colour. The colour is the content, so it shows also
+       in the view mode, where the button is disabled. A click opens the colour picker. -->
   <Style Selector="Button.swatch">
     <Setter Property="Width" Value="24" />
     <Setter Property="Height" Value="24" />
     <Setter Property="MinWidth" Value="0" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
   </Style>
   <Style Selector="Button.swatch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{Binding $parent[Button].Background}" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.TextStrong}" />
   </Style>
   <Style Selector="Button.icon">
@@ -369,6 +373,10 @@
   <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Opacity" Value="0.45" />
     <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.swatch:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
   </Style>
 
   <!-- Navigation -->
