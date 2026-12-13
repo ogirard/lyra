@@ -6,4 +6,5 @@ public enum Section
     Lists,
     Themes,
     Settings,
+    Help,
 }

@@ -120,6 +120,12 @@ public static class ScreenshotCommand
                 Pump();
                 Save(window, $"settings-{lang}-{mode}");
 
+                // 6. Help, at the list of all keys.
+                vm.ShowHelp("keys");
+                Pump();
+                Save(window, $"help-{lang}-{mode}");
+                vm.Help.Show("start");
+
                 vm.Section = Section.Library;
                 host.Presentation.Clear();
                 window.Close();

@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        LiveView.AllKeysRequested += (_, _) => Vm?.ShowHelp("keys");
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
         AddHandler(KeyUpEvent, OnPreviewKeyUp, RoutingStrategies.Tunnel);
         Deactivated += (_, _) => KeyHints.Instance.Hide();
@@ -140,7 +141,7 @@ public partial class MainWindow : Window
         }
         if (e.Key == Key.F1)
         {
-            LiveView.ShowAllKeys();
+            vm.ShowHelp(null);
             e.Handled = true;
             return;
         }

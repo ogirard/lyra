@@ -1,0 +1,92 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:help="using:Lyra.Core.Help"
+  x:Class="Lyra.App.Views.HelpView"
+  x:DataType="vm:HelpViewModel"
+>
+  <UserControl.Styles>
+    <Style Selector="StackPanel#Body TextBlock.para">
+      <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeMd}" />
+      <Setter Property="LineHeight" Value="24" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+    <Style Selector="StackPanel#Body TextBlock.h3">
+      <Setter Property="Margin" Value="0,18,0,8" />
+    </Style>
+    <Style Selector="StackPanel#Body TextBlock.dot">
+      <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+      <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeMd}" />
+      <Setter Property="LineHeight" Value="24" />
+    </Style>
+    <Style Selector="StackPanel#Body Border.code">
+      <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceSunken}" />
+      <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="Margin" Value="0,0,0,12" />
+    </Style>
+    <Style Selector="StackPanel#Body Border.code > TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Lyra.MonoFont}" />
+      <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+    </Style>
+    <Style Selector="StackPanel#Body Grid.keyRow">
+      <Setter Property="Margin" Value="0,3" />
+    </Style>
+    <Style Selector="StackPanel#Body Grid.keyRow > TextBlock">
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+    </Style>
+    <Style Selector="StackPanel#Body HyperlinkButton">
+      <Setter Property="Padding" Value="0,3" />
+      <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+    </Style>
+    <Style Selector="ListBox.topics ListBoxItem">
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid ColumnDefinitions="260,*">
+    <!-- Topics with a filter -->
+    <Grid RowDefinitions="Auto,Auto,*" Margin="16,16,8,16">
+      <TextBlock Classes="label" Text="{l:Tr help.title}" Margin="4,0,0,10" />
+      <TextBox
+        Grid.Row="1"
+        x:Name="FilterBox"
+        Text="{Binding Filter}"
+        PlaceholderText="{l:Tr help.filter}"
+        Margin="0,0,0,10"
+      />
+      <ListBox
+        Grid.Row="2"
+        Classes="topics"
+        ItemsSource="{Binding Topics}"
+        SelectedItem="{Binding Selected}"
+        Background="Transparent"
+      >
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="help:HelpTopic">
+            <TextBlock Text="{Binding Title}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock
+        Grid.Row="2"
+        Classes="quiet"
+        Text="{l:Tr help.empty}"
+        Margin="4,0"
+        TextWrapping="Wrap"
+        IsVisible="{Binding HasNoTopics}"
+      />
+    </Grid>
+
+    <!-- The open topic -->
+    <ScrollViewer Grid.Column="1" x:Name="Article" Padding="32,24,32,32">
+      <StackPanel x:Name="Body" MaxWidth="720" HorizontalAlignment="Left" />
+    </ScrollViewer>
+  </Grid>
+</UserControl>

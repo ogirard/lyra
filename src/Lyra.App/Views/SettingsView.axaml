@@ -203,6 +203,11 @@
           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
             <TextBlock Text="{Binding Version}" VerticalAlignment="Center" />
             <Button Content="{l:Tr settings.showLog}" Classes="subtle" Click="OnShowLog" />
+            <HyperlinkButton
+              Content="{l:Tr settings.sourceCode}"
+              NavigateUri="https://github.com/ogirard/lyra"
+              VerticalAlignment="Center"
+            />
           </StackPanel>
         </Grid>
       </StackPanel>

@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-13 – Help page and GitHub links
+
+- The app has a help page: the button "?" next to the settings, or F1. Topics at the left with a filter, the open topic at the right. The texts are in `src/Lyra.App/Help/de.md` and `en.md`, read by `HelpDocument` in `Lyra.Core`.
+- The list of all keys moved from the flyout in the live zone to the help topic "keys". The button "All keys" opens it.
+- The repo can be public: no secrets and no protected song texts in the history. The homepage footer, the settings and the help topic "About Lyra" link to the source code on GitHub.
+
 ## 2026-12-13 – Logo and title bar (0.4.0)
 
 - A new logo: a lyre in teal with a gold crossbar, made with Nano Banana. The pictures are in `design/logo`. `dotnet run --project src/Lyra.Tools -- icon` makes the Windows icon, the favicon and the logo files from them. App and homepage show the light or dark logo for the mode.

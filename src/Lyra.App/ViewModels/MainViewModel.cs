@@ -25,6 +25,14 @@ public sealed partial class MainViewModel : ObservableObject
         Themes = new ThemesViewModel(host, ShowToast);
         Settings = new SettingsViewModel(host, ShowToast);
         Update = new UpdateViewModel(updates);
+        Help = new HelpViewModel(() =>
+            new Dictionary<string, string>
+            {
+                ["next"] = Live.NextKey,
+                ["previous"] = Live.PreviousKey,
+                ["version"] = host.Version,
+            }
+        );
         Lists.SongSelected += (_, song) =>
         {
             if (Section == Section.Lists && Editor is null)
@@ -58,6 +66,8 @@ public sealed partial class MainViewModel : ObservableObject
     public ListsViewModel Lists { get; }
     public ThemesViewModel Themes { get; }
     public SettingsViewModel Settings { get; }
+
+    public HelpViewModel Help { get; }
     public UpdateViewModel Update { get; }
 
     public ObservableCollection<SongItem> Results { get; } = [];
@@ -84,6 +94,7 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsLists => Section == Section.Lists;
     public bool IsThemes => Section == Section.Themes;
     public bool IsSettings => Section == Section.Settings;
+    public bool IsHelp => Section == Section.Help;
     public bool ShowSongPane => (IsLibrary || IsLists) && Editor is null;
     public bool IsEditing => Editor is not null && (IsLibrary || IsLists);
     public bool HasDetail => Detail is not null;
@@ -95,6 +106,13 @@ public sealed partial class MainViewModel : ObservableObject
         Query.Trim().Length == 0
             ? Loc.F("library.count.all", Results.Count)
             : Loc.F("library.count.found", Results.Count);
+
+    /// <summary>Opens the help at a topic (F1, "All keys"). Null keeps the last topic.</summary>
+    public void ShowHelp(string? topic)
+    {
+        Help.Show(topic);
+        Section = Section.Help;
+    }
 
     public event EventHandler? FocusSearchRequested;
 
@@ -119,6 +137,10 @@ public sealed partial class MainViewModel : ObservableObject
         {
             Settings.Load();
         }
+        if (value == Section.Help && Help.Selected is null)
+        {
+            Help.Show(null);
+        }
         NotifySection();
     }
 
@@ -128,6 +150,7 @@ public sealed partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(IsLists));
         OnPropertyChanged(nameof(IsThemes));
         OnPropertyChanged(nameof(IsSettings));
+        OnPropertyChanged(nameof(IsHelp));
         OnPropertyChanged(nameof(ShowSongPane));
         OnPropertyChanged(nameof(IsEditing));
     }

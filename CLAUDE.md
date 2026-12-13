@@ -55,6 +55,7 @@ The screenshot command needs the folder `C:\Users\Public\Documents\Lyra Demo` to
 - `Lyra.Core` has no UI dependency. Rules that a test can check live there.
 - Nullable on, warnings are errors, file-scoped namespaces, one public type for each file.
 - UI strings come from `lang/de.json` and `lang/en.json`. No literal UI text in code or markup.
+- The help texts are in `src/Lyra.App/Help/de.md` and `en.md` (format: `HelpDocument` in `Lyra.Core`). Both files have the same topic ids. A new feature gets a help paragraph.
 - Colours, type and spacing come from `design/tokens.json`. No literal colour in code or markup.
 - JSON fields are camelCase.
 

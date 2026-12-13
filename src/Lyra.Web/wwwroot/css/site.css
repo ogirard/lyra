@@ -151,6 +151,8 @@ footer {
 }
 .footer-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 10px; text-align: center; }
 footer .dot { opacity: 0.5; }
+footer a.gh { display: inline-flex; align-items: center; gap: 6px; color: inherit; }
+footer a.gh:hover { color: var(--lyra-accent-strong); }
 button.link {
   font: inherit; color: var(--lyra-accent-base); background: none; border: 0; padding: 0; cursor: pointer;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;

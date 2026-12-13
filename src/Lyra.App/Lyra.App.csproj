@@ -21,6 +21,7 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <EmbeddedResource Include="Lang\*.json" LogicalName="Lyra.Lang.%(Filename).json" />
+    <EmbeddedResource Include="Help\*.md" LogicalName="Lyra.Help.%(Filename).md" />
     <EmbeddedResource Include="..\..\samples\songs.json" LogicalName="Lyra.Samples.songs.json" />
   </ItemGroup>
   <ItemGroup>

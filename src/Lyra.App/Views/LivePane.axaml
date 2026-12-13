@@ -301,7 +301,7 @@
       </Grid>
     </StackPanel>
 
-    <!-- Key hint: hold Alt. The full list is in a flyout. -->
+    <!-- Key hint: hold Alt. The full list is in the help (F1). -->
     <Border Grid.Row="5" Classes="well" Padding="12,8">
       <Grid ColumnDefinitions="Auto,*,Auto">
         <c:KeyCaps Keys="Alt" />
@@ -315,6 +315,7 @@
         />
         <Button
           x:Name="AllKeysButton"
+          Click="OnAllKeys"
           Grid.Column="2"
           Classes="subtle"
           Padding="8,4"
@@ -324,79 +325,6 @@
             <TextBlock Classes="icon" Text="{StaticResource Icon.Keyboard}" FontSize="13" />
             <TextBlock Text="{l:Tr keys.all}" FontSize="12" />
           </StackPanel>
-          <Button.Flyout>
-            <Flyout Placement="TopEdgeAlignedRight">
-              <Grid
-                ColumnDefinitions="Auto,*"
-                RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
-                Margin="6"
-              >
-                <Grid.Styles>
-                  <Style Selector="c|KeyCaps">
-                    <Setter Property="Margin" Value="0,4,16,4" />
-                  </Style>
-                  <Style Selector="TextBlock.hint">
-                    <Setter Property="VerticalAlignment" Value="Center" />
-                  </Style>
-                </Grid.Styles>
-                <c:KeyCaps Grid.Row="0" Keys="Ctrl+F / /" />
-                <TextBlock Grid.Row="0" Grid.Column="1" Classes="hint" Text="{l:Tr keys.search}" />
-                <c:KeyCaps Grid.Row="1" Keys="123 + Enter" />
-                <TextBlock Grid.Row="1" Grid.Column="1" Classes="hint" Text="{l:Tr keys.show}" />
-                <c:KeyCaps Grid.Row="2" Keys="Ctrl+N" />
-                <TextBlock Grid.Row="2" Grid.Column="1" Classes="hint" Text="{l:Tr keys.newSong}" />
-                <c:KeyCaps Grid.Row="3" Keys="↑ / ↓" />
-                <TextBlock Grid.Row="3" Grid.Column="1" Classes="hint" Text="{l:Tr keys.lines}" />
-                <c:KeyCaps Grid.Row="4" Keys="Space / Shift+Space" />
-                <TextBlock Grid.Row="4" Grid.Column="1" Classes="hint" Text="{l:Tr keys.page}" />
-                <c:KeyCaps Grid.Row="5" Keys="Home / End" />
-                <TextBlock Grid.Row="5" Grid.Column="1" Classes="hint" Text="{l:Tr keys.topEnd}" />
-                <c:KeyCaps Grid.Row="6" Keys="1–9" />
-                <TextBlock Grid.Row="6" Grid.Column="1" Classes="hint" Text="{l:Tr keys.anchor}" />
-                <c:KeyCaps Grid.Row="7" Keys="Tab / Shift+Tab" />
-                <TextBlock
-                  Grid.Row="7"
-                  Grid.Column="1"
-                  Classes="hint"
-                  Text="{l:Tr keys.nextAnchor}"
-                />
-                <c:KeyCaps Grid.Row="8" Keys="{Binding NextKey}" />
-                <TextBlock
-                  Grid.Row="8"
-                  Grid.Column="1"
-                  Classes="hint"
-                  Text="{l:Tr keys.nextSong}"
-                />
-                <c:KeyCaps Grid.Row="9" Keys="{Binding PreviousKey}" />
-                <TextBlock
-                  Grid.Row="9"
-                  Grid.Column="1"
-                  Classes="hint"
-                  Text="{l:Tr keys.previousSong}"
-                />
-                <c:KeyCaps Grid.Row="10" Keys="B" />
-                <TextBlock Grid.Row="10" Grid.Column="1" Classes="hint" Text="{l:Tr keys.blank}" />
-                <c:KeyCaps Grid.Row="11" Keys="F5" />
-                <TextBlock Grid.Row="11" Grid.Column="1" Classes="hint" Text="{l:Tr keys.here}" />
-                <c:KeyCaps Grid.Row="12" Keys="Esc" />
-                <TextBlock Grid.Row="12" Grid.Column="1" Classes="hint" Text="{l:Tr keys.stop}" />
-                <c:KeyCaps Grid.Row="14" Keys="F1" />
-                <TextBlock
-                  Grid.Row="14"
-                  Grid.Column="1"
-                  Classes="hint"
-                  Text="{l:Tr keys.allKeys}"
-                />
-                <c:KeyCaps Grid.Row="13" Keys="Alt" />
-                <TextBlock
-                  Grid.Row="13"
-                  Grid.Column="1"
-                  Classes="hint"
-                  Text="{l:Tr keys.holdAltLong}"
-                />
-              </Grid>
-            </Flyout>
-          </Button.Flyout>
         </Button>
       </Grid>
     </Border>

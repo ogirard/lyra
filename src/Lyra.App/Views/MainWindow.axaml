@@ -129,6 +129,16 @@
           >
             <TextBlock Classes="icon" Text="{StaticResource Icon.Settings}" />
           </ToggleButton>
+          <ToggleButton
+            Classes="nav"
+            IsChecked="{Binding IsHelp, Mode=OneWay}"
+            Command="{Binding ShowSectionCommand}"
+            CommandParameter="{x:Static vm:Section.Help}"
+            ToolTip.Tip="{l:Tr nav.help}"
+            l:KeyHints.Keys="F1"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.Help}" />
+          </ToggleButton>
         </StackPanel>
         <!-- Window buttons. The roles give Windows the snap layouts on the maximize button. -->
         <StackPanel
@@ -248,6 +258,9 @@
         </Border>
         <Border Grid.Column="0" Grid.ColumnSpan="3" Classes="pane" IsVisible="{Binding IsSettings}">
           <v:SettingsView DataContext="{Binding Settings}" />
+        </Border>
+        <Border Grid.Column="0" Grid.ColumnSpan="3" Classes="pane" IsVisible="{Binding IsHelp}">
+          <v:HelpView DataContext="{Binding Help}" />
         </Border>
 
         <!-- Live -->

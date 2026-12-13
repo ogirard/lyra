@@ -1,0 +1,134 @@
+# Welcome {#start}
+Lyra shows song texts on the projector. The projector shows only the song, never a menu.
+
+The window has three areas:
+- At the left, the songs or the lists.
+- In the middle, the selected song, to read and to edit.
+- At the right, the live zone: it shows what is on the projector now.
+
+## How to start
+- Type the song number and press Enter. Lyra shows the song at once.
+- Jump to verse and refrain with the keys 1 to 9.
+- Press Esc when the song is done.
+
+[topic] show :: Show a song
+[topic] keys :: All keys
+
+# Show a song {#show}
+Type a number or a word of the song into the search at the top. Enter shows the first song of the list on the projector. You do not have to click the search first: just type.
+
+- Use ↑ and ↓ to select another song in the list.
+- "Show" in the song shows this song on the projector.
+- "Search titles only" searches only in the titles.
+
+[keys] Ctrl+F / / :: Search
+[keys] 123 + Enter :: Show the song with this number
+
+# Live zone and anchors {#live}
+The live zone at the right shows a preview of the projector. Below it are the anchors of the song, from top to bottom as in the text. The current anchor has a coloured bar.
+
+An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or press its number.
+
+- "Previous" and "Next" change to the song before or after in the list.
+- "Blank" hides the text. A second click shows it again.
+- "Light" and "Dark" change the mode of the projector.
+- "Stop" ends the presentation.
+- The mouse wheel over the preview scrolls the text on the projector.
+
+[keys] 1–9 :: Jump to an anchor
+[keys] Tab / Shift+Tab :: Next, previous anchor
+[keys] ↑ / ↓ :: One line
+[keys] Space / Shift+Space :: One page
+[keys] B :: Hide and show the text
+[keys] Esc :: End the presentation
+
+# Projector and full screen {#projector}
+Lyra opens the projector window on the second screen. Select another screen in the settings.
+
+- "Projector off" closes the projector window. The presentation continues in the live zone.
+- "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The song number shows quietly at the top left.
+- Esc leaves the full screen.
+
+[keys] F5 :: Full screen on this screen
+[keys] Esc :: Leave full screen
+
+# Lists {#lists}
+A list holds the songs for one service, in their order.
+
+- "New list" makes a list. Add songs with their number.
+- "Next" in the live zone shows the next song of the list.
+- "Shown today" collects all songs that you showed today. "Save as list" makes a list from them.
+- In a song, the menu ··· adds the song to a list.
+
+[keys] {next} :: Next song
+[keys] {previous} :: Previous song
+
+# Edit songs {#edit}
+"Edit" opens the editor. Ctrl+N makes a new song. The text is plain text with a few marks for the form. The buttons above the text set these marks for you.
+
+## Refrain
+Select the lines and click "Refrain":
+
+    <refrain>Hallelujah, hallelujah</refrain>
+
+## Aside
+An aside is text that is not sung, for example "2×" or a translation. The projector shows it smaller.
+
+    <aside>2×</aside>
+
+## Anchor
+"Anchor" puts a jump mark before the current line:
+
+    <anchor name="Verse 2" />
+
+## Bold, italic, indent
+
+    <b>bold</b>  <i>italic</i>
+
+"Try live" shows the current text on the projector without saving it. The remark at the bottom is only for you. The projector never shows it.
+
+[keys] Ctrl+N :: New song
+
+# Themes {#themes}
+A theme sets how a song looks on the projector: font, size, colours, title line and a background picture. Each theme has colours for the light and the dark mode.
+
+- One theme is the "Default". Songs without their own theme use it.
+- In the editor, you can select another theme for a song.
+
+# Data and backup {#data}
+Lyra keeps all songs, themes and lists in one folder. The settings show it as "Data folder".
+
+- A backup is a ZIP file with all data. "Back up now" makes one.
+- "Restore" replaces the current data with a backup. Before that, Lyra backs up the current data.
+- Lyra looks for updates at the start and asks you before it installs one.
+
+# All keys {#keys}
+Hold Alt: Lyra shows the keys at the buttons.
+
+## Search and show
+[keys] Ctrl+F / / :: Search
+[keys] 123 + Enter :: Show the song with this number
+[keys] Ctrl+N :: New song
+
+## During the presentation
+[keys] ↑ / ↓ :: One line
+[keys] Space / Shift+Space :: One page
+[keys] Home / End :: Start, end
+[keys] 1–9 :: Jump to an anchor
+[keys] Tab / Shift+Tab :: Next, previous anchor
+[keys] {next} :: Next song
+[keys] {previous} :: Previous song
+[keys] B :: Hide and show the text
+[keys] F5 :: Full screen on this screen
+[keys] Esc :: End the presentation, leave full screen
+
+## Everywhere
+[keys] Alt :: Hold: show the keys at the buttons
+[keys] F1 :: Show this help
+
+# About Lyra {#about}
+Lyra {version}. Lyra is free and open. The source code is on GitHub.
+
+[link] https://lyra.familiegirard.ch :: Lyra homepage
+[link] https://github.com/ogirard/lyra :: Source code on GitHub
+[link] https://github.com/ogirard/lyra/issues :: Report a problem or ask for a feature

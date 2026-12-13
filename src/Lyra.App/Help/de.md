@@ -1,0 +1,134 @@
+# Willkommen {#start}
+Lyra zeigt Liedtexte auf dem Beamer. Der Beamer zeigt nur das Lied, nie ein Menü.
+
+Das Fenster hat drei Bereiche:
+- Links die Lieder oder Listen.
+- In der Mitte das gewählte Lied, zum Lesen und Bearbeiten.
+- Rechts der Live-Bereich: Er zeigt, was gerade auf dem Beamer ist.
+
+## So startest Du
+- Tippe die Liednummer und drücke Enter. Lyra zeigt das Lied sofort.
+- Springe mit den Tasten 1 bis 9 zu Strophe und Refrain.
+- Drücke Esc, wenn das Lied fertig ist.
+
+[topic] show :: Ein Lied zeigen
+[topic] keys :: Alle Tasten
+
+# Ein Lied zeigen {#show}
+Tippe in die Suche oben eine Nummer oder ein Wort aus dem Lied. Enter zeigt das erste Lied der Liste auf dem Beamer. Du musst die Suche nicht zuerst anklicken: Tippe einfach los.
+
+- Mit ↑ und ↓ wählst Du ein anderes Lied in der Liste.
+- „Zeigen“ im Lied zeigt dieses Lied auf dem Beamer.
+- „Nur im Titel suchen“ sucht nur in den Titeln.
+
+[keys] Ctrl+F / / :: Suchen
+[keys] 123 + Enter :: Lied mit dieser Nummer zeigen
+
+# Live-Bereich und Anker {#live}
+Der Live-Bereich rechts zeigt eine Vorschau des Beamers. Darunter stehen die Anker des Lieds, von oben nach unten wie im Text. Der aktuelle Anker hat einen farbigen Balken.
+
+Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“. Klicke einen Anker an oder drücke seine Zahl.
+
+- „Vorheriges“ und „Nächstes“ wechseln zum Lied davor oder danach in der Liste.
+- „Leer“ blendet den Text aus. Ein zweiter Klick zeigt ihn wieder.
+- „Hell“ und „Dunkel“ wechseln den Modus des Beamers.
+- „Beenden“ beendet die Präsentation.
+- Das Mausrad über der Vorschau scrollt den Text auf dem Beamer.
+
+[keys] 1–9 :: Zum Anker springen
+[keys] Tab / Shift+Tab :: Nächster, voriger Anker
+[keys] ↑ / ↓ :: Eine Zeile
+[keys] Space / Shift+Space :: Eine Seite
+[keys] B :: Text aus- und einblenden
+[keys] Esc :: Präsentation beenden
+
+# Beamer und Vollbild {#projector}
+Lyra öffnet das Beamer-Fenster auf dem zweiten Bildschirm. In den Einstellungen wählst Du einen anderen Bildschirm.
+
+- „Beamer aus“ schliesst das Beamer-Fenster. Die Präsentation läuft im Live-Bereich weiter.
+- „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Oben links steht leise die Liednummer.
+- Esc verlässt das Vollbild.
+
+[keys] F5 :: Vollbild auf diesem Bildschirm
+[keys] Esc :: Vollbild verlassen
+
+# Listen {#lists}
+Eine Liste hält die Lieder für einen Gottesdienst in ihrer Reihenfolge.
+
+- „Neue Liste“ erstellt eine Liste. Füge Lieder mit ihrer Nummer hinzu.
+- „Nächstes“ im Live-Bereich zeigt das nächste Lied der Liste.
+- „Heute gezeigt“ sammelt alle Lieder, die Du heute gezeigt hast. „Als Liste speichern“ macht daraus eine Liste.
+- Im Lied fügt das Menü ··· das Lied zu einer Liste hinzu.
+
+[keys] {next} :: Nächstes Lied
+[keys] {previous} :: Voriges Lied
+
+# Lieder bearbeiten {#edit}
+„Bearbeiten“ öffnet den Editor. Ctrl+N erstellt ein neues Lied. Der Text ist einfacher Text mit wenigen Zeichen für die Form. Die Knöpfe über dem Text setzen diese Zeichen für Dich.
+
+## Refrain
+Markiere die Zeilen und klicke „Refrain“:
+
+    <refrain>Halleluja, Halleluja</refrain>
+
+## Hinweis
+Ein Hinweis ist Text, der nicht gesungen wird, zum Beispiel „2×“ oder eine Übersetzung. Der Beamer zeigt ihn kleiner.
+
+    <aside>2×</aside>
+
+## Anker
+„Anker“ setzt eine Sprungmarke vor die aktuelle Zeile:
+
+    <anchor name="Strophe 2" />
+
+## Fett, kursiv, einrücken
+
+    <b>fett</b>  <i>kursiv</i>
+
+„Live testen“ zeigt den aktuellen Stand auf dem Beamer, ohne zu speichern. Die Bemerkung unten ist nur für Dich. Der Beamer zeigt sie nie.
+
+[keys] Ctrl+N :: Neues Lied
+
+# Themes {#themes}
+Ein Theme legt fest, wie ein Lied auf dem Beamer aussieht: Schrift, Grösse, Farben, Titelzeile und ein Hintergrundbild. Jedes Theme hat Farben für den hellen und den dunklen Modus.
+
+- Ein Theme ist „Standard“. Lieder ohne eigenes Theme nutzen es.
+- Im Editor wählst Du für ein Lied ein anderes Theme.
+
+# Daten und Sicherung {#data}
+Lyra speichert alle Lieder, Themes und Listen in einem Ordner. Die Einstellungen zeigen ihn unter „Datenordner“.
+
+- Eine Sicherung ist eine ZIP-Datei mit allen Daten. „Jetzt sichern“ erstellt eine.
+- „Wiederherstellen“ ersetzt die aktuellen Daten durch eine Sicherung. Vorher sichert Lyra die aktuellen Daten.
+- Lyra sucht beim Start nach Updates und fragt Dich, bevor es eines installiert.
+
+# Alle Tasten {#keys}
+Halte Alt gedrückt: Lyra zeigt die Tasten direkt an den Knöpfen.
+
+## Suchen und zeigen
+[keys] Ctrl+F / / :: Suchen
+[keys] 123 + Enter :: Lied mit dieser Nummer zeigen
+[keys] Ctrl+N :: Neues Lied
+
+## Während der Präsentation
+[keys] ↑ / ↓ :: Eine Zeile
+[keys] Space / Shift+Space :: Eine Seite
+[keys] Home / End :: Anfang, Ende
+[keys] 1–9 :: Zum Anker springen
+[keys] Tab / Shift+Tab :: Nächster, voriger Anker
+[keys] {next} :: Nächstes Lied
+[keys] {previous} :: Voriges Lied
+[keys] B :: Text aus- und einblenden
+[keys] F5 :: Vollbild auf diesem Bildschirm
+[keys] Esc :: Präsentation beenden, Vollbild verlassen
+
+## Überall
+[keys] Alt :: Halten: Tasten an den Knöpfen zeigen
+[keys] F1 :: Diese Hilfe zeigen
+
+# Über Lyra {#about}
+Lyra {version}. Lyra ist frei und offen. Den Quellcode findest Du auf GitHub.
+
+[link] https://lyra.familiegirard.ch :: Homepage von Lyra
+[link] https://github.com/ogirard/lyra :: Quellcode auf GitHub
+[link] https://github.com/ogirard/lyra/issues :: Einen Fehler melden oder einen Wunsch anbringen
