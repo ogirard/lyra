@@ -74,4 +74,10 @@ public class DesignTokensTests
         }
         return 0.2126 * C(1) + 0.7152 * C(3) + 0.0722 * C(5);
     }
+
+    [Theory]
+    [InlineData("#FFFFFFD1", "#D1FFFFFF")]
+    [InlineData("#1A2428", "#1A2428")]
+    public void An_alpha_colour_gets_the_avalonia_order(string web, string axaml) =>
+        Assert.Equal(axaml, Lyra.Core.Design.DesignTokens.ToAxamlColor(web));
 }

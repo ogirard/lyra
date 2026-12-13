@@ -12,7 +12,7 @@ Newest entry first.
 - A song has a mark: a note icon with the number.
 - The editor uses AvaloniaEdit with syntax colours (ADR 0008). The buttons B, I and → are wider, so the italic I is visible. The remark is a text block of four lines.
 - Settings: language, app mode and projector mode are segmented switches. The homepage has the same switches for language and light/dark.
-- The main window uses Mica on Windows 11.
+- A soft background picture (light and dark, made with Nano Banana) lies behind the main window and the homepage. Panes and homepage cards are frosted glass. New tokens `surface-glass` and `surface-veil`. This replaces the Mica test.
 - The homepage no longer has the section "Die Tasten im Gottesdienst".
 - New screenshots.
 

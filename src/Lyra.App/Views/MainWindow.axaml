@@ -13,11 +13,11 @@
   MinWidth="1000"
   MinHeight="620"
   WindowStartupLocation="CenterScreen"
-  Classes="glass"
 >
   <Panel>
-    <!-- On Windows 11 the Mica material of the system shines through this layer a little. -->
-    <Border x:Name="Backdrop" Background="{DynamicResource Lyra.SurfaceBase}" />
+    <!-- A soft picture behind everything, calmed by a veil of the base colour. -->
+    <Border Background="{DynamicResource Lyra.Backdrop}" />
+    <Border Background="{DynamicResource Lyra.SurfaceVeil}" />
     <Grid RowDefinitions="Auto,Auto,*,Auto">
       <!-- Top bar -->
       <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="20,14,20,10">

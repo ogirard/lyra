@@ -23,6 +23,8 @@
   --lyra-surface-base: #F7F4EE;
   --lyra-surface-raised: #FFFFFF;
   --lyra-surface-sunken: #EEE9DF;
+  --lyra-surface-glass: #FFFFFFD1;
+  --lyra-surface-veil: #F7F4EE66;
   --lyra-surface-hover: #EFEAE0;
   --lyra-line-soft: #DDD6C8;
   --lyra-line-strong: #C5BCAA;
@@ -44,6 +46,8 @@
   --lyra-surface-base: #12191C;
   --lyra-surface-raised: #1A2428;
   --lyra-surface-sunken: #0D1316;
+  --lyra-surface-glass: #1A2428D1;
+  --lyra-surface-veil: #12191C59;
   --lyra-surface-hover: #222F34;
   --lyra-line-soft: #2A373C;
   --lyra-line-strong: #3A4A50;
@@ -65,6 +69,8 @@
   --lyra-surface-base: #12191C;
   --lyra-surface-raised: #1A2428;
   --lyra-surface-sunken: #0D1316;
+  --lyra-surface-glass: #1A2428D1;
+  --lyra-surface-veil: #12191C59;
   --lyra-surface-hover: #222F34;
   --lyra-line-soft: #2A373C;
   --lyra-line-strong: #3A4A50;

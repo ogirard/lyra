@@ -10,17 +10,29 @@
       </ResourceDictionary.MergedDictionaries>
       <FontFamily x:Key="Lyra.UiFont">fonts:Inter#Inter, $Default</FontFamily>
       <FontFamily x:Key="Lyra.MonoFont">Cascadia Mono, Consolas, Courier New, monospace</FontFamily>
+      <!-- The soft background picture of the main window (design/backgrounds). -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <ImageBrush
+            x:Key="Lyra.Backdrop"
+            Source="avares://Lyra/Assets/bg-light.jpg"
+            Stretch="UniformToFill"
+          />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <ImageBrush
+            x:Key="Lyra.Backdrop"
+            Source="avares://Lyra/Assets/bg-dark.jpg"
+            Stretch="UniformToFill"
+          />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
 
   <!-- Base -->
   <Style Selector="Window">
     <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceBase}" />
-  </Style>
-  <!-- The main window: Mica on Windows 11. The Backdrop border keeps most of the base colour. -->
-  <Style Selector="Window.glass">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="TransparencyLevelHint" Value="Mica, AcrylicBlur, None" />
   </Style>
   <Style Selector="Window">
     <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
@@ -83,8 +95,9 @@
   </Style>
 
   <!-- Panels -->
+  <!-- Panes are frosted glass: the background picture shines through a little. -->
   <Style Selector="Border.pane">
-    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceGlass}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Lg}" />

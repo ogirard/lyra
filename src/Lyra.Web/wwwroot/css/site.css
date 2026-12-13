@@ -5,6 +5,16 @@ html { color-scheme: light dark; scroll-behavior: smooth; }
 html[data-lang="de"] [lang="en"], html[data-lang="en"] [lang="de"] { display: none; }
 html[data-lang="de"] h1 [lang="de"], html[data-lang="en"] h1 [lang="en"] { display: inline; }
 
+/* The soft background picture (design/backgrounds), calmed by a veil of the base colour.
+   A fixed layer behind the page, because background-attachment: fixed fails on phones. */
+:root { --lyra-backdrop: url("../img/bg-light.jpg"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lyra-backdrop: url("../img/bg-dark.jpg"); } }
+:root[data-theme="dark"] { --lyra-backdrop: url("../img/bg-dark.jpg"); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(var(--lyra-surface-veil), var(--lyra-surface-veil)), var(--lyra-backdrop) center / cover no-repeat;
+}
+
 body {
   margin: 0;
   background: var(--lyra-surface-base);
@@ -82,7 +92,8 @@ main > section { padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px); max-wid
 
 .features .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--lyra-space-4); }
 .features article {
-  background: var(--lyra-surface-raised); border: 1px solid var(--lyra-line-soft);
+  background: var(--lyra-surface-glass); border: 1px solid var(--lyra-line-soft);
+  backdrop-filter: blur(14px);
   border-radius: var(--lyra-radius-xl); padding: var(--lyra-space-5);
 }
 .features article h3::before {

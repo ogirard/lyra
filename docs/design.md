@@ -75,7 +75,8 @@ One window, three zones. No tabs for the main tasks.
 - F1 opens the list of all keys.
 - A switch with two or three fixed options (language, app mode, projector mode) is a segmented switch: all options are visible, the chosen one is filled. The homepage uses the same form.
 - A song has a mark: a note icon and the number on a warm ground. Lists show the note small in front of the number.
-- On Windows 11 the main window uses the Mica material. The base colour covers it at 86 %, so it only shines through a little.
+- A soft picture lies behind the main window and the homepage (`design/backgrounds/bg-light.jpg`, `bg-dark.jpg`). A veil of the base colour (`surface-veil`) calms it. Panes and homepage cards are frosted glass (`surface-glass`), so the picture shines through a little.
+- A colour token with alpha uses the web form `#RRGGBBAA` in `tokens.json`. The generator writes `#AARRGGBB` for Avalonia.
 - A key cap has a border and a deeper bottom edge. A muted "+" separates the caps of a combination (`Ctrl` + `F`), a muted "/" separates alternatives.
 
 ## 6. Presentation themes

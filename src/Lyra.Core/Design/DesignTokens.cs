@@ -75,7 +75,7 @@ public sealed class DesignTokens
             sb.AppendLine($"    <ResourceDictionary x:Key=\"{variant}\">");
             foreach (var (name, light, dark) in Colors)
             {
-                var value = variant == "Light" ? light : dark;
+                var value = ToAxamlColor(variant == "Light" ? light : dark);
                 sb.AppendLine($"      <Color x:Key=\"Lyra.{Pascal(name)}.Color\">{value}</Color>");
                 sb.AppendLine(
                     $"      <SolidColorBrush x:Key=\"Lyra.{Pascal(name)}\" Color=\"{value}\" />"
@@ -159,4 +159,10 @@ public sealed class DesignTokens
         Block(":root[data-theme=\"dark\"]", c => c.Dark);
         return sb.ToString().Replace("\r\n", "\n");
     }
+
+    /// <summary>
+    /// The JSON uses the web form #RRGGBBAA for a colour with alpha. Avalonia reads #AARRGGBB.
+    /// </summary>
+    public static string ToAxamlColor(string value) =>
+        value.Length == 9 && value[0] == '#' ? "#" + value[7..9] + value[1..7] : value;
 }
