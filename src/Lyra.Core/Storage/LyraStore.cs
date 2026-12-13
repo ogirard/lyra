@@ -34,12 +34,8 @@ public sealed class LyraStore
         _appVersion = appVersion;
         _clock = clock;
         _songs = songs.Songs.ToList();
-        _themes = themes.Themes.ToList();
+        _themes = BuiltInThemes.AddMissing(themes.Themes);
         _lists = lists.Lists.ToList();
-        if (_themes.Count == 0)
-        {
-            _themes.AddRange(BuiltInThemes.All);
-        }
         _defaultThemeId =
             themes.DefaultThemeId is { } id && _themes.Any(t => t.Id == id) ? id : _themes[0].Id;
     }
@@ -180,7 +176,7 @@ public sealed class LyraStore
 
     private static void Initialize(DataFolder folder, string appVersion, SeedData seed)
     {
-        var themes = seed.Themes.Count > 0 ? seed.Themes : BuiltInThemes.All;
+        var themes = BuiltInThemes.AddMissing(seed.Themes);
         AtomicFile.WriteAllText(
             folder.SongsFile,
             LyraJson.Serialize(new SongsFile { Songs = seed.Songs })
@@ -265,7 +261,7 @@ public sealed class LyraStore
             _lists = data.Lists.ToList();
             if (!keepThemes && data.Themes.Count > 0)
             {
-                _themes = data.Themes.ToList();
+                _themes = BuiltInThemes.AddMissing(data.Themes);
                 _defaultThemeId = data.DefaultThemeId ?? _themes[0].Id;
             }
             WriteSongs();
@@ -337,12 +333,12 @@ public sealed class LyraStore
         }
     }
 
-    /// <summary>Removes a theme. The default theme cannot be removed. Songs with this theme use the default.</summary>
+    /// <summary>Removes a theme. The default theme and a built-in theme stay. Songs with this theme use the default.</summary>
     public bool DeleteTheme(Guid id)
     {
         lock (_gate)
         {
-            if (id == _defaultThemeId || _themes.Count <= 1)
+            if (id == _defaultThemeId || BuiltInThemes.Contains(id))
             {
                 return false;
             }

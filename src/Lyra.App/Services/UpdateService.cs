@@ -25,9 +25,10 @@ public sealed class UpdateService(AppHost host)
         }
     }
 
-    public async Task<UpdateOffer?> CheckAsync()
+    /// <summary>Asks the server for a newer version. A manual check ignores the setting.</summary>
+    public async Task<UpdateOffer?> CheckAsync(bool manual = false)
     {
-        if (IsDevBuild || !host.Settings.CheckForUpdates)
+        if (IsDevBuild || !(manual || host.Settings.CheckForUpdates))
         {
             return null;
         }

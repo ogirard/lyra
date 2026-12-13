@@ -1,11 +1,21 @@
 namespace Lyra.Core.Model;
 
-/// <summary>The themes of a new data folder.</summary>
+/// <summary>The three themes that each data folder has. The operator can change them but not delete them.</summary>
 public static class BuiltInThemes
 {
     public static readonly Guid NightId = new("0b6f6f3e-8c1d-4a52-9d0e-6a2d3c1f0a01");
     public static readonly Guid PaperId = new("0b6f6f3e-8c1d-4a52-9d0e-6a2d3c1f0a02");
     public static readonly Guid LakeId = new("0b6f6f3e-8c1d-4a52-9d0e-6a2d3c1f0a03");
+
+    public static bool Contains(Guid id) => id == NightId || id == PaperId || id == LakeId;
+
+    /// <summary>The given themes, then each built-in theme that is not among them.</summary>
+    public static List<Theme> AddMissing(IEnumerable<Theme> themes)
+    {
+        var result = themes.ToList();
+        result.AddRange(All.Where(b => result.All(t => t.Id != b.Id)));
+        return result;
+    }
 
     public static Theme Night =>
         new()

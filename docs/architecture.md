@@ -186,7 +186,7 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | Esc | Close the presentation (in "full screen here": leave full screen) |
 | F5 | Full screen on the screen of the main window, on/off |
 | Alt (hold 0.8 s) | Show the key caps on the visible buttons |
-| F1 | Open the help (the "All keys" button opens its topic "keys") |
+| F1 | Open the help (the topic "keys" lists the keyboard shortcuts) |
 | Ctrl+F or `/` | Focus the search field |
 | digits + Enter in the search field | Show the song with that number |
 

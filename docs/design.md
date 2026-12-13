@@ -71,7 +71,7 @@ One window, three zones. No tabs for the main tasks.
 - Editor, themes and settings open in the middle zone or as a side sheet. No pile of dialogs.
 - Spacing on a 4 px grid, generous. Corners 6 px. Borders thin. Shadows almost none.
 - Motion: 150 to 250 ms, ease out. Scroll in the presentation is the only larger motion.
-- Each action has a key. The key caps on the buttons show only while the user holds Alt for 0.8 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. The live zone shows "[Alt] hold: show the keys" and a flyout with all keys. ADR 0007.
+- Each action has a key. The key caps on the buttons show only while the user holds Alt for 0.8 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. ADR 0007. The live zone shows no key hint. The help topic "keys" lists the keyboard shortcuts.
 - F1 opens the help: a wiki-style page with topics at the left and a filter. The button "?" next to the settings opens it too. The list of all keys is the help topic "keys".
 - A switch with two or three fixed options (language, app mode, projector mode) is a segmented switch: all options are visible, the chosen one is filled. The homepage uses the same form.
 - A song has a mark: a note icon and the number on a warm ground. Lists show the note small in front of the number.
@@ -82,7 +82,7 @@ One window, three zones. No tabs for the main tasks.
 ## 6. Presentation themes
 
 - A theme has a light and a dark colour set. The operator selects the mode for the presentation, independent of the app mode.
-- Built-in themes (names to settle): "Night" (warm white on deep blue-black), "Paper" (dark ink on warm white), "Lake" (soft light text on deep green-blue).
+- Built-in themes "Nacht" (warm white on deep blue-black), "Papier" (dark ink on warm white) and "See" (soft light text on deep green-blue). Each data folder has them, also after a legacy import. The operator can change them but not delete them.
 - Unsung text shows smaller, italic, in `text.quiet` of the theme.
 - A refrain shows with a thin accent line at the left and a small indent, or in bold. The theme selects which.
 - The title bar is optional (number and title, title only, none).

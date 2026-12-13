@@ -132,10 +132,13 @@ public static class ScreenshotCommand
                 Pump();
                 Save(window, $"settings-{lang}-{mode}");
 
-                // 6. Help, at the list of all keys.
+                // 6. Help, at the keyboard shortcuts and at "about".
                 vm.ShowHelp("keys");
                 Pump();
                 Save(window, $"help-{lang}-{mode}");
+                vm.Help.Show("about");
+                Pump();
+                Save(window, $"about-{lang}-{mode}");
                 vm.Help.Show("start");
 
                 vm.Section = Section.Library;

@@ -8,7 +8,7 @@
   x:Class="Lyra.App.Views.LivePane"
   x:DataType="vm:LiveViewModel"
 >
-  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="16,14,16,14">
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16,14,16,14">
     <!-- Header -->
     <Grid ColumnDefinitions="Auto,*,Auto,Auto">
       <Border
@@ -275,20 +275,20 @@
         </Button>
       </Grid>
       <Grid ColumnDefinitions="*,12,*" IsVisible="{Binding HasNeighbors}">
-        <TextBlock Classes="quiet" FontSize="12" TextTrimming="CharacterEllipsis">
-          <Run Text="{l:Tr live.previous}" FontWeight="SemiBold" />
-          <Run Text="{Binding PreviousLabel}" />
-        </TextBlock>
+        <TextBlock
+          Classes="quiet"
+          FontSize="12"
+          TextTrimming="CharacterEllipsis"
+          Text="{Binding PreviousLabel}"
+        />
         <TextBlock
           Grid.Column="2"
           Classes="quiet"
           FontSize="12"
           TextAlignment="Right"
           TextTrimming="CharacterEllipsis"
-        >
-          <Run Text="{Binding NextLabel}" />
-          <Run Text="{l:Tr live.next}" FontWeight="SemiBold" />
-        </TextBlock>
+          Text="{Binding NextLabel}"
+        />
       </Grid>
       <Grid ColumnDefinitions="*,*,*">
         <Button
@@ -349,33 +349,5 @@
         </Button>
       </Grid>
     </StackPanel>
-
-    <!-- Key hint: hold Alt. The full list is in the help (F1). -->
-    <Border Grid.Row="5" Classes="well" Padding="12,8">
-      <Grid ColumnDefinitions="Auto,*,Auto">
-        <c:KeyCaps Keys="Alt" />
-        <TextBlock
-          Grid.Column="1"
-          Classes="quiet"
-          Text="{l:Tr keys.holdAlt}"
-          Margin="8,0"
-          VerticalAlignment="Center"
-          TextTrimming="CharacterEllipsis"
-        />
-        <Button
-          x:Name="AllKeysButton"
-          Click="OnAllKeys"
-          Grid.Column="2"
-          Classes="subtle"
-          Padding="8,4"
-          l:KeyHints.Keys="F1"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <TextBlock Classes="icon" Text="{StaticResource Icon.Keyboard}" FontSize="13" />
-            <TextBlock Text="{l:Tr keys.all}" FontSize="12" />
-          </StackPanel>
-        </Button>
-      </Grid>
-    </Border>
   </Grid>
 </UserControl>

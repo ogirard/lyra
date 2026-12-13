@@ -12,7 +12,7 @@ The window has three areas:
 - Press Esc when the song is done.
 
 [topic] show :: Show a song
-[topic] keys :: All keys
+[topic] keys :: Keyboard shortcuts
 
 # Show a song {#show}
 Type a number or a word of the song into the search at the top. Enter shows the first song of the list on the projector. You do not have to click the search first: just type.
@@ -29,7 +29,7 @@ The live zone at the right shows a preview of the projector. Below it are the an
 
 An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or press its number.
 
-- "Previous" and "Next" change to the song before or after in the list.
+- The arrows at the far left and the far right change to the song before or after in the list. The names of these songs are below them.
 - "Blank" hides the text. A second click shows it again.
 - "Light" and "Dark" change the mode of the projector.
 - "Stop" ends the presentation.
@@ -56,7 +56,7 @@ Lyra opens the projector window on the second screen. Select another screen in t
 A list holds the songs for one service, in their order.
 
 - "New list" makes a list. Add songs with their number.
-- "Next" in the live zone shows the next song of the list.
+- The arrow at the far right of the live zone shows the next song of the list.
 - "Shown today" collects all songs that you showed today. "Save as list" makes a list from them.
 - In a song, the menu ··· adds the song to a list.
 
@@ -131,7 +131,7 @@ Lyra keeps all songs, themes and lists in one folder. The settings show it as "D
 - "Restore" replaces the current data with a backup. Before that, Lyra backs up the current data.
 - Lyra looks for updates at the start and asks you before it installs one.
 
-# All keys {#keys}
+# Keyboard shortcuts {#keys}
 Hold Alt: Lyra shows the keys at the buttons.
 
 ## Search and show
@@ -157,7 +157,14 @@ Hold Alt: Lyra shows the keys at the buttons.
 [keys] F1 :: Show this help
 
 # About Lyra {#about}
-Lyra {version}. Lyra is free and open. The source code is on GitHub.
+"Check for updates" asks for a new version now. Lyra asks you before it installs one.
+
+## Who is behind Lyra
+- Olivier Girard: author, idea
+- Andreas Jost: co-author, idea
+- Claude Opus: implementation of the app, the web site and the updates. An AI model by Anthropic.
+
+Lyra is free and open. The source code is on GitHub.
 
 [link] https://lyra.familiegirard.ch :: Lyra homepage
 [link] https://github.com/ogirard/lyra :: Source code on GitHub

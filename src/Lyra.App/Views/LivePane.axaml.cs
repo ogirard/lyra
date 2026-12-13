@@ -1,17 +1,10 @@
 using Avalonia.Controls;
-using Avalonia.Input;
 using Lyra.App.ViewModels;
 
 namespace Lyra.App.Views;
 
 public partial class LivePane : UserControl
 {
-    /// <summary>The user asks for the list of all keys. The main window opens the help.</summary>
-    public event EventHandler? AllKeysRequested;
-
-    private void OnAllKeys(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
-        AllKeysRequested?.Invoke(this, EventArgs.Empty);
-
     public LivePane()
     {
         InitializeComponent();

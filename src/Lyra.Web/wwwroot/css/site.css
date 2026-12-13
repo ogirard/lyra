@@ -131,8 +131,9 @@ main > section { padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px); max-wid
 .command .chip { flex: none; }
 .command .chip { background: rgb(255 255 255 / 0.12); color: var(--lyra-surface-base); }
 .note { color: var(--lyra-text-quiet); font-size: 15px; }
+.asides { align-self: start; display: grid; gap: var(--lyra-space-5); }
 .aside {
-  align-self: start; background: var(--lyra-surface-sunken); border-radius: var(--lyra-radius-xl);
+  background: var(--lyra-surface-sunken); border-radius: var(--lyra-radius-xl);
   padding: var(--lyra-space-5);
 }
 .aside p { font-size: 15px; }

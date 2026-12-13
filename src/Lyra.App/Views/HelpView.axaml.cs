@@ -1,8 +1,11 @@
 using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
+using Avalonia.Data.Converters;
 using Avalonia.Layout;
 using Lyra.App.Controls;
+using Lyra.App.Services;
 using Lyra.App.ViewModels;
 using Lyra.Core.Help;
 
@@ -57,10 +60,62 @@ public partial class HelpView : UserControl
                 Margin = new Thickness(0, 0, 0, 16),
             }
         );
+        if (topic.Id == "about")
+        {
+            Body.Children.Add(VersionCard(_vm));
+        }
         foreach (var block in topic.Blocks)
         {
             Body.Children.Add(Make(block));
         }
+    }
+
+    private static Border VersionCard(HelpViewModel vm)
+    {
+        var grid = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("*,Auto"),
+            RowDefinitions = new RowDefinitions("Auto,Auto"),
+            DataContext = vm.Update,
+        };
+        grid.Children.Add(
+            new TextBlock
+            {
+                Classes = { "h1" },
+                Text = Loc.F("about.version", vm.Version),
+                VerticalAlignment = VerticalAlignment.Center,
+            }
+        );
+        var check = new Button
+        {
+            Classes = { "primary" },
+            Content = Loc.T("update.check"),
+            VerticalAlignment = VerticalAlignment.Center,
+            [!Button.CommandProperty] = new Binding(nameof(UpdateViewModel.CheckCommand)),
+        };
+        Grid.SetColumn(check, 1);
+        grid.Children.Add(check);
+        var result = new TextBlock
+        {
+            Classes = { "quiet" },
+            Margin = new Thickness(0, 8, 0, 0),
+            TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+            [!TextBlock.TextProperty] = new Binding(nameof(UpdateViewModel.CheckResult)),
+            [!IsVisibleProperty] = new Binding(nameof(UpdateViewModel.CheckResult))
+            {
+                Converter = StringConverters.IsNotNullOrEmpty,
+            },
+        };
+        Grid.SetRow(result, 1);
+        Grid.SetColumnSpan(result, 2);
+        grid.Children.Add(result);
+        return new Border
+        {
+            Classes = { "well" },
+            Padding = new Thickness(20, 16),
+            Margin = new Thickness(0, 0, 0, 20),
+            Child = grid,
+        };
     }
 
     private Control Make(HelpBlock block) =>

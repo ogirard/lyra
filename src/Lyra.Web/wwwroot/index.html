@@ -134,12 +134,18 @@
           <p><span lang="de">Lyra findet den zweiten Bildschirm selbst. Beim ersten Start sind zwölf Beispiellieder da.</span><span lang="en">Lyra finds the second screen itself. At the first start, twelve sample songs are there.</span></p>
         </li>
       </ol>
-      <div class="aside">
-        <h3><span lang="de">Daten aus dem alten Lyra übernehmen</span><span lang="en">Take over the data of the old Lyra</span></h3>
-        <p><span lang="de">Für die IT: Gib den Ordner mit lyrasongs.xml an. Zuerst nur prüfen, dann importieren.</span><span lang="en">For IT: give the folder with lyrasongs.xml. Check first, then import.</span></p>
-        <pre><code>&amp; "$env:LOCALAPPDATA\Programs\Lyra\Lyra.exe" import-legacy "C:\Lyra\data" --dry-run
+      <div class="asides">
+        <div class="aside">
+          <h3><span lang="de">Ohne PowerShell</span><span lang="en">Without PowerShell</span></h3>
+          <p><span lang="de">Lade die EXE herunter, lege sie in einen Ordner und starte sie. Lyra braucht keine Installation.</span><span lang="en">Download the EXE, put it in a folder and start it. Lyra needs no installation.</span></p>
+          <p><a id="download" href="/download/Lyra.exe"><span lang="de">Lyra.exe herunterladen</span><span lang="en">Download Lyra.exe</span></a></p>
+        </div>
+        <div class="aside">
+          <h3><span lang="de">Daten aus dem alten Lyra übernehmen</span><span lang="en">Take over the data of the old Lyra</span></h3>
+          <p><span lang="de">Für die IT: Gib den Ordner mit lyrasongs.xml an. Zuerst nur prüfen, dann importieren.</span><span lang="en">For IT: give the folder with lyrasongs.xml. Check first, then import.</span></p>
+          <pre><code>&amp; "$env:LOCALAPPDATA\Programs\Lyra\Lyra.exe" import-legacy "C:\Lyra\data" --dry-run
 &amp; "$env:LOCALAPPDATA\Programs\Lyra\Lyra.exe" import-legacy "C:\Lyra\data"</code></pre>
-        <p class="note"><a id="download" href="/download/Lyra.exe"><span lang="de">Oder Lyra.exe direkt herunterladen</span><span lang="en">Or download Lyra.exe directly</span></a></p>
+        </div>
       </div>
     </section>
 

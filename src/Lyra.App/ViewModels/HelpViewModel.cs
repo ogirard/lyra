@@ -12,9 +12,15 @@ public sealed partial class HelpViewModel : ObservableObject
     private readonly Func<IReadOnlyDictionary<string, string>> _variables;
     private IReadOnlyList<HelpTopic> _all = [];
 
-    public HelpViewModel(Func<IReadOnlyDictionary<string, string>> variables)
+    public HelpViewModel(
+        Func<IReadOnlyDictionary<string, string>> variables,
+        UpdateViewModel update,
+        string version
+    )
     {
         _variables = variables;
+        Update = update;
+        Version = version;
         Loc.Instance.LanguageChanged += (_, _) =>
         {
             if (_all.Count > 0)
@@ -23,6 +29,11 @@ public sealed partial class HelpViewModel : ObservableObject
             }
         };
     }
+
+    /// <summary>The topic "about" shows the version and a button for a manual update check.</summary>
+    public UpdateViewModel Update { get; }
+
+    public string Version { get; }
 
     public ObservableCollection<HelpTopic> Topics { get; } = [];
 

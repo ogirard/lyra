@@ -124,7 +124,7 @@ public sealed partial class ThemesViewModel : ObservableObject
     public partial Song? PreviewSong { get; set; }
 
     public bool IsDefault => Selected?.Id == _host.Store.DefaultThemeId;
-    public bool CanDelete => Selected is not null && !IsDefault && Themes.Count > 1;
+    public bool CanDelete => Selected is { } t && !IsDefault && !BuiltInThemes.Contains(t.Id);
     public bool HasImage => BackgroundImage.Length > 0;
 
     public void Reload()

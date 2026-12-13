@@ -25,13 +25,15 @@ public sealed partial class MainViewModel : ObservableObject
         Themes = new ThemesViewModel(host, ShowToast);
         Settings = new SettingsViewModel(host, ShowToast);
         Update = new UpdateViewModel(updates);
-        Help = new HelpViewModel(() =>
-            new Dictionary<string, string>
-            {
-                ["next"] = Live.NextKey,
-                ["previous"] = Live.PreviousKey,
-                ["version"] = host.Version,
-            }
+        Help = new HelpViewModel(
+            () =>
+                new Dictionary<string, string>
+                {
+                    ["next"] = Live.NextKey,
+                    ["previous"] = Live.PreviousKey,
+                },
+            Update,
+            host.Version
         );
         Lists.SongSelected += (_, song) =>
         {

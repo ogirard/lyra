@@ -46,8 +46,31 @@ public sealed partial class UpdateViewModel(UpdateService service) : ObservableO
         IsVisible = true;
     }
 
+    /// <summary>The result of the last manual check, for the help topic "about".</summary>
+    [ObservableProperty]
+    public partial string CheckResult { get; private set; } = "";
+
     [RelayCommand]
     private void Later() => IsVisible = false;
+
+    [RelayCommand]
+    private async Task Check()
+    {
+        if (UpdateService.IsDevBuild)
+        {
+            CheckResult = Loc.T("update.devBuild");
+            return;
+        }
+        CheckResult = Loc.T("update.checking");
+        var offer = await service.CheckAsync(manual: true);
+        if (offer is null)
+        {
+            CheckResult = Loc.T("update.none");
+            return;
+        }
+        ShowOffer(offer);
+        CheckResult = Loc.F("update.found", offer.Version);
+    }
 
     [RelayCommand]
     private async Task UpdateNow()

@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-13 – About, shortcuts, built-in themes
+
+- The help topic "keys" is now "Tastenkürzel" / "Keyboard shortcuts". The live zone shows no Alt hint and no "All keys" button. F1 opens the help.
+- The live zone shows only the names of the previous and the next song, without "Vorheriges" and "Nächstes".
+- The help topic "about" shows the version large and a button "Nach Updates suchen". A manual check ignores the setting "check at start". The topic names the authors, as the site does.
+- The three built-in themes "Nacht", "Papier" and "See" are always there: at the start, after a legacy import and after a restore. The operator cannot delete them.
+- Site: the direct download of Lyra.exe has its own box "Ohne PowerShell".
+
 ## 2026-12-13 – Live controls, title bar clicks, tag proposals
 
 - The search and the navigation in the title bar take clicks and show hover again. They have the window role "User" (ADR 0009).

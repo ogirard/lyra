@@ -78,11 +78,29 @@ public class StoreTests
     {
         using var dir = new TempDir();
         var store = LyraStore.Open(dir.Path, "1.0.0");
-        var song = store.SaveSong(Song.Create(1, "A") with { ThemeId = BuiltInThemes.PaperId });
+        var own = store.SaveTheme(BuiltInThemes.Paper with { Id = Guid.NewGuid(), Name = "Own" });
+        var song = store.SaveSong(Song.Create(1, "A") with { ThemeId = own.Id });
         Assert.False(store.DeleteTheme(store.DefaultThemeId));
-        Assert.True(store.DeleteTheme(BuiltInThemes.PaperId));
+        Assert.False(store.DeleteTheme(BuiltInThemes.PaperId));
+        Assert.True(store.DeleteTheme(own.Id));
         Assert.Null(store.FindSong(song.Id)!.ThemeId);
         Assert.Equal(store.DefaultTheme, store.ThemeFor(store.FindSong(song.Id)));
+    }
+
+    [Fact]
+    public void Built_in_themes_stay_after_a_replace_and_a_reload()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        var legacy = BuiltInThemes.Night with { Id = Guid.NewGuid(), Name = "Legacy" };
+        store.ReplaceAll(new SeedData { Themes = [legacy], DefaultThemeId = legacy.Id });
+
+        var again = LyraStore.Open(dir.Path, "1.0.0");
+        Assert.Equal(legacy.Id, again.DefaultThemeId);
+        Assert.Equal(
+            ["Legacy", "Nacht", "Papier", "See"],
+            again.Themes.Select(t => t.Name).ToArray()
+        );
     }
 
     [Fact]

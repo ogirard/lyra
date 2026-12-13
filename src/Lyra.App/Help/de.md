@@ -12,7 +12,7 @@ Das Fenster hat drei Bereiche:
 - Drücke Esc, wenn das Lied fertig ist.
 
 [topic] show :: Ein Lied zeigen
-[topic] keys :: Alle Tasten
+[topic] keys :: Tastenkürzel
 
 # Ein Lied zeigen {#show}
 Tippe in die Suche oben eine Nummer oder ein Wort aus dem Lied. Enter zeigt das erste Lied der Liste auf dem Beamer. Du musst die Suche nicht zuerst anklicken: Tippe einfach los.
@@ -29,7 +29,7 @@ Der Live-Bereich rechts zeigt eine Vorschau des Beamers. Darunter stehen die Ank
 
 Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“. Klicke einen Anker an oder drücke seine Zahl.
 
-- „Vorheriges“ und „Nächstes“ wechseln zum Lied davor oder danach in der Liste.
+- Die Pfeile ganz links und ganz rechts wechseln zum Lied davor oder danach in der Liste. Darunter stehen die Namen dieser Lieder.
 - „Leer“ blendet den Text aus. Ein zweiter Klick zeigt ihn wieder.
 - „Hell“ und „Dunkel“ wechseln den Modus des Beamers.
 - „Beenden“ beendet die Präsentation.
@@ -56,7 +56,7 @@ Lyra öffnet das Beamer-Fenster auf dem zweiten Bildschirm. In den Einstellungen
 Eine Liste hält die Lieder für einen Gottesdienst in ihrer Reihenfolge.
 
 - „Neue Liste“ erstellt eine Liste. Füge Lieder mit ihrer Nummer hinzu.
-- „Nächstes“ im Live-Bereich zeigt das nächste Lied der Liste.
+- Der Pfeil ganz rechts im Live-Bereich zeigt das nächste Lied der Liste.
 - „Heute gezeigt“ sammelt alle Lieder, die Du heute gezeigt hast. „Als Liste speichern“ macht daraus eine Liste.
 - Im Lied fügt das Menü ··· das Lied zu einer Liste hinzu.
 
@@ -131,7 +131,7 @@ Lyra speichert alle Lieder, Themes und Listen in einem Ordner. Die Einstellungen
 - „Wiederherstellen“ ersetzt die aktuellen Daten durch eine Sicherung. Vorher sichert Lyra die aktuellen Daten.
 - Lyra sucht beim Start nach Updates und fragt Dich, bevor es eines installiert.
 
-# Alle Tasten {#keys}
+# Tastenkürzel {#keys}
 Halte Alt gedrückt: Lyra zeigt die Tasten direkt an den Knöpfen.
 
 ## Suchen und zeigen
@@ -157,7 +157,14 @@ Halte Alt gedrückt: Lyra zeigt die Tasten direkt an den Knöpfen.
 [keys] F1 :: Diese Hilfe zeigen
 
 # Über Lyra {#about}
-Lyra {version}. Lyra ist frei und offen. Den Quellcode findest Du auf GitHub.
+„Nach Updates suchen“ fragt sofort nach einer neuen Version. Lyra fragt Dich, bevor es eine installiert.
+
+## Wer hinter Lyra steht
+- Olivier Girard: Autor, Idee
+- Andreas Jost: Co-Autor, Idee
+- Claude Opus: Umsetzung von App, Webseite und Updates. Ein KI-Modell von Anthropic.
+
+Lyra ist frei und offen. Den Quellcode findest Du auf GitHub.
 
 [link] https://lyra.familiegirard.ch :: Homepage von Lyra
 [link] https://github.com/ogirard/lyra :: Quellcode auf GitHub
