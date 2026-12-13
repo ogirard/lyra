@@ -18,6 +18,16 @@ public partial class MainWindow : Window
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
         AddHandler(KeyUpEvent, OnPreviewKeyUp, RoutingStrategies.Tunnel);
         Deactivated += (_, _) => KeyHints.Instance.Hide();
+        // With Mica or acrylic, the base colour lets the material shine through a little.
+        // Without it (Windows 10, a remote desktop), the base colour stays solid.
+        PropertyChanged += (_, e) =>
+        {
+            if (e.Property == ActualTransparencyLevelProperty)
+            {
+                Backdrop.Opacity =
+                    ActualTransparencyLevel == WindowTransparencyLevel.None ? 1 : 0.86;
+            }
+        };
         SearchBox.AddHandler(KeyDownEvent, OnSearchKeyDown, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) =>
         {
@@ -102,7 +112,7 @@ public partial class MainWindow : Window
         var ctrl = e.KeyModifiers.HasFlag(KeyModifiers.Control);
         var shift = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
         var focused = FocusManager?.GetFocusedElement();
-        var inText = focused is TextBox;
+        var inText = focused is TextBox or AvaloniaEdit.Editing.TextArea;
 
         if (ctrl && e.Key == Key.F)
         {
@@ -113,6 +123,12 @@ public partial class MainWindow : Window
         if (ctrl && e.Key == Key.N && !inText)
         {
             vm.NewSongCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
+        if (e.Key == Key.F1)
+        {
+            LiveView.ShowAllKeys();
             e.Handled = true;
             return;
         }

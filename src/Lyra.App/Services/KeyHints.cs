@@ -18,7 +18,7 @@ namespace Lyra.App.Services;
 public sealed class KeyHints : INotifyPropertyChanged
 {
     /// <summary>How long the user holds Alt before the caps show.</summary>
-    public static readonly TimeSpan RevealDelay = TimeSpan.FromSeconds(2);
+    public static readonly TimeSpan RevealDelay = TimeSpan.FromSeconds(0.8);
 
     public static readonly AttachedProperty<string?> KeysProperty =
         AvaloniaProperty.RegisterAttached<KeyHints, Control, string?>("Keys");

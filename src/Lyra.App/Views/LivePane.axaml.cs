@@ -6,6 +6,15 @@ namespace Lyra.App.Views;
 
 public partial class LivePane : UserControl
 {
+    /// <summary>Opens the list of all keys (F1).</summary>
+    public void ShowAllKeys()
+    {
+        if (AllKeysButton.Flyout is { } flyout)
+        {
+            flyout.ShowAt(AllKeysButton);
+        }
+    }
+
     public LivePane()
     {
         InitializeComponent();

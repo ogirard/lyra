@@ -1,7 +1,9 @@
+using Avalonia;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Lyra.App.Services;
 using Lyra.App.ViewModels;
 
@@ -94,6 +96,41 @@ public sealed class MainWindowTests : IDisposable
         vm.Editor.SaveCommand.Execute(null);
         Assert.Null(vm.Editor);
         Assert.Contains(host.Store.Songs, s => s.Title == "Test" && s.Number == 13);
+        window.Close();
+    }
+
+    [AvaloniaFact]
+    public void OneClickOnBlankHidesTheTextAndOneMoreShowsIt()
+    {
+        var host = AppHost.Start("0.0.0-test");
+        var (window, vm, _) = App.CreateMainWindow(host);
+        window.Width = 1440;
+        window.Height = 900;
+        window.Show();
+        vm.Query = "4";
+        vm.PresentFirstCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        var blank = window
+            .GetVisualDescendants()
+            .OfType<Avalonia.Controls.Button>()
+            .First(b => b.Command == vm.Live.ToggleBlankCommand);
+        var center = blank
+            .TranslatePoint(
+                new Avalonia.Point(blank.Bounds.Width / 2, blank.Bounds.Height / 2),
+                window
+            )!
+            .Value;
+
+        window.MouseMove(center);
+        window.MouseDown(center, MouseButton.Left);
+        window.MouseUp(center, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(host.Presentation.IsBlank);
+
+        window.MouseDown(center, MouseButton.Left);
+        window.MouseUp(center, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(host.Presentation.IsBlank);
         window.Close();
     }
 }

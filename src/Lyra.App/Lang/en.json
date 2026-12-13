@@ -230,5 +230,6 @@
   "keys.topEnd": "Top, end",
   "keys.previousSong": "Previous song",
   "keys.here": "Full screen on this screen",
-  "search.titleOnly.tip": "Finds only songs whose title has the word. Without the tick, Lyra also searches the song text."
+  "search.titleOnly.tip": "Finds only songs whose title has the word. Without the tick, Lyra also searches the song text.",
+  "keys.allKeys": "Show this list"
 }

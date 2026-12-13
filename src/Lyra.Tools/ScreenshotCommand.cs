@@ -95,16 +95,10 @@ public static class ScreenshotCommand
 
                 // 2c. Full screen here, with the controls.
                 var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 810 };
-                var hereCanvas = (Control)here.Content!;
-                here.Content = null;
-                here.Content = new Panel
-                {
-                    Children =
-                    {
-                        hereCanvas,
-                        new PresentationControls { DataContext = vm.Live },
-                    },
-                };
+                var controls = new PresentationControls { DataContext = vm.Live };
+                here.AddControls(controls);
+                controls.Transitions = null;
+                controls.Opacity = 1;
                 here.Show();
                 Wait(300);
                 Save(here, $"here-{lang}-{mode}");

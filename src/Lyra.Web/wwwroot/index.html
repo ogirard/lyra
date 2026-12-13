@@ -29,11 +29,19 @@
     <nav class="tools">
       <a href="#features"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
       <a href="#install"><span lang="de">Installation</span><span lang="en">Install</span></a>
-      <button class="chip" id="lang" type="button" aria-label="Sprache · Language"><span lang="de">EN</span><span lang="en">DE</span></button>
-      <button class="chip" id="theme" type="button" aria-label="Hell oder dunkel · Light or dark">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
-        <span id="theme-label"></span>
-      </button>
+      <div class="segmented" role="group" aria-label="Sprache · Language">
+        <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
+        <button type="button" data-set-lang="en" aria-label="English">EN</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Darstellung · Appearance">
+        <button type="button" data-set-theme="auto"><span lang="de">Auto</span><span lang="en">Auto</span></button>
+        <button type="button" data-set-theme="light" aria-label="Hell · Light">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        </button>
+        <button type="button" data-set-theme="dark" aria-label="Dunkel · Dark">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -134,19 +142,6 @@
       </div>
     </section>
 
-    <section class="keys">
-      <h2><span lang="de">Die Tasten im Gottesdienst</span><span lang="en">The keys in the service</span></h2>
-      <dl>
-        <div><dt>123 Enter</dt><dd><span lang="de">Lied zeigen</span><span lang="en">Show a song</span></dd></div>
-        <div><dt>1 – 9</dt><dd><span lang="de">zum Anker springen</span><span lang="en">jump to an anchor</span></dd></div>
-        <div><dt>↑ ↓</dt><dd><span lang="de">eine Zeile</span><span lang="en">one line</span></dd></div>
-        <div><dt>Space</dt><dd><span lang="de">eine Seite</span><span lang="en">one page</span></dd></div>
-        <div><dt>Tab</dt><dd><span lang="de">nächster Anker</span><span lang="en">next anchor</span></dd></div>
-        <div><dt>PgDn PgUp</dt><dd><span lang="de">nächstes, voriges Lied</span><span lang="en">next, previous song</span></dd></div>
-        <div><dt>B</dt><dd><span lang="de">Text ausblenden</span><span lang="en">hide the text</span></dd></div>
-        <div><dt>Esc</dt><dd><span lang="de">Präsentation beenden</span><span lang="en">stop the presentation</span></dd></div>
-      </dl>
-    </section>
   </main>
 
   <footer>

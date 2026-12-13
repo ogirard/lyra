@@ -121,6 +121,8 @@ public sealed class SongCanvas : Control
 
         if (SplashNumber is { } number)
         {
+            // The number fades with the text, so "blank" hides it too.
+            using (context.PushOpacity(Math.Clamp(TextOpacity, 0, 1)))
             using (context.PushTransform(Matrix.CreateScale(scale, scale)))
             {
                 var size = 300.0;

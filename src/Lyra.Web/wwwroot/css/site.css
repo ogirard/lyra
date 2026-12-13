@@ -44,6 +44,11 @@ p { margin: 0 0 var(--lyra-space-3); }
   border: 1px solid transparent; border-radius: 999px;
   padding: 5px 12px; cursor: pointer;
 }
+/* A segmented switch: all options are visible, the chosen one is filled. */
+.segmented { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--lyra-line-soft); border-radius: 999px; background: var(--lyra-surface-sunken); }
+.segmented button { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--lyra-text-quiet); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.segmented button:hover { color: var(--lyra-text-strong); }
+.segmented button[aria-pressed="true"] { background: var(--lyra-surface-raised); color: var(--lyra-accent-strong); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
 .chip:hover { border-color: var(--lyra-line-strong); color: var(--lyra-text-strong); }
 .chip.done { background: var(--lyra-accent-soft); color: var(--lyra-accent-strong); }
 
@@ -122,10 +127,6 @@ pre {
   white-space: pre-wrap; overflow-wrap: anywhere;
 }
 
-.keys dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--lyra-space-3); margin: 0; }
-.keys dl > div { background: var(--lyra-surface-raised); border: 1px solid var(--lyra-line-soft); border-radius: var(--lyra-radius-lg); padding: 14px 16px; }
-.keys dt { font-family: "Cascadia Mono", Consolas, monospace; font-size: 14px; color: var(--lyra-accent-strong); font-weight: 600; }
-.keys dd { margin: 2px 0 0; font-size: 15px; }
 
 footer {
   display: grid; justify-items: center; gap: var(--lyra-space-2);
@@ -162,7 +163,6 @@ dialog p, dialog li, dialog dd { font-size: 15px; }
   .hero, .install { grid-template-columns: minmax(0, 1fr); }
   .features .grid, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pair { grid-template-columns: minmax(0, 1fr); }
-  .keys dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tools > a { display: none; }
 }
 @media (max-width: 560px) {
@@ -190,7 +190,6 @@ dialog p, dialog li, dialog dd { font-size: 15px; }
   .command { flex-wrap: wrap; }
   .command code { flex-basis: 100%; font-size: 14px; }
   .mobile-only { display: block; }
-  .keys dl > div { padding: 12px 14px; }
   dialog { padding: var(--lyra-space-5) var(--lyra-space-4); }
   .people > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

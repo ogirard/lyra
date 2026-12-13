@@ -2,6 +2,7 @@
   xmlns="https://github.com/avaloniaui"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:l="using:Lyra.App.Services"
+  xmlns:ae="using:AvaloniaEdit"
   xmlns:vm="using:Lyra.App.ViewModels"
   xmlns:p="using:Lyra.App.Presentation"
   x:Class="Lyra.App.Views.SongEditorView"
@@ -30,6 +31,13 @@
 
     <!-- Toolbar -->
     <WrapPanel Grid.Row="1" Margin="0,14,0,6">
+      <WrapPanel.Styles>
+        <!-- Narrow tool buttons (B, I, →) get the same width, so that each glyph is visible. -->
+        <Style Selector="Button.subtle">
+          <Setter Property="MinWidth" Value="36" />
+          <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+      </WrapPanel.Styles>
       <Button Classes="subtle" Click="OnRefrain" ToolTip.Tip="{l:Tr editor.tool.refrainTip}">
         <TextBlock Text="{l:Tr editor.tool.refrain}" FontWeight="SemiBold" />
       </Button>
@@ -41,10 +49,10 @@
       </Button>
       <Border Width="1" Margin="6,6" Background="{DynamicResource Lyra.LineSoft}" />
       <Button Classes="subtle" Click="OnBold" ToolTip.Tip="{l:Tr editor.tool.bold}">
-        <TextBlock Text="B" FontWeight="Bold" />
+        <TextBlock Text="B" FontWeight="Bold" FontSize="15" />
       </Button>
       <Button Classes="subtle" Click="OnItalic" ToolTip.Tip="{l:Tr editor.tool.italic}">
-        <TextBlock Text="I" FontStyle="Italic" />
+        <TextBlock Text="I" FontStyle="Italic" FontWeight="SemiBold" FontSize="15" />
       </Button>
       <Button Classes="subtle" Click="OnIndent" ToolTip.Tip="{l:Tr editor.tool.indent}">
         <TextBlock Text="→" />
@@ -52,22 +60,34 @@
     </WrapPanel>
 
     <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr editor.text}" Margin="0,0,0,4" />
-    <TextBox
-      Grid.Row="3"
-      x:Name="TextEditor"
-      Classes="mono"
-      Text="{Binding Text}"
-      AcceptsReturn="True"
-      TextWrapping="Wrap"
-      VerticalContentAlignment="Top"
-      ScrollViewer.VerticalScrollBarVisibility="Auto"
-    />
+    <Border Grid.Row="3" Classes="editorFrame">
+      <ae:TextEditor
+        x:Name="TextEditor"
+        FontFamily="{StaticResource Lyra.MonoFont}"
+        FontSize="14"
+        WordWrap="True"
+        ShowLineNumbers="False"
+        Padding="10,8"
+        Background="Transparent"
+        Foreground="{DynamicResource Lyra.TextStrong}"
+        HorizontalScrollBarVisibility="Disabled"
+        VerticalScrollBarVisibility="Auto"
+      />
+    </Border>
 
     <Grid Grid.Row="4" Margin="0,12,0,0" ColumnDefinitions="*,16,256">
       <StackPanel Spacing="8">
         <StackPanel Spacing="4">
           <TextBlock Classes="label" Text="{l:Tr editor.remark}" />
-          <TextBox Text="{Binding Remark}" PlaceholderText="{l:Tr editor.remarkHint}" />
+          <TextBox
+            Text="{Binding Remark}"
+            PlaceholderText="{l:Tr editor.remarkHint}"
+            AcceptsReturn="True"
+            TextWrapping="Wrap"
+            Height="84"
+            VerticalContentAlignment="Top"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+          />
         </StackPanel>
         <TextBlock Classes="quiet" Text="{l:Tr editor.help}" TextWrapping="Wrap" />
       </StackPanel>

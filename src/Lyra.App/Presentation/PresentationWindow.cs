@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Platform;
 using Avalonia.Threading;
 using Lyra.App.Services;
+using Lyra.Core.Model;
 
 namespace Lyra.App.Presentation;
 
@@ -102,9 +103,19 @@ public sealed class PresentationWindow : Window
     public void ShowHere(Screen screen, Control controls, Func<KeyEventArgs, bool>? keys)
     {
         _keys = keys;
+        AddControls(controls);
+        ShowHereWindow(screen);
+    }
+
+    /// <summary>
+    /// Puts the controls (hidden until a mouse move) and the quiet song number over the song.
+    /// The controls stay clickable while they fade out, so that one click always acts.
+    /// The screenshot tool calls this too.
+    /// </summary>
+    public void AddControls(Control controls)
+    {
         _controls = controls;
         controls.Opacity = 0;
-        controls.IsHitTestVisible = false;
         controls.Transitions =
         [
             new Avalonia.Animation.DoubleTransition
@@ -113,7 +124,51 @@ public sealed class PresentationWindow : Window
                 Duration = TimeSpan.FromMilliseconds(150),
             },
         ];
-        Content = new Panel { Children = { _canvas, controls } };
+        // The song number shows quietly at the top left at all times (only in this mode).
+        var number = new TextBlock { Classes = { "number" }, FontSize = 20 };
+        number.Bind(
+            TextBlock.TextProperty,
+            new Binding("Song.Number") { Source = _state, StringFormat = "{0}" }
+        );
+        var mark = new StackPanel
+        {
+            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Spacing = 8,
+            Margin = new Thickness(28, 22),
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
+            Opacity = 0.5 * _state.TextOpacity,
+            IsHitTestVisible = false,
+            Children =
+            {
+                new TextBlock { Classes = { "songIcon" }, FontSize = 16 },
+                number,
+            },
+        };
+        // The controls and the number follow the presentation mode, not the app.
+        void ApplyMode() =>
+            RequestedThemeVariant =
+                _state.Mode == ColorMode.Dark
+                    ? Avalonia.Styling.ThemeVariant.Dark
+                    : Avalonia.Styling.ThemeVariant.Light;
+        ApplyMode();
+        _state.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PresentationState.Mode))
+            {
+                ApplyMode();
+            }
+            else if (e.PropertyName == nameof(PresentationState.TextOpacity))
+            {
+                // The number hides with the text (blank).
+                mark.Opacity = 0.5 * _state.TextOpacity;
+            }
+        };
+        Content = new Panel { Children = { _canvas, mark, controls } };
+    }
+
+    private void ShowHereWindow(Screen screen)
+    {
         WindowDecorations = WindowDecorations.None;
         WindowStartupLocation = WindowStartupLocation.Manual;
         Position = screen.Bounds.Position;
@@ -144,7 +199,6 @@ public sealed class PresentationWindow : Window
             return;
         }
         _controls.Opacity = 1;
-        _controls.IsHitTestVisible = true;
         Cursor = Cursor.Default;
         _hideTimer.Stop();
         _hideTimer.Start();
@@ -160,7 +214,6 @@ public sealed class PresentationWindow : Window
             return;
         }
         _controls.Opacity = 0;
-        _controls.IsHitTestVisible = false;
         Cursor = new Cursor(StandardCursorType.None);
     }
 

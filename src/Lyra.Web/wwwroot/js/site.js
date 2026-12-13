@@ -1,8 +1,6 @@
 (function () {
   var d = document.documentElement;
   var store = window.localStorage;
-  var themes = ['auto', 'light', 'dark'];
-  var labels = { de: { auto: 'Auto', light: 'Hell', dark: 'Dunkel' }, en: { auto: 'Auto', light: 'Light', dark: 'Dark' } };
 
   function lang() { return d.dataset.lang === 'en' ? 'en' : 'de'; }
   function theme() { return store.getItem('lyra-theme') || 'auto'; }
@@ -19,22 +17,32 @@
     document.querySelectorAll('img[data-projector]').forEach(function (img) {
       img.src = 'img/screens/projector-' + img.dataset.projector + '-' + mode + '.png';
     });
-    document.getElementById('theme-label').textContent = labels[lang()][theme()];
+    // The segmented switches show the choice and the other options.
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.setLang === lang());
+    });
+    document.querySelectorAll('[data-set-theme]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.setTheme === theme());
+    });
     document.title = lang() === 'de' ? 'Lyra · Liedtexte für den Gottesdienst' : 'Lyra · Song texts for the church service';
   }
 
-  document.getElementById('lang').addEventListener('click', function () {
-    var next = lang() === 'de' ? 'en' : 'de';
-    d.dataset.lang = next; d.lang = next;
-    store.setItem('lyra-lang', next);
-    refresh();
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.dataset.setLang;
+      d.dataset.lang = next; d.lang = next;
+      store.setItem('lyra-lang', next);
+      refresh();
+    });
   });
 
-  document.getElementById('theme').addEventListener('click', function () {
-    var next = themes[(themes.indexOf(theme()) + 1) % themes.length];
-    store.setItem('lyra-theme', next);
-    if (next === 'auto') delete d.dataset.theme; else d.dataset.theme = next;
-    refresh();
+  document.querySelectorAll('[data-set-theme]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = b.dataset.setTheme;
+      store.setItem('lyra-theme', next);
+      if (next === 'auto') delete d.dataset.theme; else d.dataset.theme = next;
+      refresh();
+    });
   });
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);

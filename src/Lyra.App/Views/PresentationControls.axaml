@@ -8,21 +8,6 @@
 >
   <!-- The controls of "full screen here". They show on a mouse move and never on a projector. -->
   <Panel>
-    <Button
-      Classes="overlay"
-      HorizontalAlignment="Right"
-      VerticalAlignment="Top"
-      Margin="24"
-      Command="{Binding ToggleHereCommand}"
-      ToolTip.Tip="{l:Tr here.leave}"
-      l:KeyHints.Keys="Esc"
-    >
-      <StackPanel Orientation="Horizontal" Spacing="8">
-        <TextBlock Classes="icon" Text="{StaticResource Icon.BackToWindow}" />
-        <TextBlock Text="{l:Tr here.leave}" />
-      </StackPanel>
-    </Button>
-
     <Border
       Classes="overlayBar"
       HorizontalAlignment="Center"
@@ -31,12 +16,15 @@
     >
       <StackPanel Spacing="10">
         <Grid ColumnDefinitions="*,Auto">
-          <TextBlock
-            Text="{Binding Title}"
-            Classes="h3"
-            TextTrimming="CharacterEllipsis"
-            MaxWidth="560"
-          />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Classes="songIcon" FontSize="14" />
+            <TextBlock
+              Text="{Binding Title}"
+              Classes="h3"
+              TextTrimming="CharacterEllipsis"
+              MaxWidth="560"
+            />
+          </StackPanel>
           <TextBlock
             Grid.Column="1"
             Text="{Binding SourceLabel}"
@@ -107,6 +95,7 @@
               <DataTemplate x:DataType="vm:AnchorButton">
                 <Button
                   Classes="chip"
+                  Focusable="False"
                   Classes.current="{Binding IsCurrent}"
                   Content="{Binding Name}"
                   Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
@@ -124,6 +113,18 @@
             l:KeyHints.Keys="B"
           >
             <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
+          </Button>
+          <Border Width="1" Margin="6,4" Background="{DynamicResource Lyra.LineSoft}" />
+          <Button
+            Classes="overlay"
+            Command="{Binding ToggleHereCommand}"
+            ToolTip.Tip="{l:Tr here.leave}"
+            l:KeyHints.Keys="Esc"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Classes="icon" Text="{StaticResource Icon.BackToWindow}" />
+              <TextBlock Text="{l:Tr here.leave}" />
+            </StackPanel>
           </Button>
         </StackPanel>
       </StackPanel>

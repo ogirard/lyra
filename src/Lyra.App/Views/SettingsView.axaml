@@ -26,26 +26,32 @@
         <TextBlock Classes="h3" Text="{l:Tr settings.look}" Margin="0,0,0,6" />
         <Grid Classes="row" ColumnDefinitions="260,*">
           <TextBlock Classes="key" Text="{l:Tr settings.language}" />
-          <ComboBox
+          <ListBox
             Grid.Column="1"
+            Classes="segmented"
             ItemsSource="{Binding LanguageChoices}"
             SelectedItem="{Binding Language}"
+            DisplayMemberBinding="{ReflectionBinding Label}"
           />
         </Grid>
         <Grid Classes="row" ColumnDefinitions="260,*">
           <TextBlock Classes="key" Text="{l:Tr settings.appTheme}" />
-          <ComboBox
+          <ListBox
             Grid.Column="1"
+            Classes="segmented"
             ItemsSource="{Binding AppThemeChoices}"
             SelectedItem="{Binding AppTheme}"
+            DisplayMemberBinding="{ReflectionBinding Label}"
           />
         </Grid>
         <Grid Classes="row" ColumnDefinitions="260,*">
           <TextBlock Classes="key" Text="{l:Tr settings.presentationMode}" />
-          <ComboBox
+          <ListBox
             Grid.Column="1"
+            Classes="segmented"
             ItemsSource="{Binding PresentationModeChoices}"
             SelectedItem="{Binding PresentationMode}"
+            DisplayMemberBinding="{ReflectionBinding Label}"
           />
         </Grid>
       </StackPanel>

@@ -11,7 +11,12 @@
     <Grid RowDefinitions="Auto,Auto,*" IsVisible="{Binding HasDetail}">
       <Grid Margin="28,22,22,0" ColumnDefinitions="*,Auto">
         <StackPanel Spacing="4">
-          <TextBlock Classes="number" Text="{Binding Detail.Number}" FontSize="15" />
+          <Border Classes="songMark" Margin="0,0,0,4">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Classes="songIcon" FontSize="13" />
+              <TextBlock Classes="number" Text="{Binding Detail.Number}" FontSize="15" />
+            </StackPanel>
+          </Border>
           <TextBlock Classes="h1" Text="{Binding Detail.Title}" />
           <TextBlock Classes="quiet" Text="{Binding Detail.ThemeName}" />
         </StackPanel>
@@ -34,11 +39,13 @@
               /><TextBlock Text="{l:Tr detail.edit}" />
             </StackPanel>
           </Button>
-          <Button x:Name="MoreButton" Classes="icon" ToolTip.Tip="{l:Tr detail.more}">
+          <Button
+            x:Name="MoreButton"
+            Classes="icon"
+            ToolTip.Tip="{l:Tr detail.more}"
+            Click="OnMore"
+          >
             <TextBlock Text="···" FontWeight="Bold" />
-            <Button.Flyout>
-              <MenuFlyout Placement="BottomEdgeAlignedRight" />
-            </Button.Flyout>
           </Button>
         </StackPanel>
       </Grid>

@@ -13,232 +13,237 @@
   MinWidth="1000"
   MinHeight="620"
   WindowStartupLocation="CenterScreen"
+  Classes="glass"
 >
-  <Grid RowDefinitions="Auto,Auto,*,Auto">
-    <!-- Top bar -->
-    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="20,14,20,10">
-      <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-        <Image Source="avares://Lyra/Assets/lyra-mark.png" Width="28" Height="28" />
-        <TextBlock
-          Text="Lyra"
-          FontSize="20"
-          FontWeight="SemiBold"
-          Foreground="{DynamicResource Lyra.TextStrong}"
-          VerticalAlignment="Center"
-        />
-      </StackPanel>
-      <Panel Grid.Column="1" Margin="28,0" MaxWidth="640" HorizontalAlignment="Stretch">
-        <TextBox
-          x:Name="SearchBox"
-          Classes="search"
-          l:KeyHints.Keys="Ctrl+F / /"
-          Text="{Binding Query}"
-          PlaceholderText="{l:Tr search.placeholder}"
-        />
-        <TextBlock
-          Classes="icon"
-          Text="{StaticResource Icon.Search}"
-          Margin="14,0,0,0"
-          HorizontalAlignment="Left"
-          Foreground="{DynamicResource Lyra.TextQuiet}"
-          IsHitTestVisible="False"
-        />
-        <StackPanel
-          Orientation="Horizontal"
-          HorizontalAlignment="Right"
-          Margin="0,0,8,0"
-          Spacing="6"
-        >
-          <Button
-            Classes="subtle icon"
-            Command="{Binding ClearQueryCommand}"
-            IsVisible="{Binding HasQuery}"
-            ToolTip.Tip="{l:Tr search.clear}"
-          >
-            <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="11" />
-          </Button>
-        </StackPanel>
-      </Panel>
-      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
-        <ToggleButton
-          Classes="nav"
-          IsChecked="{Binding IsLibrary, Mode=OneWay}"
-          Command="{Binding ShowSectionCommand}"
-          CommandParameter="{x:Static vm:Section.Library}"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <TextBlock
-              Classes="icon"
-              Text="{StaticResource Icon.Library}"
-            /><TextBlock Text="{l:Tr nav.library}" />
-          </StackPanel>
-        </ToggleButton>
-        <ToggleButton
-          Classes="nav"
-          IsChecked="{Binding IsLists, Mode=OneWay}"
-          Command="{Binding ShowSectionCommand}"
-          CommandParameter="{x:Static vm:Section.Lists}"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <TextBlock
-              Classes="icon"
-              Text="{StaticResource Icon.List}"
-            /><TextBlock Text="{l:Tr nav.lists}" />
-          </StackPanel>
-        </ToggleButton>
-        <ToggleButton
-          Classes="nav"
-          IsChecked="{Binding IsThemes, Mode=OneWay}"
-          Command="{Binding ShowSectionCommand}"
-          CommandParameter="{x:Static vm:Section.Themes}"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <TextBlock
-              Classes="icon"
-              Text="{StaticResource Icon.Palette}"
-            /><TextBlock Text="{l:Tr nav.themes}" />
-          </StackPanel>
-        </ToggleButton>
-        <ToggleButton
-          Classes="nav"
-          IsChecked="{Binding IsSettings, Mode=OneWay}"
-          Command="{Binding ShowSectionCommand}"
-          CommandParameter="{x:Static vm:Section.Settings}"
-          ToolTip.Tip="{l:Tr nav.settings}"
-        >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.Settings}" />
-        </ToggleButton>
-      </StackPanel>
-    </Grid>
-
-    <!-- Update banner -->
-    <Border
-      Grid.Row="1"
-      Margin="20,0,20,10"
-      Padding="14,10"
-      CornerRadius="{StaticResource Lyra.Radius.Lg}"
-      Background="{DynamicResource Lyra.AccentSoft}"
-      IsVisible="{Binding Update.IsVisible}"
-    >
-      <Grid ColumnDefinitions="Auto,*,Auto">
-        <TextBlock
-          Classes="icon"
-          Text="{StaticResource Icon.Update}"
-          Foreground="{DynamicResource Lyra.AccentStrong}"
-          Margin="0,0,12,0"
-        />
-        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+  <Panel>
+    <!-- On Windows 11 the Mica material of the system shines through this layer a little. -->
+    <Border x:Name="Backdrop" Background="{DynamicResource Lyra.SurfaceBase}" />
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+      <!-- Top bar -->
+      <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="20,14,20,10">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Image Source="avares://Lyra/Assets/lyra-mark.png" Width="28" Height="28" />
           <TextBlock
-            Text="{Binding Update.Message}"
+            Text="Lyra"
+            FontSize="20"
+            FontWeight="SemiBold"
             Foreground="{DynamicResource Lyra.TextStrong}"
-            TextWrapping="Wrap"
-          />
-          <TextBlock
-            Text="{Binding Update.Notes}"
-            Classes="quiet"
-            TextWrapping="Wrap"
-            IsVisible="{Binding Update.HasNotes}"
-          />
-          <ProgressBar
-            Value="{Binding Update.Progress}"
-            Maximum="1"
-            IsVisible="{Binding Update.IsBusy}"
-            Margin="0,4,0,0"
-            Foreground="{DynamicResource Lyra.AccentBase}"
+            VerticalAlignment="Center"
           />
         </StackPanel>
-        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
-          <Button
-            Content="{l:Tr update.later}"
-            Classes="subtle"
-            Command="{Binding Update.LaterCommand}"
-            IsEnabled="{Binding !Update.IsBusy}"
+        <Panel Grid.Column="1" Margin="28,0" MaxWidth="640" HorizontalAlignment="Stretch">
+          <TextBox
+            x:Name="SearchBox"
+            Classes="search"
+            l:KeyHints.Keys="Ctrl+F / /"
+            Text="{Binding Query}"
+            PlaceholderText="{l:Tr search.placeholder}"
           />
-          <Button
-            Content="{l:Tr update.now}"
-            Classes="primary"
-            Command="{Binding Update.UpdateNowCommand}"
-            IsVisible="{Binding Update.Offer, Converter={x:Static ObjectConverters.IsNotNull}}"
-            IsEnabled="{Binding !Update.IsBusy}"
-          />
-        </StackPanel>
-      </Grid>
-    </Border>
-
-    <!-- Body: left, middle, live -->
-    <Grid Grid.Row="2" Margin="20,0,20,16" ColumnDefinitions="330,16,*,16,400">
-      <!-- Left column -->
-      <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsLibrary}">
-        <v:LibraryPane />
-      </Border>
-      <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsLists}">
-        <v:ListsPane DataContext="{Binding Lists}" />
-      </Border>
-      <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsThemes}">
-        <v:ThemesPane DataContext="{Binding Themes}" />
-      </Border>
-
-      <!-- Middle -->
-      <Border Grid.Column="2" Classes="pane" IsVisible="{Binding ShowSongPane}">
-        <v:SongDetailView />
-      </Border>
-      <Border Grid.Column="2" Classes="pane" IsVisible="{Binding IsEditing}">
-        <v:SongEditorView DataContext="{Binding Editor}" />
-      </Border>
-      <Border Grid.Column="2" Classes="pane" IsVisible="{Binding IsThemes}">
-        <v:ThemeEditorView DataContext="{Binding Themes}" />
-      </Border>
-      <Border Grid.Column="0" Grid.ColumnSpan="3" Classes="pane" IsVisible="{Binding IsSettings}">
-        <v:SettingsView DataContext="{Binding Settings}" />
-      </Border>
-
-      <!-- Live -->
-      <Border Grid.Column="4" Classes="pane" x:Name="LivePane" Focusable="True">
-        <v:LivePane DataContext="{Binding Live}" />
-      </Border>
-    </Grid>
-
-    <!-- Toast -->
-    <Border
-      Grid.Row="2"
-      VerticalAlignment="Bottom"
-      HorizontalAlignment="Center"
-      Margin="0,0,0,32"
-      Padding="16,10"
-      CornerRadius="{StaticResource Lyra.Radius.Lg}"
-      Background="{DynamicResource Lyra.TextStrong}"
-      IsVisible="{Binding Toast.IsVisible}"
-      BoxShadow="0 6 24 0 #33000000"
-    >
-      <StackPanel Orientation="Horizontal" Spacing="14">
-        <TextBlock
-          Text="{Binding Toast.Message}"
-          Foreground="{DynamicResource Lyra.SurfaceBase}"
-          VerticalAlignment="Center"
-        />
-        <Button
-          Content="{l:Tr toast.undo}"
-          Classes="subtle"
-          Padding="8,3"
-          Foreground="{DynamicResource Lyra.AccentSoft}"
-          FontWeight="SemiBold"
-          Command="{Binding Toast.UndoCommand}"
-          IsVisible="{Binding Toast.CanUndo}"
-        />
-        <Button
-          Classes="subtle icon"
-          Padding="4"
-          MinWidth="0"
-          Command="{Binding Toast.CloseCommand}"
-        >
           <TextBlock
             Classes="icon"
-            Text="{StaticResource Icon.Close}"
-            FontSize="10"
-            Foreground="{DynamicResource Lyra.SurfaceBase}"
+            Text="{StaticResource Icon.Search}"
+            Margin="14,0,0,0"
+            HorizontalAlignment="Left"
+            Foreground="{DynamicResource Lyra.TextQuiet}"
+            IsHitTestVisible="False"
           />
-        </Button>
-      </StackPanel>
-    </Border>
-  </Grid>
+          <StackPanel
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            Margin="0,0,8,0"
+            Spacing="6"
+          >
+            <Button
+              Classes="subtle icon"
+              Command="{Binding ClearQueryCommand}"
+              IsVisible="{Binding HasQuery}"
+              ToolTip.Tip="{l:Tr search.clear}"
+            >
+              <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="11" />
+            </Button>
+          </StackPanel>
+        </Panel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+          <ToggleButton
+            Classes="nav"
+            IsChecked="{Binding IsLibrary, Mode=OneWay}"
+            Command="{Binding ShowSectionCommand}"
+            CommandParameter="{x:Static vm:Section.Library}"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock
+                Classes="icon"
+                Text="{StaticResource Icon.Library}"
+              /><TextBlock Text="{l:Tr nav.library}" />
+            </StackPanel>
+          </ToggleButton>
+          <ToggleButton
+            Classes="nav"
+            IsChecked="{Binding IsLists, Mode=OneWay}"
+            Command="{Binding ShowSectionCommand}"
+            CommandParameter="{x:Static vm:Section.Lists}"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock
+                Classes="icon"
+                Text="{StaticResource Icon.List}"
+              /><TextBlock Text="{l:Tr nav.lists}" />
+            </StackPanel>
+          </ToggleButton>
+          <ToggleButton
+            Classes="nav"
+            IsChecked="{Binding IsThemes, Mode=OneWay}"
+            Command="{Binding ShowSectionCommand}"
+            CommandParameter="{x:Static vm:Section.Themes}"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock
+                Classes="icon"
+                Text="{StaticResource Icon.Palette}"
+              /><TextBlock Text="{l:Tr nav.themes}" />
+            </StackPanel>
+          </ToggleButton>
+          <ToggleButton
+            Classes="nav"
+            IsChecked="{Binding IsSettings, Mode=OneWay}"
+            Command="{Binding ShowSectionCommand}"
+            CommandParameter="{x:Static vm:Section.Settings}"
+            ToolTip.Tip="{l:Tr nav.settings}"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.Settings}" />
+          </ToggleButton>
+        </StackPanel>
+      </Grid>
+
+      <!-- Update banner -->
+      <Border
+        Grid.Row="1"
+        Margin="20,0,20,10"
+        Padding="14,10"
+        CornerRadius="{StaticResource Lyra.Radius.Lg}"
+        Background="{DynamicResource Lyra.AccentSoft}"
+        IsVisible="{Binding Update.IsVisible}"
+      >
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <TextBlock
+            Classes="icon"
+            Text="{StaticResource Icon.Update}"
+            Foreground="{DynamicResource Lyra.AccentStrong}"
+            Margin="0,0,12,0"
+          />
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+            <TextBlock
+              Text="{Binding Update.Message}"
+              Foreground="{DynamicResource Lyra.TextStrong}"
+              TextWrapping="Wrap"
+            />
+            <TextBlock
+              Text="{Binding Update.Notes}"
+              Classes="quiet"
+              TextWrapping="Wrap"
+              IsVisible="{Binding Update.HasNotes}"
+            />
+            <ProgressBar
+              Value="{Binding Update.Progress}"
+              Maximum="1"
+              IsVisible="{Binding Update.IsBusy}"
+              Margin="0,4,0,0"
+              Foreground="{DynamicResource Lyra.AccentBase}"
+            />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+            <Button
+              Content="{l:Tr update.later}"
+              Classes="subtle"
+              Command="{Binding Update.LaterCommand}"
+              IsEnabled="{Binding !Update.IsBusy}"
+            />
+            <Button
+              Content="{l:Tr update.now}"
+              Classes="primary"
+              Command="{Binding Update.UpdateNowCommand}"
+              IsVisible="{Binding Update.Offer, Converter={x:Static ObjectConverters.IsNotNull}}"
+              IsEnabled="{Binding !Update.IsBusy}"
+            />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Body: left, middle, live -->
+      <Grid Grid.Row="2" Margin="20,0,20,16" ColumnDefinitions="330,16,*,16,400">
+        <!-- Left column -->
+        <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsLibrary}">
+          <v:LibraryPane />
+        </Border>
+        <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsLists}">
+          <v:ListsPane DataContext="{Binding Lists}" />
+        </Border>
+        <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsThemes}">
+          <v:ThemesPane DataContext="{Binding Themes}" />
+        </Border>
+
+        <!-- Middle -->
+        <Border Grid.Column="2" Classes="pane" IsVisible="{Binding ShowSongPane}">
+          <v:SongDetailView />
+        </Border>
+        <Border Grid.Column="2" Classes="pane" IsVisible="{Binding IsEditing}">
+          <v:SongEditorView DataContext="{Binding Editor}" />
+        </Border>
+        <Border Grid.Column="2" Classes="pane" IsVisible="{Binding IsThemes}">
+          <v:ThemeEditorView DataContext="{Binding Themes}" />
+        </Border>
+        <Border Grid.Column="0" Grid.ColumnSpan="3" Classes="pane" IsVisible="{Binding IsSettings}">
+          <v:SettingsView DataContext="{Binding Settings}" />
+        </Border>
+
+        <!-- Live -->
+        <Border Grid.Column="4" Classes="pane" x:Name="LivePane" Focusable="True">
+          <v:LivePane x:Name="LiveView" DataContext="{Binding Live}" />
+        </Border>
+      </Grid>
+
+      <!-- Toast -->
+      <Border
+        Grid.Row="2"
+        VerticalAlignment="Bottom"
+        HorizontalAlignment="Center"
+        Margin="0,0,0,32"
+        Padding="16,10"
+        CornerRadius="{StaticResource Lyra.Radius.Lg}"
+        Background="{DynamicResource Lyra.TextStrong}"
+        IsVisible="{Binding Toast.IsVisible}"
+        BoxShadow="0 6 24 0 #33000000"
+      >
+        <StackPanel Orientation="Horizontal" Spacing="14">
+          <TextBlock
+            Text="{Binding Toast.Message}"
+            Foreground="{DynamicResource Lyra.SurfaceBase}"
+            VerticalAlignment="Center"
+          />
+          <Button
+            Content="{l:Tr toast.undo}"
+            Classes="subtle"
+            Padding="8,3"
+            Foreground="{DynamicResource Lyra.AccentSoft}"
+            FontWeight="SemiBold"
+            Command="{Binding Toast.UndoCommand}"
+            IsVisible="{Binding Toast.CanUndo}"
+          />
+          <Button
+            Classes="subtle icon"
+            Padding="4"
+            MinWidth="0"
+            Command="{Binding Toast.CloseCommand}"
+          >
+            <TextBlock
+              Classes="icon"
+              Text="{StaticResource Icon.Close}"
+              FontSize="10"
+              Foreground="{DynamicResource Lyra.SurfaceBase}"
+            />
+          </Button>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Panel>
 </Window>

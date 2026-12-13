@@ -45,6 +45,7 @@ public sealed partial class LiveViewModel : ObservableObject
     public ObservableCollection<AnchorButton> Anchors { get; } = [];
 
     public bool IsLive => State.Song is not null;
+    public bool HasAnchors => Anchors.Count > 0;
     public bool IsProjectorOpen => Projector.IsOpen;
     public bool IsHere => Projector.IsHere;
 
@@ -123,6 +124,7 @@ public sealed partial class LiveViewModel : ObservableObject
                 );
             }
         }
+        OnPropertyChanged(nameof(HasAnchors));
     }
 
     private void UpdateCurrentAnchor()

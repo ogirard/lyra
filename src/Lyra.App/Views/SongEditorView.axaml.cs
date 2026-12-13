@@ -8,15 +8,46 @@ namespace Lyra.App.Views;
 
 public partial class SongEditorView : UserControl
 {
+    private readonly MarkupColorizer _colorizer = new();
+    private SongEditorViewModel? _vm;
+    private bool _syncing;
+
     public SongEditorView()
     {
         InitializeComponent();
+        TextEditor.TextArea.TextView.LineTransformers.Add(_colorizer);
+        TextEditor.TextArea.SelectionBrush = Avalonia.Media.Brushes.Transparent;
+        TextEditor.Options.EnableHyperlinks = false;
+        TextEditor.Options.EnableEmailHyperlinks = false;
+        TextEditor.Options.HighlightCurrentLine = false;
+        TextEditor.TextChanged += (_, _) =>
+        {
+            _colorizer.Update(TextEditor.Document);
+            TextEditor.TextArea.TextView.Redraw();
+            if (!_syncing && _vm is not null)
+            {
+                _syncing = true;
+                _vm.Text = TextEditor.Text;
+                _syncing = false;
+            }
+        };
+        ActualThemeVariantChanged += (_, _) => ApplyTheme();
         DataContextChanged += (_, _) =>
         {
+            if (_vm is not null)
+            {
+                _vm.PropertyChanged -= OnVmChanged;
+            }
+            _vm = DataContext as SongEditorViewModel;
+            if (_vm is not null)
+            {
+                _vm.PropertyChanged += OnVmChanged;
+                SetEditorText(_vm.Text);
+            }
             if (DataContext is SongEditorViewModel vm)
             {
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
-                    (vm.IsNew ? TitleBox : TextEditor).Focus()
+                    (vm.IsNew ? (Control)TitleBox : TextEditor).Focus()
                 );
             }
         };
@@ -39,11 +70,56 @@ public partial class SongEditorView : UserControl
         };
     }
 
+    protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        ApplyTheme();
+    }
+
+    private void ApplyTheme()
+    {
+        _colorizer.Theme = ActualThemeVariant;
+        if (
+            Avalonia.Application.Current?.TryGetResource(
+                "Lyra.AccentSoft",
+                ActualThemeVariant,
+                out var soft
+            ) == true
+            && soft is Avalonia.Media.IBrush brush
+        )
+        {
+            TextEditor.TextArea.SelectionBrush = brush;
+        }
+        TextEditor.TextArea.TextView.Redraw();
+    }
+
+    private void OnVmChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SongEditorViewModel.Text) && !_syncing && _vm is not null)
+        {
+            SetEditorText(_vm.Text);
+        }
+    }
+
+    private void SetEditorText(string? text)
+    {
+        if (TextEditor.Text == (text ?? ""))
+        {
+            return;
+        }
+        _syncing = true;
+        TextEditor.Text = text ?? "";
+        _syncing = false;
+        _colorizer.Update(TextEditor.Document);
+        TextEditor.TextArea.TextView.Redraw();
+    }
+
+    /// <summary>Puts open and close around the selection. One undo step undoes it.</summary>
     private void Wrap(string open, string close, bool wholeLines)
     {
         var text = TextEditor.Text ?? "";
-        var start = Math.Min(TextEditor.SelectionStart, TextEditor.SelectionEnd);
-        var end = Math.Max(TextEditor.SelectionStart, TextEditor.SelectionEnd);
+        var start = TextEditor.SelectionStart;
+        var end = start + TextEditor.SelectionLength;
         if (wholeLines)
         {
             start = start == 0 ? 0 : text.LastIndexOf('\n', Math.Max(0, start - 1)) + 1;
@@ -55,20 +131,18 @@ public partial class SongEditorView : UserControl
             end = next < 0 ? text.Length : next;
         }
         var inner = text[start..end];
-        var result = text[..start] + open + inner + close + text[end..];
-        TextEditor.Text = result;
-        TextEditor.SelectionStart = start + open.Length;
-        TextEditor.SelectionEnd = start + open.Length + inner.Length;
+        TextEditor.Document.Replace(start, end - start, open + inner + close);
+        TextEditor.Select(start + open.Length, inner.Length);
         TextEditor.Focus();
     }
 
     private void Insert(string value)
     {
         var text = TextEditor.Text ?? "";
-        var at = Math.Min(TextEditor.SelectionStart, TextEditor.SelectionEnd);
+        var at = TextEditor.SelectionStart;
         var lineStart = at == 0 ? 0 : text.LastIndexOf('\n', at - 1) + 1;
-        TextEditor.Text = text[..lineStart] + value + text[lineStart..];
-        TextEditor.CaretIndex = lineStart + value.Length;
+        TextEditor.Document.Insert(lineStart, value);
+        TextEditor.CaretOffset = lineStart + value.Length;
         TextEditor.Focus();
     }
 

@@ -2,6 +2,20 @@
 
 Newest entry first.
 
+## 2026-12-13 – Feedback round after 0.2.0 (0.3.0)
+
+- The menu "Mehr" (···) was empty. It now builds its items before it opens: duplicate, add to a list, delete.
+- The live zone lists the anchors from top to bottom, as in the text. The current anchor has an accent bar.
+- Key caps show after 0.8 seconds of Alt (was 2 seconds). F1 opens the list of all keys.
+- Full screen here: "Leave full screen" is in the bottom bar. The song number shows quietly at the top left. One click on a control acts at once, also while the bar fades. The bar buttons take no focus, so Space and B reach the presentation.
+- "Blank" also hides the big song number (splash) and the number at the top left. A test checks that one click on "Blank" hides the text.
+- A song has a mark: a note icon with the number.
+- The editor uses AvaloniaEdit with syntax colours (ADR 0008). The buttons B, I and → are wider, so the italic I is visible. The remark is a text block of four lines.
+- Settings: language, app mode and projector mode are segmented switches. The homepage has the same switches for language and light/dark.
+- The main window uses Mica on Windows 11.
+- The homepage no longer has the section "Die Tasten im Gottesdienst".
+- New screenshots.
+
 ## 2026-12-13 – Release text without the manual Pi step
 
 - The release command no longer says "run 'lyra update' on the Pi". The workflow updates the Pi through the deploy hook. Release 0.2.0 was the first release with this path, with no manual step.

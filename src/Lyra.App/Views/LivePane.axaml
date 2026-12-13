@@ -112,7 +112,10 @@
 
     <!-- Title and source -->
     <StackPanel Grid.Row="2" Margin="0,12,0,0" Spacing="2" IsVisible="{Binding IsLive}">
-      <TextBlock Text="{Binding Title}" Classes="h3" TextTrimming="CharacterEllipsis" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Classes="songIcon" FontSize="14" />
+        <TextBlock Text="{Binding Title}" Classes="h3" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
       <StackPanel Orientation="Horizontal" Spacing="10">
         <TextBlock
           Text="{Binding SourceLabel}"
@@ -125,28 +128,35 @@
       </StackPanel>
     </StackPanel>
 
-    <!-- Anchors -->
-    <ItemsControl Grid.Row="3" Margin="0,12,0,0" ItemsSource="{Binding Anchors}">
-      <ItemsControl.ItemsPanel>
-        <ItemsPanelTemplate>
-          <WrapPanel />
-        </ItemsPanelTemplate>
-      </ItemsControl.ItemsPanel>
-      <ItemsControl.ItemTemplate>
-        <DataTemplate x:DataType="vm:AnchorButton">
-          <Button
-            Classes="chip"
-            Classes.current="{Binding IsCurrent}"
-            Margin="0,0,6,6"
-            l:KeyHints.Keys="{Binding Key}"
-            Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
-            CommandParameter="{Binding}"
-          >
-            <TextBlock Text="{Binding Name}" />
-          </Button>
-        </DataTemplate>
-      </ItemsControl.ItemTemplate>
-    </ItemsControl>
+    <!-- Anchors: top to bottom, in the order of the text -->
+    <ScrollViewer
+      Grid.Row="3"
+      Margin="0,12,0,0"
+      MaxHeight="260"
+      VerticalScrollBarVisibility="Auto"
+      IsVisible="{Binding HasAnchors}"
+    >
+      <ItemsControl ItemsSource="{Binding Anchors}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="2" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:AnchorButton">
+            <Button
+              Classes="anchorRow"
+              Classes.current="{Binding IsCurrent}"
+              l:KeyHints.Keys="{Binding Key}"
+              Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
+              CommandParameter="{Binding}"
+            >
+              <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
 
     <!-- Controls -->
     <StackPanel
@@ -303,7 +313,13 @@
           VerticalAlignment="Center"
           TextTrimming="CharacterEllipsis"
         />
-        <Button Grid.Column="2" Classes="subtle" Padding="8,4">
+        <Button
+          x:Name="AllKeysButton"
+          Grid.Column="2"
+          Classes="subtle"
+          Padding="8,4"
+          l:KeyHints.Keys="F1"
+        >
           <StackPanel Orientation="Horizontal" Spacing="6">
             <TextBlock Classes="icon" Text="{StaticResource Icon.Keyboard}" FontSize="13" />
             <TextBlock Text="{l:Tr keys.all}" FontSize="12" />
@@ -312,7 +328,7 @@
             <Flyout Placement="TopEdgeAlignedRight">
               <Grid
                 ColumnDefinitions="Auto,*"
-                RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                 Margin="6"
               >
                 <Grid.Styles>
@@ -364,6 +380,13 @@
                 <TextBlock Grid.Row="11" Grid.Column="1" Classes="hint" Text="{l:Tr keys.here}" />
                 <c:KeyCaps Grid.Row="12" Keys="Esc" />
                 <TextBlock Grid.Row="12" Grid.Column="1" Classes="hint" Text="{l:Tr keys.stop}" />
+                <c:KeyCaps Grid.Row="14" Keys="F1" />
+                <TextBlock
+                  Grid.Row="14"
+                  Grid.Column="1"
+                  Classes="hint"
+                  Text="{l:Tr keys.allKeys}"
+                />
                 <c:KeyCaps Grid.Row="13" Keys="Alt" />
                 <TextBlock
                   Grid.Row="13"

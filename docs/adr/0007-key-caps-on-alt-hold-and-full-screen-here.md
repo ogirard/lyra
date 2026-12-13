@@ -23,7 +23,7 @@ For the full screen:
 
 ## Decision
 
-- Option 2 for the caps. `KeyHints.Keys="Ctrl+F"` on a control adds the caps at its top right corner. They show after 2 seconds of Alt and hide on Alt up, on any other key, on Ctrl + Alt (AltGr) and when the window loses the focus. The live zone shows the line "[Alt] hold: show the keys" and a flyout with all keys. A key list always shows its caps.
+- Option 2 for the caps. `KeyHints.Keys="Ctrl+F"` on a control adds the caps at its top right corner. They show after 0.8 seconds of Alt (first 2 seconds, too slow in use) and hide on Alt up, on any other key, on Ctrl + Alt (AltGr) and when the window loses the focus. The live zone shows the line "[Alt] hold: show the keys" and a flyout with all keys. A key list always shows its caps.
 - `KeyCaps` draws "Ctrl+F" as two caps with a muted "+" between them, and "A / B" as alternatives.
 - Option 2 for the full screen. F5 or the button "Full screen" opens it on the screen of the main window. The window has the focus, so it uses the same live keys as the main window. Esc or F5 ends it. Stop in the main window ends the presentation. A projector window that was open before opens again.
 

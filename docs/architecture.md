@@ -71,7 +71,7 @@ The text stays one continuous string with a small tag set. The import maps the o
 
 A parser in `Lyra.Core` turns the text into a document tree (blocks, runs, anchors). The renderer and the search both use this tree.
 The parser repairs unbalanced tags and never fails on bad input.
-The editor shows the plain markup with a toolbar and a live preview at the side.
+The editor shows the plain markup with syntax colours, a toolbar and a live preview at the side. The editor control is AvaloniaEdit. `MarkupHighlighter` in `Lyra.Core` finds the tags and the styled parts. ADR 0008.
 
 ### 3.2 Translations
 
@@ -161,7 +161,7 @@ Rules for compatibility:
 
 - A second top-level window, no border, full bounds of the selected screen. The settings remember the screen by its device name, with a fallback to "not the primary screen".
 - With one screen only, the presentation opens as a normal window (for tests and for practice).
-- "Full screen here" (F5 or the button in the live zone) shows the presentation full screen on the screen of the main window. A mouse move shows a control bar and the button "Leave full screen". The bar hides after 2.5 seconds. This window has the focus and uses the same live keys. Esc or F5 ends the mode. ADR 0007.
+- "Full screen here" (F5 or the button in the live zone) shows the presentation full screen on the screen of the main window. A mouse move shows a control bar and the button "Leave full screen". The bar hides after 2.5 seconds. The song number shows quietly at the top left and hides with "blank". This window has the focus and uses the same live keys. Esc or F5 ends the mode. ADR 0007.
 - The mouse wheel over the preview scrolls the presentation by two steps for each notch.
 - The renderer is one custom control. It draws the document tree with the theme, in the light or the dark colour set.
 - The text is continuous. Scroll moves are animated (about 250 ms) so that the congregation can follow.
@@ -181,7 +181,8 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | B | Blank screen on/off |
 | Esc | Close the presentation (in "full screen here": leave full screen) |
 | F5 | Full screen on the screen of the main window, on/off |
-| Alt (hold 2 s) | Show the key caps on the visible buttons |
+| Alt (hold 0.8 s) | Show the key caps on the visible buttons |
+| F1 | Show the list of all keys |
 | Ctrl+F or `/` | Focus the search field |
 | digits + Enter in the search field | Show the song with that number |
 

@@ -71,7 +71,11 @@ One window, three zones. No tabs for the main tasks.
 - Editor, themes and settings open in the middle zone or as a side sheet. No pile of dialogs.
 - Spacing on a 4 px grid, generous. Corners 6 px. Borders thin. Shadows almost none.
 - Motion: 150 to 250 ms, ease out. Scroll in the presentation is the only larger motion.
-- Each action has a key. The key caps on the buttons show only while the user holds Alt for 2 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. The live zone shows "[Alt] hold: show the keys" and a flyout with all keys. ADR 0007.
+- Each action has a key. The key caps on the buttons show only while the user holds Alt for 0.8 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. The live zone shows "[Alt] hold: show the keys" and a flyout with all keys. ADR 0007.
+- F1 opens the list of all keys.
+- A switch with two or three fixed options (language, app mode, projector mode) is a segmented switch: all options are visible, the chosen one is filled. The homepage uses the same form.
+- A song has a mark: a note icon and the number on a warm ground. Lists show the note small in front of the number.
+- On Windows 11 the main window uses the Mica material. The base colour covers it at 86 %, so it only shines through a little.
 - A key cap has a border and a deeper bottom edge. A muted "+" separates the caps of a combination (`Ctrl` + `F`), a muted "/" separates alternatives.
 
 ## 6. Presentation themes

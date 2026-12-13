@@ -1,4 +1,8 @@
 {
+  "0.3.0": {
+    "de": "Der Editor färbt die Tags ein. Die Anker stehen in der Live-Zone untereinander. F1 zeigt alle Tasten, Alt zeigt sie schneller. Im Vollbild steht die Liednummer oben links, und «Vollbild beenden» ist unten. «Leer» blendet auch die Nummer aus. Das Menü «Mehr» funktioniert wieder.",
+    "en": "The editor colours the tags. The anchors in the live zone stand one below the other. F1 shows all keys, and Alt shows them sooner. In full screen the song number is at the top left, and “Leave full screen” is at the bottom. “Blank” also hides the number. The menu “More” works again."
+  },
   "0.2.0": {
     "de": "Halte Alt, um die Tasten an den Knöpfen zu sehen. F5 zeigt die Präsentation als Vollbild auf diesem Bildschirm, mit Steuerung bei Mausbewegung. Das Mausrad über der Vorschau scrollt den Text. Das Protokoll öffnet sich in einem Fenster. Die Webseite nennt die Autoren und erklärt «Über Lyra».",
     "en": "Hold Alt to see the keys on the buttons. F5 shows the presentation full screen on this screen, with controls on a mouse move. The mouse wheel over the preview scrolls the text. The log opens in a window. The web site names the authors and explains “About Lyra”."

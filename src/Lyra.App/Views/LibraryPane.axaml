@@ -27,13 +27,15 @@
       <ListBox.ItemTemplate>
         <DataTemplate x:DataType="vm:SongItem">
           <Grid ColumnDefinitions="52,*">
-            <TextBlock
-              Classes="number"
-              Text="{Binding Number}"
-              FontSize="15"
+            <StackPanel
+              Orientation="Horizontal"
+              Spacing="6"
               VerticalAlignment="Top"
               Margin="0,1,0,0"
-            />
+            >
+              <TextBlock Classes="songIcon" FontSize="11" Opacity="0.7" />
+              <TextBlock Classes="number" Text="{Binding Number}" FontSize="15" />
+            </StackPanel>
             <StackPanel Grid.Column="1" Spacing="2">
               <TextBlock
                 Text="{Binding Title}"
