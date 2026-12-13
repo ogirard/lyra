@@ -90,7 +90,7 @@ Done when: the owner runs a full mock service with the real data on two screens.
 - [x] `release.yml` and the release command in `Lyra.Tools`
 - [x] Update check and update flow in the app
 - [x] Runbooks: `docs/release.md`, `docs/server-setup.md`
-- [ ] Setup on the Pi: `~/lyra/docker-compose.yml` on port 8090, `lyra update`, nightly timer
+- [x] Setup on the Pi: `~/lyra/docker-compose.yml` on port 8090, `lyra update`, nightly timer
 
 Done when: an install from the homepage works on a clean PC, and version N updates itself to N + 1 with a data migration.
 

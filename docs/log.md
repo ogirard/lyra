@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-13 – Release 0.1.0 and start the site on the Pi
+
+- Made the GitHub release `v0.1.0`. The workflow built `Lyra.exe` and the image `ghcr.io/ogirard/lyra-web:0.1.0`.
+- Pi `rasparis`: installed `docker-compose.yml`, the command `lyra` and the nightly timer (03:30). The container runs on `127.0.0.1:8090`.
+- `https://lyra.familiegirard.ch` serves the homepage, `/api/info` and the download. The SHA-256 value of the download matches `/api/info`.
+
 ## 2026-12-13 – Build the app, the web site and the release flow (M1 to M6)
 
 - Core: model, markup version 2, JSON storage, migration, backup ZIP with manifest, legacy import, search, update client, diagnostics. A test imports all 1093 real songs when the data is on the machine.
@@ -13,7 +19,6 @@ Newest entry first.
 - Tools: `icon` draws the lyre mark and the icons, `screenshot` renders 26 screenshots headless.
 - Docs: ADR 0001 to 0005, `release.md`, `server-setup.md`, `layers.md` (M8 proposal), architecture updated.
 - Tests: 83 (core 70, app 8, web 5). Format check and build without warnings.
-- Not done: the first release and the setup on the Pi. They wait for the owner.
 
 ## 2026-12-13 – Record the owner decisions and prepare the Pi
 
