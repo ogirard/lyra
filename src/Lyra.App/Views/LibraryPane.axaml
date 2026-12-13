@@ -7,10 +7,29 @@
   x:DataType="vm:MainViewModel"
 >
   <Grid RowDefinitions="Auto,*,Auto">
-    <Grid Margin="16,14,12,8" ColumnDefinitions="*,Auto">
+    <Grid Margin="16,14,12,8" ColumnDefinitions="*,Auto,Auto">
       <TextBlock Classes="label" Text="{Binding ResultSummary}" VerticalAlignment="Center" />
-      <CheckBox
+      <Button
         Grid.Column="1"
+        Classes="subtle"
+        Padding="8,3"
+        MinHeight="0"
+        FontSize="12"
+        Margin="0,0,6,0"
+        Command="{Binding SaveSearchAsListCommand}"
+        IsVisible="{Binding HasQuery}"
+        ToolTip.Tip="{l:Tr lists.saveSearchTip}"
+      >
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock
+            Classes="icon"
+            Text="{StaticResource Icon.Save}"
+            FontSize="11"
+          /><TextBlock Text="{l:Tr lists.saveSearch}" />
+        </StackPanel>
+      </Button>
+      <CheckBox
+        Grid.Column="2"
         IsChecked="{Binding TitleOnly}"
         Content="{l:Tr search.titleOnly}"
         ToolTip.Tip="{l:Tr search.titleOnly.tip}"

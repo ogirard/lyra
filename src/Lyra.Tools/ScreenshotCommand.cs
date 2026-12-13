@@ -122,6 +122,17 @@ public static class ScreenshotCommand
                 Save(window, $"editor-{lang}-{mode}");
                 vm.Editor?.CancelCommand.Execute(null);
 
+                // 3a. Lists: a song list and a search list.
+                vm.Section = Section.Lists;
+                var songList = host.Store.Lists.First(l => !l.IsSearch);
+                vm.Lists.Select(songList.Id);
+                Pump();
+                Save(window, $"lists-{lang}-{mode}");
+                vm.Lists.Select(host.Store.Lists.First(l => l.IsSearch).Id);
+                Pump();
+                Save(window, $"lists-search-{lang}-{mode}");
+                vm.Section = Section.Library;
+
                 // 4. Themes, in the edit mode.
                 vm.Section = Section.Themes;
                 vm.Themes.EditCommand.Execute(null);

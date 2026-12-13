@@ -5,6 +5,7 @@ using Avalonia.Platform.Storage;
 using Lyra.App.Services;
 using Lyra.App.ViewModels;
 using Lyra.Core.Markup;
+using Lyra.Core.Model;
 
 namespace Lyra.App.Views;
 
@@ -13,6 +14,41 @@ public partial class SongEditorView : UserControl
     private readonly MarkupColorizer _colorizer = new();
     private SongEditorViewModel? _vm;
     private bool _syncing;
+
+    /// <summary>Enter adds the typed (or the proposed) tag. Backspace in an empty field removes the last tag.</summary>
+    private void OnTagKey(object? sender, KeyEventArgs e)
+    {
+        if (_vm is null)
+        {
+            return;
+        }
+        if (e.Key == Key.Enter)
+        {
+            var text =
+                TagBox.IsDropDownOpen && TagBox.SelectedItem is string proposal
+                    ? proposal
+                    : TagBox.Text;
+            if (_vm.AddTag(text))
+            {
+                TagBox.Text = "";
+                TagBox.IsDropDownOpen = false;
+            }
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Back && string.IsNullOrEmpty(TagBox.Text) && _vm.Tags.Count > 0)
+        {
+            _vm.RemoveTag(_vm.Tags[^1]);
+            e.Handled = true;
+        }
+    }
+
+    private void OnRemoveTag(object? sender, RoutedEventArgs e)
+    {
+        if ((sender as Control)?.DataContext is TagItem tag)
+        {
+            _vm?.RemoveTag(tag);
+        }
+    }
 
     public SongEditorView()
     {
@@ -38,6 +74,13 @@ public partial class SongEditorView : UserControl
         TextEditor.TextArea.TextEntered += (_, _) => ShowCompletion();
         TextEditor.TextArea.Caret.PositionChanged += (_, _) => ShowCaretSlide();
         ActualThemeVariantChanged += (_, _) => ApplyTheme();
+        // The tag field proposes the known tags that start with the typed text and that the song
+        // does not have yet.
+        TagBox.ItemFilter = (search, item) =>
+            item is string label
+            && label.TrimStart('#').StartsWith(SongTags.Normalize(search), StringComparison.Ordinal)
+            && _vm?.Tags.Any(t => t.Label == label) != true;
+        TagBox.AddHandler(KeyDownEvent, OnTagKey, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) =>
         {
             if (_vm is not null)
@@ -49,6 +92,7 @@ public partial class SongEditorView : UserControl
             {
                 _vm.PropertyChanged += OnVmChanged;
                 SetEditorText(_vm.Text);
+                TagBox.ItemsSource = _vm.KnownTags;
             }
             if (DataContext is SongEditorViewModel vm)
             {

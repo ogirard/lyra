@@ -35,7 +35,8 @@ Lyra started more than 25 years ago as a hobby project of the owner. One church 
 | Slide | A page of a song text. A slide covers the slide before it in full |
 | Picture | An image in a song text, stored in the data folder |
 | Theme | Font, sizes and colours of the presentation, with a light and a dark colour set (old name: style) |
-| List | A named, ordered set of songs |
+| List | A named set of songs. A song list keeps its songs in an order. A search list keeps a search and shows its current results |
+| Song tag | A short label of a song, such as `#advent`. The UI calls it "Tag". It is not a markup tag |
 | History | The songs shown in this session |
 | Presentation | The window on the projector |
 | Live zone | The part of the main window that controls the presentation |

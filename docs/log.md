@@ -2,6 +2,15 @@
 
 Newest entry first.
 
+## 2026-12-14 – Song tags, search lists and a new lists pane
+
+- A song has song tags (`tags`, lower case, without "#"). The detail view shows them as badges. A click on a badge searches the tag. The editor has a tag field: "#tag" and Enter adds a tag, the field proposes the known tags, and "x" or Backspace removes a tag.
+- The search takes "#tag" words: the song must have a song tag that starts with the word. `SongTags` in `Lyra.Core` holds the rules. New tests in `TagTests`.
+- A list is a song list or a search list. A search list keeps `query` and `titleOnly` and runs the search each time. "Save as list" above the library results makes one. "Copy as song list" turns the current results into a song list. A search list takes no song from "Add to list".
+- The lists pane shows all lists at the top, each with an icon for its kind (history, song list, saved search) and its count. Below: the kind, the name, then the number field (song list) or the search field (search list), and the songs. Alt+↑, Alt+↓ and Del move and remove a song in a song list.
+- The sample data has song tags and the search list "Englische Lieder". New screenshots: `lists-*` and `lists-search-*`.
+- The data format stays at version 1. The new fields are optional, so old files load without a change.
+
 ## 2026-12-14 – Release 0.6.0
 
 - `VERSION` is 0.6.0. The release notes name slides and pictures, tag proposals, the live switch, movable columns, the theme editor and the update check.

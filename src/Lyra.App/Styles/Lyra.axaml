@@ -87,6 +87,51 @@
     <Setter Property="Padding" Value="8,3,10,3" />
     <Setter Property="HorizontalAlignment" Value="Left" />
   </Style>
+  <!-- A tag of a song as a round badge ("#advent"). A click on it in the song view searches the tag. -->
+  <Style Selector="Button.tag">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="Padding" Value="9,2" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+  </Style>
+  <Style Selector="Button.tag:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentBase}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+  </Style>
+  <!-- The "x" in a tag badge of the editor. -->
+  <Style Selector="Button.tagRemove">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="2,0" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+    <Setter Property="Opacity" Value="0.7" />
+  </Style>
+  <Style Selector="Button.tagRemove:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />
+  </Style>
+  <Style Selector="Border.tagBadge">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="CornerRadius" Value="11" />
+    <Setter Property="Padding" Value="9,2,4,2" />
+    <Setter Property="Margin" Value="0,3,6,3" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- The name of the selected list: it looks like a heading, but you can type in it. -->
+  <Style Selector="TextBox.listName">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
   <Style Selector="TextBlock.songIcon">
     <Setter Property="FontFamily" Value="{StaticResource Lyra.IconFont}" />
     <Setter Property="Text" Value="{StaticResource Icon.Song}" />

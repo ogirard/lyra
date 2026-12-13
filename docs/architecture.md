@@ -49,9 +49,9 @@ docs/
 
 | Type | Fields |
 |---|---|
-| `Song` | `id` (GUID), `number` (unique integer), `title`, `text` (Lyra markup), `remark`, `themeId` (optional), `created`, `modified` |
+| `Song` | `id` (GUID), `number` (unique integer), `title`, `text` (Lyra markup), `remark`, `themeId` (optional), `tags` (song tags: lower case, without "#"), `created`, `modified` |
 | `Theme` | `id`, `name`, text font and size, title mode, title font and size, a `light` and a `dark` colour set (text, background, title text, title background, accent), optional background image (stored in the data folder) |
-| `SongList` | `id`, `name`, `created`, ordered `songIds` |
+| `SongList` | `id`, `name`, `created`, ordered `songIds`. A search list has `query` and `titleOnly` instead, and Lyra runs the search each time it shows the list |
 | `Settings` | UI language, app theme mode (light, dark, auto), presentation mode (light, dark), default theme, presentation screen, key map, update source, mail address for crash reports |
 
 A song id is a GUID, so a number change does not break a list.
@@ -200,6 +200,7 @@ The canvas scales the frame to the screen. `Pictures` loads the pictures of the 
 - One field. The search runs on each key press with a short delay.
 - An integer finds the exact number first, then numbers that start with it.
 - Other words: prefix match on normalised words (lower case, no diacritics, ä = ae also matches). All words must match (AND). Quotes make a phrase.
+- A word with "#" is a song tag: the song must have a song tag that starts with it (`#adv` finds `#advent`). It works together with the other words.
 - Rank: number, then title, then first line, then other text.
 - The result list shows the line that matched.
 

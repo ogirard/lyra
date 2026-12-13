@@ -9,6 +9,9 @@ public sealed record Song
     public string Text { get; init; } = "";
     public string Remark { get; init; } = "";
 
+    /// <summary>Short labels without "#", in the form of <see cref="SongTags.Normalize"/>.</summary>
+    public IReadOnlyList<string> Tags { get; init; } = [];
+
     /// <summary>The theme of this song. Null means the default theme.</summary>
     public Guid? ThemeId { get; init; }
 

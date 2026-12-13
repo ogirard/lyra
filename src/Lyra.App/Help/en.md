@@ -22,6 +22,8 @@ Type a number or a word of the song into the search at the top. Enter shows the 
 - Use ↑ and ↓ to select another song in the list.
 - "Show" in the song shows this song on the projector.
 - "Search titles only" searches only in the titles.
+- Use # to search for tags: "#advent" finds all songs with this tag. A click on a tag in a song also searches it.
+- "Save as list" above the results makes a list from the search.
 
 [keys] Ctrl+F / / :: Search
 [keys] 123 + Enter :: Show the song with this number
@@ -58,18 +60,22 @@ While a song is live, you choose at the top of the live zone where it shows:
 [keys] Esc :: Leave full screen
 
 # Lists {#lists}
-A list holds the songs for one service, in their order.
+All lists are at the top. The icon shows the kind of the list.
 
-- "New list" makes a list. Add songs with their number.
+- A **song list** holds the songs for one service, in their order. "+" makes a song list. Add songs with their number, or in a song with the menu ···. Alt+↑ and Alt+↓ move a song, Del removes it.
+- A **saved search** always shows the current results of a search, for example "#christmas". You can change the search, but not the order. "Copy as song list" makes a song list from it.
+- **Shown today** collects all songs that you showed today. "Save as list" makes a song list from them.
 - The arrow at the far right of the live zone shows the next song of the list.
-- "Shown today" collects all songs that you showed today. "Save as list" makes a list from them.
-- In a song, the menu ··· adds the song to a list.
 
 [keys] {next} :: Next song
 [keys] {previous} :: Previous song
+[keys] Alt+↑ / Alt+↓ :: Move a song in the song list
+[keys] Del :: Remove a song from the song list
 
 # Edit songs {#edit}
 "Edit" opens the editor. Ctrl+N makes a new song. The text is plain text with a few marks for the form. The buttons above the text set these marks for you.
+
+Tags sort a song, for example "#advent" or "#kids". Type a tag and press Enter. Lyra proposes the tags that exist. The "x" on a tag removes it.
 
 Type "<": Lyra proposes all marks, with a short explanation. In a picture line, Lyra proposes the values after align=" and width=". Ctrl+Space opens the proposals at any place.
 

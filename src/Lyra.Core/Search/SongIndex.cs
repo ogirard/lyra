@@ -69,10 +69,31 @@ public sealed class SongIndex
     /// <summary>All songs in number order.</summary>
     public IReadOnlyList<Song> All => _entries.Select(e => e.Song).ToList();
 
+    /// <summary>All tags of all songs, with the count of songs, in alphabetical order.</summary>
+    public IReadOnlyList<(string Tag, int Count)> Tags =>
+        _entries
+            .SelectMany(e => e.Song.Tags)
+            .GroupBy(t => t)
+            .Select(g => (g.Key, g.Count()))
+            .OrderBy(t => t.Key, StringComparer.Ordinal)
+            .ToList();
+
     public IReadOnlyList<SearchHit> Search(string? query, bool titleOnly = false, int limit = 500)
     {
         var parsed = SearchQuery.Parse(query);
-        if (parsed.IsEmpty)
+        var hits = Find(parsed, titleOnly, parsed.Tags.Count == 0 ? limit : int.MaxValue);
+        return parsed.Tags.Count == 0
+            ? hits
+            : hits.Where(h => HasTags(h.Song, parsed.Tags)).Take(limit).ToList();
+    }
+
+    /// <summary>The song has, for each tag of the search, a tag that starts with it.</summary>
+    private static bool HasTags(Song song, IReadOnlyList<string> tags) =>
+        tags.All(t => song.Tags.Any(s => s.StartsWith(t, StringComparison.Ordinal)));
+
+    private List<SearchHit> Find(SearchQuery parsed, bool titleOnly, int limit)
+    {
+        if (parsed.Numbers.Count == 0 && parsed.Words.Count == 0 && parsed.Phrases.Count == 0)
         {
             return _entries
                 .Select(e => new SearchHit(e.Song, HitKind.Text, 0, FirstLineOf(e)))

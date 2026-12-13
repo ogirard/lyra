@@ -25,6 +25,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
         Title = song.Title;
         Text = song.Text;
         Remark = song.Remark;
+        Tags = new ObservableCollection<TagItem>(song.Tags.Select(t => new TagItem(t)));
         ThemeChoices = new ObservableCollection<ThemeChoice>([
             new ThemeChoice(null, Loc.T("editor.theme.default")),
             .. host.Store.Themes.Select(t => new ThemeChoice(t.Id, t.Name)),
@@ -61,6 +62,30 @@ public sealed partial class SongEditorViewModel : ObservableObject
     public event EventHandler<Song?>? Closed;
 
     public ObservableCollection<ThemeChoice> ThemeChoices { get; }
+
+    public ObservableCollection<TagItem> Tags { get; }
+
+    /// <summary>The tags of all songs, as "#tag", for the proposals of the tag field.</summary>
+    public IReadOnlyList<string> KnownTags =>
+        _host.Index.Tags.Select(t => SongTags.Label(t.Tag)).ToList();
+
+    /// <summary>Adds a tag from the text of the tag field. It returns false for an empty tag.</summary>
+    public bool AddTag(string? text)
+    {
+        var tags = SongTags.Add(Tags.Select(t => t.Tag), text ?? "");
+        if (SongTags.Normalize(text).Length == 0)
+        {
+            return false;
+        }
+        Tags.Clear();
+        foreach (var tag in tags)
+        {
+            Tags.Add(new TagItem(tag));
+        }
+        return true;
+    }
+
+    public void RemoveTag(TagItem tag) => Tags.Remove(tag);
 
     [ObservableProperty]
     public partial string Number { get; set; }
@@ -134,6 +159,7 @@ public sealed partial class SongEditorViewModel : ObservableObject
             Text = Text.Replace("\r\n", "\n"),
             Remark = Remark.Trim(),
             ThemeId = SelectedTheme?.Id,
+            Tags = Tags.Select(t => t.Tag).ToList(),
         };
 
     [RelayCommand]

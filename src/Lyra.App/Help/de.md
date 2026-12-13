@@ -22,6 +22,8 @@ Tippe in die Suche oben eine Nummer oder ein Wort aus dem Lied. Enter zeigt das 
 - Mit ↑ und ↓ wählst Du ein anderes Lied in der Liste.
 - „Zeigen“ im Lied zeigt dieses Lied auf dem Beamer.
 - „Nur im Titel suchen“ sucht nur in den Titeln.
+- Mit # suchst Du nach Tags: „#advent“ findet alle Lieder mit diesem Tag. Ein Klick auf ein Tag im Lied sucht es auch.
+- „Als Liste speichern“ über den Treffern macht aus der Suche eine Liste.
 
 [keys] Ctrl+F / / :: Suchen
 [keys] 123 + Enter :: Lied mit dieser Nummer zeigen
@@ -58,18 +60,22 @@ Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
 [keys] Esc :: Vollbild verlassen
 
 # Listen {#lists}
-Eine Liste hält die Lieder für einen Gottesdienst in ihrer Reihenfolge.
+Oben stehen alle Listen. Das Symbol zeigt die Art der Liste.
 
-- „Neue Liste“ erstellt eine Liste. Füge Lieder mit ihrer Nummer hinzu.
+- Eine **Liederliste** hält die Lieder für einen Gottesdienst in ihrer Reihenfolge. „+“ erstellt eine Liederliste. Füge Lieder mit ihrer Nummer hinzu, oder im Lied mit dem Menü ···. Alt+↑ und Alt+↓ verschieben ein Lied, Entf entfernt es.
+- Eine **gespeicherte Suche** zeigt immer die aktuellen Treffer einer Suche, zum Beispiel „#weihnachten“. Du kannst die Suche ändern, aber nicht die Reihenfolge. „Als Liederliste kopieren“ macht daraus eine Liederliste.
+- **Heute gezeigt** sammelt alle Lieder, die Du heute gezeigt hast. „Als Liste speichern“ macht daraus eine Liederliste.
 - Der Pfeil ganz rechts im Live-Bereich zeigt das nächste Lied der Liste.
-- „Heute gezeigt“ sammelt alle Lieder, die Du heute gezeigt hast. „Als Liste speichern“ macht daraus eine Liste.
-- Im Lied fügt das Menü ··· das Lied zu einer Liste hinzu.
 
 [keys] {next} :: Nächstes Lied
 [keys] {previous} :: Voriges Lied
+[keys] Alt+↑ / Alt+↓ :: Lied in der Liederliste verschieben
+[keys] Entf :: Lied aus der Liederliste entfernen
 
 # Lieder bearbeiten {#edit}
 „Bearbeiten“ öffnet den Editor. Ctrl+N erstellt ein neues Lied. Der Text ist einfacher Text mit wenigen Zeichen für die Form. Die Knöpfe über dem Text setzen diese Zeichen für Dich.
+
+Tags ordnen ein Lied, zum Beispiel „#advent“ oder „#kinder“. Tippe ein Tag und drücke Enter. Lyra schlägt die Tags vor, die es schon gibt. Das „x“ am Tag entfernt es.
 
 Tippe „<“: Lyra schlägt alle Zeichen vor, mit einer kurzen Erklärung. In einer Bild-Zeile schlägt Lyra nach align=" und width=" die Werte vor. Ctrl+Space öffnet die Vorschläge an jeder Stelle.
 

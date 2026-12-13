@@ -356,12 +356,45 @@ public sealed partial class MainViewModel : ObservableObject
         {
             ThemeId = song.ThemeId,
             Remark = song.Remark,
+            Tags = song.Tags,
         };
         OpenEditor(copy, isNew: true);
     }
 
+    /// <summary>The song lists for "Add to list". A search list takes no song.</summary>
     public IReadOnlyList<SongList> AllLists =>
-        Host.Store.Lists.OrderByDescending(l => l.Created).ToList();
+        Host.Store.Lists.Where(l => !l.IsSearch).OrderByDescending(l => l.Created).ToList();
+
+    /// <summary>A click on a tag badge: searches all songs with this tag.</summary>
+    [RelayCommand]
+    private void SearchTag(string tag)
+    {
+        Section = Section.Library;
+        Query = SongTags.Label(tag);
+        RunSearch();
+        FocusSearchRequested?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Saves the active search as a search list and opens it.</summary>
+    [RelayCommand]
+    private void SaveSearchAsList()
+    {
+        var query = Query.Trim();
+        if (query.Length == 0)
+        {
+            return;
+        }
+        var list = Host.Store.SaveList(
+            SongList.CreateSearch(query, query, TitleOnly) with
+            {
+                Author = Environment.UserName,
+            }
+        );
+        ActionTrail.Add("Lists: save search");
+        Section = Section.Lists;
+        Lists.Select(list.Id);
+        ShowToast(Loc.F("lists.searchSaved", query), null);
+    }
 
     public void AddToList(SongList list)
     {

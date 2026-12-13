@@ -19,6 +19,28 @@
           </Border>
           <TextBlock Classes="h1" Text="{Binding Detail.Title}" />
           <TextBlock Classes="quiet" Text="{Binding Detail.ThemeName}" />
+          <ItemsControl
+            Margin="0,6,0,-6"
+            ItemsSource="{Binding Detail.Tags}"
+            IsVisible="{Binding Detail.HasTags}"
+          >
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:TagItem">
+                <Button
+                  Classes="tag"
+                  Content="{Binding Label}"
+                  Command="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).SearchTagCommand}"
+                  CommandParameter="{Binding Tag}"
+                  ToolTip.Tip="{l:Tr tags.searchTip}"
+                />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
         </StackPanel>
         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
           <Button Classes="primary" Command="{Binding PresentSelectedCommand}">
