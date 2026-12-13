@@ -1,4 +1,8 @@
 {
+  "1.0.0": {
+    "de": "Lyra 1.0. Lieder haben jetzt Tags wie #advent. Die Suche findet sie mit #, und ein Klick auf ein Tag sucht es. Eine Suche kannst Du als Liste speichern: Sie zeigt immer die aktuellen Treffer. Die Listen haben ein Symbol für ihre Art und ein Feld zum Filtern. Im Vollbild erscheint die Liednummer mit den Knöpfen, auf einer Leiste aus Glas.",
+    "en": "Lyra 1.0. Songs now have tags such as #advent. The search finds them with #, and a click on a tag searches it. You can save a search as a list: it always shows the current results. The lists have an icon for their kind and a field to filter them. In full screen, the song number shows with the buttons, on a bar of glass."
+  },
   "0.6.0": {
     "de": "Lieder können Seiten und Bilder haben. Der Editor schlägt die Zeichen nach «<» vor. Im Live-Bereich wählst Du «Vollbild | Beamer | Aus», und ein roter Punkt zeigt, dass ein Fenster das Lied zeigt. Die Spalten lassen sich breiter und schmaler ziehen. Themes haben einen Bearbeiten-Modus, einen Farbwähler und ein Hintergrundbild pro Modus. «Nacht», «Papier» und «See» sind immer da. «Über Lyra» zeigt die Version und sucht auf Knopfdruck nach Updates.",
     "en": "Songs can have slides and pictures. The editor proposes the marks after “<”. In the live zone you choose “Full screen | Projector | Off”, and a red dot shows that a window shows the song. You can drag the columns wider and narrower. Themes have an edit mode, a colour picker and a background picture for each mode. “Nacht”, “Papier” and “See” are always there. “About Lyra” shows the version and checks for updates with a button."

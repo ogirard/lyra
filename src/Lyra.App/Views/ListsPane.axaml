@@ -8,10 +8,22 @@
 >
   <!-- Top: all lists, each with the icon of its kind. Below: the selected list and its songs. -->
   <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
-    <Grid Margin="16,12,10,4" ColumnDefinitions="*,Auto">
-      <TextBlock Classes="label" Text="{l:Tr lists.title}" VerticalAlignment="Center" />
+    <Grid Margin="12,10,10,6" ColumnDefinitions="*,Auto">
+      <TextBox Text="{Binding Filter}" PlaceholderText="{l:Tr lists.filter}">
+        <TextBox.InnerLeftContent>
+          <TextBlock
+            Classes="icon"
+            Text="{StaticResource Icon.Search}"
+            FontSize="11"
+            Opacity="0.6"
+            Margin="10,0,0,0"
+            VerticalAlignment="Center"
+          />
+        </TextBox.InnerLeftContent>
+      </TextBox>
       <Button
         Grid.Column="1"
+        Margin="6,0,0,0"
         Classes="icon subtle"
         Command="{Binding NewListCommand}"
         ToolTip.Tip="{l:Tr lists.new}"
@@ -23,8 +35,8 @@
       x:Name="ListChoice"
       Grid.Row="1"
       MaxHeight="236"
-      ItemsSource="{Binding Entries}"
-      SelectedItem="{Binding SelectedEntry}"
+      ItemsSource="{Binding VisibleEntries}"
+      SelectedItem="{Binding PickedEntry}"
     >
       <ListBox.ItemTemplate>
         <DataTemplate x:DataType="vm:ListEntry">

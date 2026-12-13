@@ -60,7 +60,7 @@ While a song is live, you choose at the top of the live zone where it shows:
 [keys] Esc :: Leave full screen
 
 # Lists {#lists}
-All lists are at the top. The icon shows the kind of the list.
+All lists are at the top. The icon shows the kind of the list. The field above them filters the lists by their name.
 
 - A **song list** holds the songs for one service, in their order. "+" makes a song list. Add songs with their number, or in a song with the menu ···. Alt+↑ and Alt+↓ move a song, Del removes it.
 - A **saved search** always shows the current results of a search, for example "#christmas". You can change the search, but not the order. "Copy as song list" makes a song list from it.

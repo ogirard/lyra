@@ -72,7 +72,7 @@
   "tags.placeholder": "#tag and Enter",
   "tags.remove": "Remove tag",
   "tags.searchTip": "Search all songs with this tag",
-  "lists.title": "Lists",
+  "lists.filter": "Filter lists",
   "lists.kind.songs": "Song list",
   "lists.kind.search": "Saved search",
   "lists.kind.history": "Songs that you showed today",

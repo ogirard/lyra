@@ -60,7 +60,7 @@ Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
 [keys] Esc :: Vollbild verlassen
 
 # Listen {#lists}
-Oben stehen alle Listen. Das Symbol zeigt die Art der Liste.
+Oben stehen alle Listen. Das Symbol zeigt die Art der Liste. Das Feld darüber filtert die Listen nach ihrem Namen.
 
 - Eine **Liederliste** hält die Lieder für einen Gottesdienst in ihrer Reihenfolge. „+“ erstellt eine Liederliste. Füge Lieder mit ihrer Nummer hinzu, oder im Lied mit dem Menü ···. Alt+↑ und Alt+↓ verschieben ein Lied, Entf entfernt es.
 - Eine **gespeicherte Suche** zeigt immer die aktuellen Treffer einer Suche, zum Beispiel „#weihnachten“. Du kannst die Suche ändern, aber nicht die Reihenfolge. „Als Liederliste kopieren“ macht daraus eine Liederliste.

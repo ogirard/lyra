@@ -2,6 +2,15 @@
 
 Newest entry first.
 
+## 2026-12-14 – Release 1.0.0
+
+- `VERSION` is 1.0.0, on the request of the owner. The release notes name song tags, search lists, the list filter and the full screen overlay.
+- The data format stays at version 1. The new fields are optional.
+
+## 2026-12-14 – Filter for the lists
+
+- A field above the lists filters them by name. "Shown today" always stays. The column shows about seven lists, then a scroll bar. A list that the filter hides stays open below.
+
 ## 2026-12-14 – Homepage as feature highlights
 
 - The hero text names the problem and how Lyra solves it, without keys or other details of use.

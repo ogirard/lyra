@@ -50,6 +50,46 @@ public sealed partial class ListsViewModel : ObservableObject
 
     public ObservableCollection<ListEntry> Entries { get; } = [];
 
+    /// <summary>The entries that match <see cref="Filter"/>. "Shown today" always stays.</summary>
+    public ObservableCollection<ListEntry> VisibleEntries { get; } = [];
+
+    [ObservableProperty]
+    public partial string Filter { get; set; } = "";
+
+    /// <summary>
+    /// The selection of the list column. It is null when the filter hides the selected list, but
+    /// the selected list stays open below.
+    /// </summary>
+    [ObservableProperty]
+    public partial ListEntry? PickedEntry { get; set; }
+
+    partial void OnPickedEntryChanged(ListEntry? value)
+    {
+        if (value is not null && !ReferenceEquals(value, SelectedEntry))
+        {
+            SelectedEntry = value;
+        }
+    }
+
+    partial void OnFilterChanged(string value) => ApplyFilter();
+
+    private void ApplyFilter()
+    {
+        var text = Filter.Trim();
+        VisibleEntries.Clear();
+        foreach (
+            var entry in Entries.Where(e =>
+                e.IsHistory
+                || text.Length == 0
+                || e.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase)
+            )
+        )
+        {
+            VisibleEntries.Add(entry);
+        }
+        PickedEntry = VisibleEntries.FirstOrDefault(e => ReferenceEquals(e, SelectedEntry));
+    }
+
     public ObservableCollection<SongItem> Items { get; } = [];
 
     [ObservableProperty]
@@ -104,6 +144,7 @@ public sealed partial class ListsViewModel : ObservableObject
         ListTitleOnly = value?.List?.TitleOnly ?? false;
         _loading = false;
         AddError = "";
+        PickedEntry = VisibleEntries.FirstOrDefault(e => ReferenceEquals(e, value));
         LoadItems();
         OnPropertyChanged(nameof(HasSelection));
         OnPropertyChanged(nameof(IsRealList));
@@ -175,6 +216,7 @@ public sealed partial class ListsViewModel : ObservableObject
             : Entries.FirstOrDefault(e => e.List?.Id == selectedId && selectedId is not null)
                 ?? Entries.Skip(1).FirstOrDefault()
                 ?? Entries[0];
+        ApplyFilter();
         LoadItems();
     }
 

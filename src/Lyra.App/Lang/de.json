@@ -72,7 +72,7 @@
   "tags.placeholder": "#tag und Enter",
   "tags.remove": "Tag entfernen",
   "tags.searchTip": "Alle Lieder mit diesem Tag suchen",
-  "lists.title": "Listen",
+  "lists.filter": "Listen filtern",
   "lists.kind.songs": "Liederliste",
   "lists.kind.search": "Gespeicherte Suche",
   "lists.kind.history": "Lieder, die Du heute gezeigt hast",
