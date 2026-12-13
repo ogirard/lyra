@@ -109,8 +109,7 @@ public static class ScreenshotCommand
                 var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 810 };
                 var controls = new PresentationControls { DataContext = vm.Live };
                 here.AddControls(controls);
-                controls.Transitions = null;
-                controls.Opacity = 1;
+                here.ShowOverlayNow();
                 here.Show();
                 Wait(300);
                 Save(here, $"here-{lang}-{mode}");

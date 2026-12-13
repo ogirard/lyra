@@ -53,7 +53,7 @@ While a song is live, you choose at the top of the live zone where it shows:
 - "Projector" (or "Window" without a second screen) shows the song in the projector window. Without a projector, the window shows the same buttons as the full screen when you move the mouse. "Open full screen" changes to the full screen.
 - "Off" closes the window. The presentation continues in the live zone.
 - The dot next to "Live" glows red while a window shows the song. Without a song, it is an empty ring.
-- "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The song number shows quietly at the top left.
+- "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The song number shows at the top left with them. A permanent number or title is a setting of the theme.
 - Esc leaves the full screen.
 
 [keys] F5 :: Full screen on this screen

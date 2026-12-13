@@ -53,7 +53,7 @@ Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
 - „Beamer“ (oder „Fenster“ ohne zweiten Bildschirm) zeigt das Lied im Beamer-Fenster. Das Fenster ohne Beamer zeigt bei einer Mausbewegung die gleichen Knöpfe wie das Vollbild. „Vollbild öffnen“ wechselt ins Vollbild.
 - „Aus“ schliesst das Fenster. Die Präsentation läuft im Live-Bereich weiter.
 - Der Punkt neben „Live“ leuchtet rot, solange ein Fenster das Lied zeigt. Ohne Lied ist er ein leerer Kreis.
-- „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Oben links steht leise die Liednummer.
+- „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Mit ihnen erscheint oben links die Liednummer. Eine feste Nummer oder einen Titel stellst Du im Theme ein.
 - Esc verlässt das Vollbild.
 
 [keys] F5 :: Vollbild auf diesem Bildschirm

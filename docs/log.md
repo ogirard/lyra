@@ -2,6 +2,16 @@
 
 Newest entry first.
 
+## 2026-12-14 – Homepage as feature highlights
+
+- The hero text names the problem and how Lyra solves it, without keys or other details of use.
+- "Was Lyra kann" has six short highlights. The gallery title is "Drei schöne Standard-Themes für den Beamer" and says that you can add your own themes. The gallery shows two more screenshots: lists with saved searches, and slides with pictures.
+
+## 2026-12-14 – Full screen overlay
+
+- In "full screen here" and in the window, the song number at the top left shows and hides with the controls. A permanent number or title is a setting of the theme.
+- The control bar is glass (`surface-glass`) over a blurred copy of the song. `BackdropBlur` draws the part of the `SongCanvas` behind the bar with a blur, and draws again after each draw of the canvas.
+
 ## 2026-12-14 – Song tags, search lists and a new lists pane
 
 - A song has song tags (`tags`, lower case, without "#"). The detail view shows them as badges. A click on a badge searches the tag. The editor has a tag field: "#tag" and Enter adds a tag, the field proposes the known tags, and "x" or Backspace removes a tag.

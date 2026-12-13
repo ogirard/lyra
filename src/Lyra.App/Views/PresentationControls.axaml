@@ -3,6 +3,7 @@
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:l="using:Lyra.App.Services"
   xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:p="using:Lyra.App.Presentation"
   x:Class="Lyra.App.Views.PresentationControls"
   x:DataType="vm:LiveViewModel"
 >
@@ -15,181 +16,179 @@
     </Style>
   </UserControl.Styles>
   <Panel>
-    <Border
-      Classes="overlayBar"
-      HorizontalAlignment="Center"
-      VerticalAlignment="Bottom"
-      Margin="24,0,24,28"
-    >
-      <StackPanel Orientation="Horizontal" Spacing="10">
-        <Button
-          Classes="overlay songStep"
-          Command="{Binding PreviousSongCommand}"
-          IsEnabled="{Binding HasNeighbors}"
-          ToolTip.Tip="{Binding PreviousLabel}"
-          l:KeyHints.Keys="{Binding PreviousKey}"
-        >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.SongPrevious}" />
-        </Button>
+    <Panel HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,28">
+      <p:BackdropBlur CornerRadius="{StaticResource Lyra.Radius.Xl}" />
+      <Border Classes="overlayBar">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button
+            Classes="overlay songStep"
+            Command="{Binding PreviousSongCommand}"
+            IsEnabled="{Binding HasNeighbors}"
+            ToolTip.Tip="{Binding PreviousLabel}"
+            l:KeyHints.Keys="{Binding PreviousKey}"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.SongPrevious}" />
+          </Button>
 
-        <Border Classes="well" Padding="12,10">
-          <StackPanel Spacing="8">
-            <Grid ColumnDefinitions="*,Auto">
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBlock Classes="songIcon" FontSize="14" />
+          <Border Classes="well" Padding="12,10">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Classes="songIcon" FontSize="14" />
+                  <TextBlock
+                    Text="{Binding Title}"
+                    Classes="h3"
+                    TextTrimming="CharacterEllipsis"
+                    MaxWidth="520"
+                  />
+                </StackPanel>
                 <TextBlock
-                  Text="{Binding Title}"
-                  Classes="h3"
-                  TextTrimming="CharacterEllipsis"
-                  MaxWidth="520"
+                  Grid.Column="1"
+                  Text="{Binding SourceLabel}"
+                  Classes="quiet"
+                  Margin="16,0,0,0"
+                  VerticalAlignment="Center"
                 />
-              </StackPanel>
-              <TextBlock
-                Grid.Column="1"
-                Text="{Binding SourceLabel}"
-                Classes="quiet"
-                Margin="16,0,0,0"
-                VerticalAlignment="Center"
-              />
-            </Grid>
-            <StackPanel Orientation="Horizontal" Spacing="6">
-              <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasSlides}">
-                <Button
-                  Classes="overlay"
-                  Command="{Binding PreviousSlideCommand}"
-                  ToolTip.Tip="{l:Tr live.previousSlide}"
-                  l:KeyHints.Keys="Left"
-                >
-                  <TextBlock Classes="icon" Text="{StaticResource Icon.SlidePrevious}" />
-                </Button>
-                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                  <TextBlock Classes="icon" Text="{StaticResource Icon.Slide}" FontSize="12" />
-                  <TextBlock Text="{Binding SlidePosition}" />
+              </Grid>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasSlides}">
+                  <Button
+                    Classes="overlay"
+                    Command="{Binding PreviousSlideCommand}"
+                    ToolTip.Tip="{l:Tr live.previousSlide}"
+                    l:KeyHints.Keys="Left"
+                  >
+                    <TextBlock Classes="icon" Text="{StaticResource Icon.SlidePrevious}" />
+                  </Button>
+                  <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock Classes="icon" Text="{StaticResource Icon.Slide}" FontSize="12" />
+                    <TextBlock Text="{Binding SlidePosition}" />
+                  </StackPanel>
+                  <Button
+                    Classes="overlay"
+                    Command="{Binding NextSlideCommand}"
+                    ToolTip.Tip="{l:Tr live.nextSlide}"
+                    l:KeyHints.Keys="Right"
+                  >
+                    <TextBlock Classes="icon" Text="{StaticResource Icon.SlideNext}" />
+                  </Button>
+                  <Border Width="1" Margin="4,4" Background="{DynamicResource Lyra.LineSoft}" />
                 </StackPanel>
                 <Button
                   Classes="overlay"
-                  Command="{Binding NextSlideCommand}"
-                  ToolTip.Tip="{l:Tr live.nextSlide}"
-                  l:KeyHints.Keys="Right"
+                  Command="{Binding TopCommand}"
+                  ToolTip.Tip="{l:Tr live.top}"
+                  l:KeyHints.Keys="Home"
                 >
-                  <TextBlock Classes="icon" Text="{StaticResource Icon.SlideNext}" />
+                  <TextBlock Classes="icon" Text="{StaticResource Icon.Top}" />
                 </Button>
-                <Border Width="1" Margin="4,4" Background="{DynamicResource Lyra.LineSoft}" />
+                <Button
+                  Classes="overlay"
+                  Command="{Binding PageUpCommand}"
+                  ToolTip.Tip="{l:Tr live.pageUp}"
+                  l:KeyHints.Keys="Shift+Space"
+                >
+                  <TextBlock Classes="icon" Text="{StaticResource Icon.Up}" />
+                </Button>
+                <Button
+                  Classes="overlay"
+                  Command="{Binding PageDownCommand}"
+                  ToolTip.Tip="{l:Tr live.pageDown}"
+                  l:KeyHints.Keys="Space"
+                >
+                  <TextBlock Classes="icon" Text="{StaticResource Icon.Down}" />
+                </Button>
+                <Button
+                  Classes="overlay"
+                  Command="{Binding EndCommand}"
+                  ToolTip.Tip="{l:Tr live.end}"
+                  l:KeyHints.Keys="End"
+                >
+                  <TextBlock Classes="icon" Text="{StaticResource Icon.End}" />
+                </Button>
+                <Border
+                  Width="1"
+                  Margin="4,4"
+                  Background="{DynamicResource Lyra.LineSoft}"
+                  IsVisible="{Binding HasAnchors}"
+                />
+                <ItemsControl ItemsSource="{Binding Anchors}" VerticalAlignment="Center">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="6" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AnchorButton">
+                      <Button
+                        Classes="chip"
+                        Classes.current="{Binding IsCurrent}"
+                        Content="{Binding Name}"
+                        Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
+                        CommandParameter="{Binding}"
+                        l:KeyHints.Keys="{Binding Key}"
+                      />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
               </StackPanel>
-              <Button
-                Classes="overlay"
-                Command="{Binding TopCommand}"
-                ToolTip.Tip="{l:Tr live.top}"
-                l:KeyHints.Keys="Home"
-              >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.Top}" />
-              </Button>
-              <Button
-                Classes="overlay"
-                Command="{Binding PageUpCommand}"
-                ToolTip.Tip="{l:Tr live.pageUp}"
-                l:KeyHints.Keys="Shift+Space"
-              >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.Up}" />
-              </Button>
-              <Button
-                Classes="overlay"
-                Command="{Binding PageDownCommand}"
-                ToolTip.Tip="{l:Tr live.pageDown}"
-                l:KeyHints.Keys="Space"
-              >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.Down}" />
-              </Button>
-              <Button
-                Classes="overlay"
-                Command="{Binding EndCommand}"
-                ToolTip.Tip="{l:Tr live.end}"
-                l:KeyHints.Keys="End"
-              >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.End}" />
-              </Button>
-              <Border
-                Width="1"
-                Margin="4,4"
-                Background="{DynamicResource Lyra.LineSoft}"
-                IsVisible="{Binding HasAnchors}"
-              />
-              <ItemsControl ItemsSource="{Binding Anchors}" VerticalAlignment="Center">
-                <ItemsControl.ItemsPanel>
-                  <ItemsPanelTemplate>
-                    <StackPanel Orientation="Horizontal" Spacing="6" />
-                  </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate x:DataType="vm:AnchorButton">
-                    <Button
-                      Classes="chip"
-                      Classes.current="{Binding IsCurrent}"
-                      Content="{Binding Name}"
-                      Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
-                      CommandParameter="{Binding}"
-                      l:KeyHints.Keys="{Binding Key}"
-                    />
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
             </StackPanel>
+          </Border>
+
+          <Button
+            Classes="overlay songStep"
+            Command="{Binding NextSongCommand}"
+            IsEnabled="{Binding HasNeighbors}"
+            ToolTip.Tip="{Binding NextLabel}"
+            l:KeyHints.Keys="{Binding NextKey}"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.SongNext}" />
+          </Button>
+
+          <Border Width="1" Margin="2,6" Background="{DynamicResource Lyra.LineSoft}" />
+          <StackPanel Spacing="6" VerticalAlignment="Center">
+            <Button
+              Classes="overlay"
+              HorizontalAlignment="Stretch"
+              Command="{Binding ToggleBlankCommand}"
+              ToolTip.Tip="{l:Tr live.blankTip}"
+              l:KeyHints.Keys="B"
+            >
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
+                <TextBlock Text="{l:Tr live.blank}" />
+              </StackPanel>
+            </Button>
+            <!-- Full screen: leave it. In the normal window: switch to full screen. -->
+            <Button
+              Classes="overlay"
+              HorizontalAlignment="Stretch"
+              Command="{Binding ToggleHereCommand}"
+              ToolTip.Tip="{l:Tr here.leave}"
+              l:KeyHints.Keys="Esc"
+              IsVisible="{Binding IsHere}"
+            >
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.BackToWindow}" />
+                <TextBlock Text="{l:Tr here.leave}" />
+              </StackPanel>
+            </Button>
+            <Button
+              Classes="overlay"
+              HorizontalAlignment="Stretch"
+              Command="{Binding ToggleHereCommand}"
+              ToolTip.Tip="{l:Tr live.here.tip}"
+              l:KeyHints.Keys="F5"
+              IsVisible="{Binding !IsHere}"
+            >
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.FullScreen}" />
+                <TextBlock Text="{l:Tr here.open}" />
+              </StackPanel>
+            </Button>
           </StackPanel>
-        </Border>
-
-        <Button
-          Classes="overlay songStep"
-          Command="{Binding NextSongCommand}"
-          IsEnabled="{Binding HasNeighbors}"
-          ToolTip.Tip="{Binding NextLabel}"
-          l:KeyHints.Keys="{Binding NextKey}"
-        >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.SongNext}" />
-        </Button>
-
-        <Border Width="1" Margin="2,6" Background="{DynamicResource Lyra.LineSoft}" />
-        <StackPanel Spacing="6" VerticalAlignment="Center">
-          <Button
-            Classes="overlay"
-            HorizontalAlignment="Stretch"
-            Command="{Binding ToggleBlankCommand}"
-            ToolTip.Tip="{l:Tr live.blankTip}"
-            l:KeyHints.Keys="B"
-          >
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
-              <TextBlock Text="{l:Tr live.blank}" />
-            </StackPanel>
-          </Button>
-          <!-- Full screen: leave it. In the normal window: switch to full screen. -->
-          <Button
-            Classes="overlay"
-            HorizontalAlignment="Stretch"
-            Command="{Binding ToggleHereCommand}"
-            ToolTip.Tip="{l:Tr here.leave}"
-            l:KeyHints.Keys="Esc"
-            IsVisible="{Binding IsHere}"
-          >
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <TextBlock Classes="icon" Text="{StaticResource Icon.BackToWindow}" />
-              <TextBlock Text="{l:Tr here.leave}" />
-            </StackPanel>
-          </Button>
-          <Button
-            Classes="overlay"
-            HorizontalAlignment="Stretch"
-            Command="{Binding ToggleHereCommand}"
-            ToolTip.Tip="{l:Tr live.here.tip}"
-            l:KeyHints.Keys="F5"
-            IsVisible="{Binding !IsHere}"
-          >
-            <StackPanel Orientation="Horizontal" Spacing="8">
-              <TextBlock Classes="icon" Text="{StaticResource Icon.FullScreen}" />
-              <TextBlock Text="{l:Tr here.open}" />
-            </StackPanel>
-          </Button>
         </StackPanel>
-      </StackPanel>
-    </Border>
+      </Border>
+    </Panel>
   </Panel>
 </UserControl>

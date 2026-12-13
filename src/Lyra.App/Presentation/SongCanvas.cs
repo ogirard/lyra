@@ -102,8 +102,12 @@ public sealed class SongCanvas : Control
         set => SetValue(SlideProperty, value);
     }
 
+    /// <summary>After each draw. The blur behind the controls of "full screen here" follows it.</summary>
+    public event EventHandler? Drawn;
+
     public override void Render(DrawingContext context)
     {
+        Drawn?.Invoke(this, EventArgs.Empty);
         var bounds = new Rect(Bounds.Size);
         if (bounds.Width < 2 || bounds.Height < 2)
         {

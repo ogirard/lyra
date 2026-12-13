@@ -216,8 +216,9 @@
     <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
   </Style>
   <!-- The controls of "full screen here". -->
+  <!-- The controls of "full screen here": glass over a blurred copy of the song (BackdropBlur). -->
   <Style Selector="Border.overlayBar">
-    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceGlass}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Xl}" />

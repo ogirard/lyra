@@ -21,6 +21,7 @@ public sealed class PresentationWindow : Window
     private readonly PresentationState _state;
     private readonly SongCanvas _canvas;
     private Control? _controls;
+    private Panel? _overlay;
     private Func<KeyEventArgs, bool>? _keys;
     private DispatcherTimer? _hideTimer;
     private bool _windowed;
@@ -114,23 +115,15 @@ public sealed class PresentationWindow : Window
     }
 
     /// <summary>
-    /// Puts the controls (hidden until a mouse move) and the quiet song number over the song.
+    /// Puts the controls and the song number over the song. Both show on a mouse move and hide
+    /// together. A permanent number or title is a setting of the theme, not of this overlay.
     /// The controls stay clickable while they fade out, so that one click always acts.
     /// The screenshot tool calls this too.
     /// </summary>
     public void AddControls(Control controls)
     {
         _controls = controls;
-        controls.Opacity = 0;
-        controls.Transitions =
-        [
-            new Avalonia.Animation.DoubleTransition
-            {
-                Property = OpacityProperty,
-                Duration = TimeSpan.FromMilliseconds(150),
-            },
-        ];
-        // The song number shows quietly at the top left at all times (only in this mode).
+        // The song number at the top left, with the controls.
         var number = new TextBlock { Classes = { "number" }, FontSize = 20 };
         number.Bind(
             TextBlock.TextProperty,
@@ -143,7 +136,7 @@ public sealed class PresentationWindow : Window
             Margin = new Thickness(28, 22),
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
-            Opacity = 0.5 * _state.TextOpacity,
+            Opacity = 0.7 * _state.TextOpacity,
             IsHitTestVisible = false,
             Children =
             {
@@ -167,10 +160,33 @@ public sealed class PresentationWindow : Window
             else if (e.PropertyName == nameof(PresentationState.TextOpacity))
             {
                 // The number hides with the text (blank).
-                mark.Opacity = 0.5 * _state.TextOpacity;
+                mark.Opacity = 0.7 * _state.TextOpacity;
             }
         };
-        Content = new Panel { Children = { _canvas, mark, controls } };
+        _overlay = new Panel
+        {
+            Opacity = 0,
+            Transitions =
+            [
+                new Avalonia.Animation.DoubleTransition
+                {
+                    Property = OpacityProperty,
+                    Duration = TimeSpan.FromMilliseconds(150),
+                },
+            ],
+            Children = { mark, controls },
+        };
+        Content = new Panel { Children = { _canvas, _overlay } };
+    }
+
+    /// <summary>Shows the controls and the number at once, without the fade. For the screenshot tool.</summary>
+    public void ShowOverlayNow()
+    {
+        if (_overlay is not null)
+        {
+            _overlay.Transitions = null;
+            _overlay.Opacity = 1;
+        }
     }
 
     private void ShowHereWindow(Screen screen)
@@ -206,11 +222,11 @@ public sealed class PresentationWindow : Window
 
     private void ShowControls()
     {
-        if (_controls is null || _hideTimer is null)
+        if (_overlay is null || _hideTimer is null)
         {
             return;
         }
-        _controls.Opacity = 1;
+        _overlay.Opacity = 1;
         Cursor = Cursor.Default;
         _hideTimer.Stop();
         _hideTimer.Start();
@@ -219,13 +235,13 @@ public sealed class PresentationWindow : Window
     private void HideControls()
     {
         _hideTimer?.Stop();
-        if (_controls is null || _controls.IsPointerOver)
+        if (_overlay is null || _controls is null || _controls.IsPointerOver)
         {
             // The pointer rests on the controls: keep them.
             _hideTimer?.Start();
             return;
         }
-        _controls.Opacity = 0;
+        _overlay.Opacity = 0;
         Cursor = new Cursor(StandardCursorType.None);
     }
 
