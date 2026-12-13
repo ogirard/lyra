@@ -2,7 +2,7 @@
 
 Newest entry first.
 
-## 2026-12-13 – Help page and GitHub links
+## 2026-12-13 – Help page and GitHub links (0.5.0)
 
 - The app has a help page: the button "?" next to the settings, or F1. Topics at the left with a filter, the open topic at the right. The texts are in `src/Lyra.App/Help/de.md` and `en.md`, read by `HelpDocument` in `Lyra.Core`.
 - The list of all keys moved from the flyout in the live zone to the help topic "keys". The button "All keys" opens it.

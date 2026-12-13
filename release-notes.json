@@ -1,4 +1,8 @@
 {
+  "0.5.0": {
+    "de": "Neue Hilfe: F1 oder das Fragezeichen oben öffnet sie, mit allen Tasten und einer Suche. Lyra ist jetzt Open Source (MIT), mit Links zum Quellcode auf GitHub.",
+    "en": "New help: F1 or the question mark at the top opens it, with all keys and a search. Lyra is now open source (MIT), with links to the source code on GitHub."
+  },
   "0.4.0": {
     "de": "Neues Logo. Die Titelleiste gehört jetzt zu Lyra: Logo, Suche, Navigation und Fensterknöpfe in einer Zeile. Fett und Kursiv im Editor haben klare Symbole.",
     "en": "New logo. The title bar is now part of Lyra: logo, search, navigation and window buttons in one row. Bold and italic in the editor have clear symbols."
