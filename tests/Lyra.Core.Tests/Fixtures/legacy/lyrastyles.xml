@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lyra>
+  <Styles>
+    <Style id="aaaaaaaa-0000-0000-0000-000000000001" name="Weiss auf Schwarz" isdefault="yes">
+      <Foreground><color>#ffffff</color><font>Arial</font><fontsize>32</fontsize></Foreground>
+      <Background>
+        <color>#000000</color><image>
+          <uri></uri><cache></cache><transparency>0</transparency><scale>no</scale>
+        </image>
+      </Background>
+      <Title mode="None">
+        <Foreground>
+          <color>#4682b4</color><font></font><fontsize>0</fontsize>
+        </Foreground><Background>
+          <color>#ffffff</color>
+        </Background>
+      </Title>
+    </Style>
+    <Style id="aaaaaaaa-0000-0000-0000-000000000002" name="Mit Bild" isdefault="no">
+      <Foreground><color>#404040</color><font>Segoe UI</font><fontsize>22</fontsize></Foreground>
+      <Background>
+        <color>#ffffff</color><image>
+          <uri>C:\Bilder\x.jpg</uri><cache></cache><transparency>15</transparency><scale>no</scale>
+        </image>
+      </Background>
+      <Title mode="NumberAndTitle">
+        <Foreground>
+          <color>#ffffff</color><font>Segoe UI</font><fontsize>28</fontsize>
+        </Foreground><Background>
+          <color>#4595d2</color>
+        </Background>
+      </Title>
+    </Style>
+  </Styles>
+</lyra>

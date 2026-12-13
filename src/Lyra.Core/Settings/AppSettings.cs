@@ -1,0 +1,46 @@
+using Lyra.Core.Model;
+
+namespace Lyra.Core.Settings;
+
+public enum AppThemeMode
+{
+    Auto,
+    Light,
+    Dark,
+}
+
+/// <summary>
+/// The settings of this PC. They live in %LOCALAPPDATA%\Lyra\settings.json, outside the data
+/// folder, because one of them is the place of the data folder.
+/// </summary>
+public sealed record AppSettings
+{
+    /// <summary>"de", "en", or empty for the language of Windows.</summary>
+    public string Language { get; init; } = "";
+    public AppThemeMode AppTheme { get; init; } = AppThemeMode.Auto;
+    public ColorMode PresentationMode { get; init; } = ColorMode.Dark;
+
+    /// <summary>Empty means the default data folder.</summary>
+    public string DataFolder { get; init; } = "";
+
+    /// <summary>The folder for manual backups, for example in OneDrive. Empty means not set.</summary>
+    public string BackupFolder { get; init; } = "";
+
+    /// <summary>The device name of the projector screen. Empty means "a screen that is not the primary one".</summary>
+    public string PresentationScreen { get; init; } = "";
+
+    /// <summary>True gives the Lyra 2 direction: PageUp loads the next song.</summary>
+    public bool ReversePageKeys { get; init; }
+
+    public bool ShowNumberSplash { get; init; }
+    public double NumberSplashSeconds { get; init; } = 2;
+
+    /// <summary>The address of the update server. Empty means the address of the install.</summary>
+    public string UpdateSource { get; init; } = "";
+    public bool CheckForUpdates { get; init; } = true;
+
+    public string CrashMailAddress { get; init; } = "";
+
+    /// <summary>Main window placement, "x,y,width,height,maximized".</summary>
+    public string WindowPlacement { get; init; } = "";
+}

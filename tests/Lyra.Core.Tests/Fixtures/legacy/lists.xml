@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE lyralists [
+  <!ELEMENT lists (List)>]>
+<lists>
+  <List>
+    <Title>Standard</Title><Author>AJ</Author><Date>2019/05/18</Date><Songs></Songs>
+  </List><List>
+    <Title>History vom Sonntag, 09.02.2020</Title><Author>AJ</Author><Date>2020/02/09</Date><Songs>s0002,s7002,s0001,s0002,s9999</Songs>
+  </List>
+</lists>

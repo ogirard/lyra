@@ -1,0 +1,109 @@
+using Lyra.Core.Backup;
+using Lyra.Core.Model;
+using Lyra.Core.Storage;
+
+namespace Lyra.Core.Tests;
+
+public class StoreTests
+{
+    private static readonly DateTimeOffset Day1 = new(2026, 12, 13, 9, 0, 0, TimeSpan.FromHours(1));
+
+    [Fact]
+    public void New_folder_gets_seed_data_and_built_in_themes()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0", () =>
+            new SeedData { Songs = [Song.Create(1, "A")] }
+        );
+
+        Assert.Single(store.Songs);
+        Assert.Equal(3, store.Themes.Count);
+        Assert.Equal(BuiltInThemes.NightId, store.DefaultThemeId);
+        Assert.True(File.Exists(Path.Combine(dir.Path, "lyra.json")));
+    }
+
+    [Fact]
+    public void Changes_persist_and_reload()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        var song = store.SaveSong(Song.Create(5, "Fünf", "Text mit Ümlaut"));
+        store.SaveList(SongList.Create("Sonntag", [song.Id, song.Id]));
+
+        var again = LyraStore.Open(dir.Path, "1.0.0");
+        Assert.Equal("Text mit Ümlaut", again.FindByNumber(5)!.Text);
+        Assert.Equal(2, again.Lists.Single().SongIds.Count);
+        Assert.Contains("Ümlaut", File.ReadAllText(Path.Combine(dir.Path, "songs.json")));
+    }
+
+    [Fact]
+    public void Number_must_be_unique()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        store.SaveSong(Song.Create(7, "A"));
+        var ex = Assert.Throws<SongNumberTakenException>(() => store.SaveSong(Song.Create(7, "B")));
+        Assert.Equal("A", ex.Title);
+    }
+
+    [Fact]
+    public void Delete_returns_the_song_for_undo()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        var song = store.SaveSong(Song.Create(1, "A"));
+        var deleted = store.DeleteSong(song.Id);
+        Assert.Empty(store.Songs);
+        store.SaveSong(deleted!);
+        Assert.Equal(song.Id, store.Songs.Single().Id);
+    }
+
+    [Fact]
+    public void First_change_of_a_day_makes_one_backup()
+    {
+        using var dir = new TempDir();
+        var now = Day1;
+        var store = LyraStore.Open(dir.Path, "1.0.0", clock: () => now);
+        store.SaveSong(Song.Create(1, "A"));
+        store.SaveSong(Song.Create(2, "B"));
+        Assert.Single(BackupService.List(store.Folder.BackupsDir));
+
+        now = Day1.AddDays(1);
+        store.SaveSong(Song.Create(3, "C"));
+        Assert.Equal(2, BackupService.List(store.Folder.BackupsDir).Count);
+    }
+
+    [Fact]
+    public void Deleting_a_theme_moves_its_songs_to_the_default()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        var song = store.SaveSong(Song.Create(1, "A") with { ThemeId = BuiltInThemes.PaperId });
+        Assert.False(store.DeleteTheme(store.DefaultThemeId));
+        Assert.True(store.DeleteTheme(BuiltInThemes.PaperId));
+        Assert.Null(store.FindSong(song.Id)!.ThemeId);
+        Assert.Equal(store.DefaultTheme, store.ThemeFor(store.FindSong(song.Id)));
+    }
+
+    [Fact]
+    public void Merge_skips_numbers_in_use()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        store.SaveSong(Song.Create(1, "Old"));
+        var skipped = store.Merge(
+            new SeedData { Songs = [Song.Create(1, "New"), Song.Create(2, "Two")] }
+        );
+        Assert.Single(skipped);
+        Assert.Equal("Old", store.FindByNumber(1)!.Title);
+        Assert.NotNull(store.FindByNumber(2));
+    }
+
+    [Fact]
+    public void Folder_with_data_but_no_info_file_is_refused()
+    {
+        using var dir = new TempDir();
+        File.WriteAllText(Path.Combine(dir.Path, "songs.json"), "{}");
+        Assert.Throws<InvalidDataException>(() => LyraStore.Open(dir.Path, "1.0.0"));
+    }
+}

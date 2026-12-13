@@ -1,0 +1,64 @@
+{
+  "songs": [
+    {
+      "number": 1,
+      "title": "Jubilate Deo",
+      "text": "<anchor name=\"Latein\" />Jubilate Deo, jubilate Deo. Alleluja!\n<aside>Jubelt Gott zu, Halleluja!</aside>"
+    },
+    {
+      "number": 2,
+      "title": "Grosser Gott, wir loben dich",
+      "text": "<anchor name=\"Strophe 1\" />Grosser Gott, wir loben dich,\nHerr, wir preisen deine Stärke.\nVor dir neigt die Erde sich\nund bewundert deine Werke.\nWie du warst vor aller Zeit,\nso bleibst du in Ewigkeit.\n\n<anchor name=\"Strophe 2\" />Alles, was dich preisen kann,\nCherubim und Seraphinen,\nstimmen dir ein Loblied an,\nalle Engel, die dir dienen,\nrufen dir stets ohne Ruh:\n<b>Heilig, heilig, heilig</b> zu.\n\n<anchor name=\"Strophe 3\" />Heilig, Herr Gott Zebaoth!\nHeilig, Herr der Himmelsheere!\nStarker Helfer in der Not!\nHimmel, Erde, Luft und Meere\nsind erfüllt von deinem Ruhm;\nalles ist dein Eigentum."
+    },
+    {
+      "number": 3,
+      "title": "Lobe den Herren",
+      "text": "<anchor name=\"Strophe 1\" />Lobe den Herren, den mächtigen König der Ehren,\nmeine geliebete Seele, das ist mein Begehren.\nKommet zuhauf,\nPsalter und Harfe, wacht auf,\nlasset den Lobgesang hören!\n\n<anchor name=\"Strophe 2\" />Lobe den Herren, der alles so herrlich regieret,\nder dich auf Adelers Fittichen sicher geführet,\nder dich erhält,\nwie es dir selber gefällt;\nhast du nicht dieses verspüret?\n\n<anchor name=\"Strophe 3\" />Lobe den Herren, was in mir ist, lobe den Namen.\nAlles, was Odem hat, lobe mit Abrahams Samen.\nEr ist dein Licht,\nSeele, vergiss es ja nicht.\nLobende, schliesse mit Amen!"
+    },
+    {
+      "number": 4,
+      "title": "Nun danket alle Gott",
+      "text": "<anchor name=\"Strophe 1\" />Nun danket alle Gott\nmit Herzen, Mund und Händen,\nder grosse Dinge tut\nan uns und allen Enden,\nder uns von Mutterleib\nund Kindesbeinen an\nunzählig viel zugut\nbis hierher hat getan.\n\n<anchor name=\"Strophe 2\" />Der ewig reiche Gott\nwoll uns bei unserm Leben\nein immer fröhlich Herz\nund edlen Frieden geben\nund uns in seiner Gnad\nerhalten fort und fort\nund uns aus aller Not\nerlösen hier und dort."
+    },
+    {
+      "number": 5,
+      "title": "Ein feste Burg ist unser Gott",
+      "text": "<anchor name=\"Strophe 1\" />Ein feste Burg ist unser Gott,\nein gute Wehr und Waffen.\nEr hilft uns frei aus aller Not,\ndie uns jetzt hat betroffen.\nDer alt böse Feind\nmit Ernst er's jetzt meint;\ngross Macht und viel List\nsein grausam Rüstung ist,\nauf Erd ist nicht seinsgleichen."
+    },
+    {
+      "number": 6,
+      "title": "Befiehl du deine Wege",
+      "text": "<anchor name=\"Strophe 1\" />Befiehl du deine Wege\nund was dein Herze kränkt\nder allertreusten Pflege\ndes, der den Himmel lenkt.\nDer Wolken, Luft und Winden\ngibt Wege, Lauf und Bahn,\nder wird auch Wege finden,\nda dein Fuss gehen kann.\n\n<anchor name=\"Strophe 2\" />Dem Herren musst du trauen,\nwenn dir's soll wohlergehn;\nauf sein Werk musst du schauen,\nwenn dein Werk soll bestehn.\nMit Sorgen und mit Grämen\nund mit selbsteigner Pein\nlässt Gott sich gar nichts nehmen,\nes muss erbeten sein."
+    },
+    {
+      "number": 7,
+      "title": "Geh aus, mein Herz, und suche Freud",
+      "text": "<anchor name=\"Strophe 1\" />Geh aus, mein Herz, und suche Freud\nin dieser lieben Sommerzeit\nan deines Gottes Gaben;\nschau an der schönen Gärten Zier\nund siehe, wie sie mir und dir\nsich ausgeschmücket haben.\n\n<anchor name=\"Strophe 2\" />Die Bäume stehen voller Laub,\ndas Erdreich decket seinen Staub\nmit einem grünen Kleide;\nNarzissus und die Tulipan,\ndie ziehen sich viel schöner an\nals Salomonis Seide."
+    },
+    {
+      "number": 8,
+      "title": "Stille Nacht, heilige Nacht",
+      "text": "<anchor name=\"Strophe 1\" />Stille Nacht, heilige Nacht!\nAlles schläft, einsam wacht\nnur das traute hochheilige Paar.\nHolder Knabe im lockigen Haar,\n<refrain>schlaf in himmlischer Ruh,\nschlaf in himmlischer Ruh.</refrain>\n\n<anchor name=\"Strophe 2\" />Stille Nacht, heilige Nacht!\nHirten erst kundgemacht,\ndurch der Engel Halleluja\ntönt es laut von fern und nah:\n<refrain>Christ, der Retter, ist da,\nChrist, der Retter, ist da.</refrain>\n\n<anchor name=\"English\" />Silent night, holy night,\nall is calm, all is bright\nround yon virgin mother and child.\nHoly infant so tender and mild,\n<refrain>sleep in heavenly peace,\nsleep in heavenly peace.</refrain>"
+    },
+    {
+      "number": 9,
+      "title": "O du fröhliche",
+      "text": "<anchor name=\"Strophe 1\" />O du fröhliche, o du selige,\ngnadenbringende Weihnachtszeit!\nWelt ging verloren, Christ ist geboren:\n<refrain>Freue, freue dich, o Christenheit!</refrain>\n\n<anchor name=\"Strophe 2\" />O du fröhliche, o du selige,\ngnadenbringende Weihnachtszeit!\nChrist ist erschienen, uns zu versühnen:\n<refrain>Freue, freue dich, o Christenheit!</refrain>\n\n<anchor name=\"Strophe 3\" />O du fröhliche, o du selige,\ngnadenbringende Weihnachtszeit!\nHimmlische Heere jauchzen dir Ehre:\n<refrain>Freue, freue dich, o Christenheit!</refrain>"
+    },
+    {
+      "number": 10,
+      "title": "Amazing Grace",
+      "text": "<anchor name=\"Verse 1\" />Amazing grace, how sweet the sound,\nthat saved a wretch like me.\nI once was lost, but now am found,\nwas blind, but now I see.\n<aside>Erstaunliche Gnade, wie süss der Klang,\nder einen Elenden wie mich rettete.</aside>\n\n<anchor name=\"Verse 2\" />'Twas grace that taught my heart to fear,\nand grace my fears relieved.\nHow precious did that grace appear\nthe hour I first believed.\n\n<anchor name=\"Verse 3\" />Through many dangers, toils and snares\nI have already come;\n'tis grace hath brought me safe thus far,\nand grace will lead me home."
+    },
+    {
+      "number": 11,
+      "title": "Holy, Holy, Holy",
+      "text": "<anchor name=\"Verse 1\" />Holy, holy, holy! Lord God Almighty!\nEarly in the morning our song shall rise to thee.\n<refrain>Holy, holy, holy! Merciful and mighty,\nGod in three persons, blessed Trinity!</refrain>\n\n<anchor name=\"Verse 2\" />Holy, holy, holy! All the saints adore thee,\ncasting down their golden crowns around the glassy sea;\ncherubim and seraphim falling down before thee,\nwhich wert, and art, and evermore shalt be."
+    },
+    {
+      "number": 12,
+      "title": "Praise God, from Whom All Blessings Flow",
+      "text": "<anchor name=\"Doxology\" />Praise God, from whom all blessings flow;\npraise him, all creatures here below;\npraise him above, ye heavenly host:\npraise Father, Son, and Holy Ghost.\n\n<anchor name=\"Deutsch\" /><aside>Lobt Gott, von dem aller Segen kommt;\nlobt ihn, alle Geschöpfe hier unten.</aside>"
+    }
+  ]
+}

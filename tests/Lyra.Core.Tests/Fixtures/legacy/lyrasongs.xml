@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE lyra [
+  <!ELEMENT lyra (Songs,Translations)>
+  <!ELEMENT Songs (Song*) >
+  <!ELEMENT Song (Number,Title,Text) >
+  <!ATTLIST Song id ID #REQUIRED>
+  <!ATTLIST Song trans IDREFS #REQUIRED>
+  <!ATTLIST Translation id ID #REQUIRED>]>
+<lyra ver="1.7-3" date="2005/04/02" stylesref="lyrastyles.xml">
+  <Songs>
+    <Song id="s0001" trans="" zus="">
+      <Number>1</Number><Title>Erstes Lied</Title><Text>&lt;jumpmark name="Anfang" /&gt;Erste Zeile
+&lt;special&gt;nicht gesungen&lt;/special&gt;
+&lt;refrain&gt;Refrain ohne Ende
+
+
+
+</Text>
+    </Song><Song
+      id="s0002"
+      trans="t0001"
+      zus="Bemerkung"
+      style="aaaaaaaa-0000-0000-0000-000000000002"
+    >
+      <Number>2</Number><Title>Zweites Lied</Title><Text>Text	(2x)
+&lt;b&gt;fett&lt;/b&gt;&lt;/b&gt;</Text><Background>
+        <uri></uri><transparency>0</transparency><scale>no</scale>
+      </Background>
+    </Song><Song id="s7002" trans="" zus="" style="">
+      <Number>3009</Number><Title>Id und Nummer verschieden</Title><Text>&lt;jumpmark name="Übersetzung" /&gt;Ä Ö Ü</Text>
+    </Song>
+  </Songs><Translations>
+    <Translation id="t0001" lang="en" unform="no">
+      <Title>Second song</Title><Text>&lt;b&gt;English&lt;/b&gt; text</Text>
+    </Translation>
+  </Translations>
+</lyra>
