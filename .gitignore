@@ -26,3 +26,6 @@ current-data/
 # OS
 Thumbs.db
 .DS_Store
+
+# Sandbox of the justfile
+.sandbox/

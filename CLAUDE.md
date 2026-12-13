@@ -35,7 +35,7 @@ The sibling project `X:\home\blockwerk` is the pattern for release, update and w
 
 ## Commands
 
-Keep this list current:
+The `justfile` holds the dev recipes (`just` lists them). The app recipes use the sandbox `.sandbox/`. Keep this list and the justfile current:
 
 ```
 dotnet build

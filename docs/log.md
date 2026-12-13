@@ -2,6 +2,11 @@
 
 Newest entry first.
 
+## 2026-12-13 – Add the justfile
+
+- Added the `justfile` with recipes for check, the app in the sandbox `.sandbox/`, the legacy import, the published EXE, a local update test, the web site, the image and the tools.
+- Tested: the update test finds version 0.1.99 on `localhost:5099`.
+
 ## 2026-12-13 – Release 0.1.0 and start the site on the Pi
 
 - Made the GitHub release `v0.1.0`. The workflow built `Lyra.exe` and the image `ghcr.io/ogirard/lyra-web:0.1.0`.

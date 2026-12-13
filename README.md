@@ -10,11 +10,14 @@ State: version 0.1.0, ready for a pilot. Site: https://lyra.familiegirard.ch
 
 ## Commands
 
+Run `just` for the list of dev recipes. The app recipes use the sandbox `.sandbox/`, not `%LOCALAPPDATA%\Lyra`.
+
 ```
-dotnet build
-dotnet test
-dotnet run --project src/Lyra.App
-dotnet run --project src/Lyra.Tools -- screenshot
+just check            format check, build and test
+just run              start the app with the sample songs
+just import           import the old data into the sandbox
+just update-server    update test, terminal 1
+just update-client    update test, terminal 2
 ```
 
 The legacy import: `Lyra.exe import-legacy <folder> [--replace|--merge] [--dry-run]`.
