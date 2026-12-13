@@ -76,8 +76,8 @@ The editor shows the plain markup with a toolbar and a live preview at the side.
 ### 3.2 Translations
 
 The real data has 3 translations. People use anchors ("Englisch", "Deutsch") and unsung text for this job.
-Proposal: no separate translation feature. The import appends each legacy translation to its song as a block with an anchor ("Übersetzung (en)").
-This is open question 3 in the [plan](plan.md).
+Decision: no separate translation feature in the base presentation. The import appends each legacy translation to its song as a block with an anchor ("Übersetzung (en)").
+A later "layers" feature can show a translation in its own region (see section 5.1 and the [plan](plan.md)).
 
 ## 4. Data folder
 
@@ -98,6 +98,7 @@ data/
 
 Rules:
 
+0. The settings can move the data folder. `settings.json` that holds this path stays in `%LOCALAPPDATA%\Lyra`.
 1. Each change saves at once. There is no "apply" step. The write is atomic (write a temp file, then replace).
 2. A second instance of the app does not start. It brings the first one to the front.
 3. The app refuses a folder with a higher `dataVersion` and tells the user to update.
@@ -110,13 +111,46 @@ Rules:
 - A failed step leaves the folder unchanged and shows the crash dialog.
 - A patch release never changes the data format.
 
-### 4.2 Legacy import
+### 4.2 Backup and restore
 
-- Menu entry and first-start offer: "Import from Lyra 2". The user selects the folder with `lyrasongs.xml`, `lyrastyles.xml` and `lists.xml`.
-- The import reads all three files, converts the markup, repairs defects, and shows a summary before it writes.
+One notebook holds the data. The users keep copies in OneDrive or a similar folder. The app supports this with one backup format.
+
+- **Backup**: the app writes a snapshot of the data folder as one ZIP into the backup root folder (a setting, for example a OneDrive folder).
+  Name: `lyra-backup-2026-12-13-093012.zip`. The automatic daily backups in `data/backups/` use the same format.
+- **Restore**: the user selects a ZIP from the list of the backup root folder, or any ZIP file. The app shows the manifest, makes a safety backup of the current data, then replaces the data folder.
+- Each ZIP has `manifest.json` at its root:
+
+```json
+{
+  "format": "lyra-backup",
+  "formatVersion": 1,
+  "createdUtc": "2026-12-13T09:30:12.345Z",
+  "appVersion": "1.2.0",
+  "dataVersion": 3,
+  "counts": { "songs": 1093, "themes": 7, "lists": 6 },
+  "files": [ { "path": "songs.json", "bytes": 1234567, "sha256": "…" } ]
+}
+```
+
+Rules for compatibility:
+
+1. `formatVersion` describes the ZIP layout and the manifest. `dataVersion` describes the data files in it. The two change apart.
+2. Restore accepts each `formatVersion` that it knows. Version 1 is the only one now. A reader for an old `formatVersion` stays in the code when a new one comes.
+3. Restore of an older `dataVersion` puts the files in place, then runs the normal migration (section 4.1).
+4. Restore of a newer `formatVersion` or `dataVersion` stops with a clear message: update Lyra first.
+5. Restore checks the SHA-256 value of each file before it changes anything.
+6. Unknown fields in the manifest are ignored, so that a newer app can add fields.
+
+### 4.3 Legacy import
+
+- A command of the app EXE: `Lyra.exe import-legacy <folder> [--replace | --merge] [--dry-run]`. The folder holds `lyrasongs.xml`, `lyrastyles.xml` and `lists.xml`.
+  The operator at the church can run it. No UI is necessary. A UI entry can come later.
+- The import makes a backup of the current data first.
+- The import reads all three files, converts the markup, repairs defects, and prints a summary (counts, repairs, warnings). `--dry-run` prints the summary and writes nothing.
 - A legacy style becomes a theme. Its colours fill the matching variant (dark for light text on a dark background). The app derives the other variant.
 - The import removes the trailing blank lines of a song. The renderer adds free space after the last line itself.
-- The import replaces the sample data or merges into existing data. The user selects which. A backup comes first.
+- `--replace` replaces the sample data. `--merge` adds songs whose number is free and reports the others.
+- The legacy files use Windows-1252 text in places, an inline DTD, and escaped tags. The reader accepts all of this and never loads external entities.
 - A test with the real files runs on the dev machine only. The real data never goes into the repo.
 
 ## 5. Presentation
@@ -137,13 +171,17 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | Home, End | Top, end |
 | 1 to 9 | Jump to anchor 1 to 9 |
 | Tab, Shift+Tab | Next, previous anchor |
-| PageDown, PageUp | Next, previous song in the source list |
+| PageDown, PageUp | Next, previous song in the source list (a setting reverses this, as in the old app) |
 | B | Blank screen on/off |
 | Esc | Close the presentation |
 | Ctrl+F or `/` | Focus the search field |
 | digits + Enter in the search field | Show the song with that number |
 
-The direction of PageUp and PageDown is open question 2 in the [plan](plan.md).
+### 5.1 Regions for later layers
+
+The renderer draws a stack of regions, not one text box: base (the song text), right column, overlay band, full screen.
+Version 1 uses the base region only. The right column and the overlay keep a default place and size in the theme.
+A later "layers" feature (translation, picture, Bible verse) then fills a region without a change to the renderer. See the [plan](plan.md), M8.
 
 ## 6. Search
 
@@ -176,14 +214,20 @@ Same pattern as Blockwerk (ADR 0025 and 0061 there), reduced to what Lyra needs.
 | `GET /healthz` | Health check |
 
 There is no admin part, no login and no database. The container has no volume.
-`docker-compose.yml` on the Pi pulls the image from GHCR. How the Pi gets a new image is open question 5 in the [plan](plan.md).
+
+Setup on the Pi (`rasparis`, arm64):
+
+- Public address `https://lyra.familiegirard.ch`. DNS: CNAME to `fam-girard-fuchur.asuscomm.com`, like Blockwerk.
+- Caddy (`/etc/caddy/Caddyfile`) terminates TLS and sends the site to `localhost:8090`. Until the container runs, Caddy shows a placeholder page.
+- `~/lyra/docker-compose.yml` runs `ghcr.io/ogirard/lyra-web` on port 8090.
+- Host command `lyra update`: `docker compose pull`, then `docker compose up -d`. A systemd timer runs it each night (optional).
 
 ### 7.3 First install
 
 The homepage shows one line as the recommended way:
 
 ```powershell
-irm https://<address>/install.ps1 | iex
+irm https://lyra.familiegirard.ch/install.ps1 | iex
 ```
 
 The script downloads `Lyra.exe` to `%LOCALAPPDATA%\Programs\Lyra`, writes the source address to `%LOCALAPPDATA%\Lyra\source.txt`, and makes a shortcut on the desktop and in the start menu.
@@ -220,4 +264,4 @@ The SHA-256 check is an addition to the Blockwerk pattern. Code signing is out o
 
 ## 10. Out of scope for version 1
 
-Picture viewer, F-key file launcher, HTML export, LTX import, print, write protection with password, the cover window for the primary screen, song statistics, code signing, an installer package.
+Picture viewer, F-key file launcher, HTML export, LTX import, print, write protection with password, the cover window for the primary screen, song statistics, code signing, an installer package, a legacy import in the UI, layers (M8).

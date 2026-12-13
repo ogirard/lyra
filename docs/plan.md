@@ -1,6 +1,6 @@
 # Plan
 
-Status: draft, waits for answers to the open questions · Owner: Olivier · Date: 2026-12-13
+Status: accepted, M1 next · Owner: Olivier · Date: 2026-12-13
 Related: [vision](vision.md), [architecture](architecture.md), [design](design.md), [legacy analysis](legacy-analysis.md)
 
 ## Way of working
@@ -17,8 +17,10 @@ Related: [vision](vision.md), [architecture](architecture.md), [design](design.m
 - [x] Git repo, ignore rules, editor config, `VERSION`
 - [x] `CLAUDE.md`
 - [x] Legacy analysis, vision, architecture, design direction, plan
-- [ ] Owner answers the open questions
-- [ ] Push to `github.com/ogirard/lyra` (see open question 1)
+- [x] Owner answers the open questions
+- [x] Push to `github.com/ogirard/lyra`
+- [x] Caddy site `lyra.familiegirard.ch` on the Pi, with a placeholder page until the container exists (port 8090)
+- [ ] DNS record for `lyra.familiegirard.ch` (owner)
 
 ### M1 Core
 
@@ -26,11 +28,12 @@ Related: [vision](vision.md), [architecture](architecture.md), [design](design.m
 - [ ] Domain types and JSON storage with atomic write
 - [ ] Markup parser (version 2) with repair of bad input
 - [ ] Data folder, `dataVersion`, migration runner, backup ZIP
-- [ ] Legacy import of the three XML files, with a summary
+- [ ] Legacy import of the three XML files, with a summary, as the command `Lyra.exe import-legacy <folder>`
+- [ ] Backup ZIP with a manifest, and restore
 - [ ] Search index and ranking
 - [ ] Sample songs (public domain) in German and English
 
-Done when: the tests pass, and a console command imports the real data with zero lost songs, anchors and lists.
+Done when: the tests pass, and the import command converts the real data with zero lost songs, anchors and lists.
 
 ### M2 Design system and app shell
 
@@ -53,7 +56,8 @@ Done when: the owner approves the look from screenshots in both modes and both l
 - [ ] Session history, save as list
 - [ ] Theme editor with light and dark colour sets
 - [ ] Settings page
-- [ ] Import from Lyra 2 in the UI, and the first-start flow
+- [ ] Backup and restore in the UI (backup root folder, list of backups, restore with a safety backup first)
+- [ ] First-start flow (sample songs, hint to the import command)
 
 Done when: a person can do all data tasks of the old app that section 10 of the legacy analysis lists.
 
@@ -66,6 +70,7 @@ Done when: a person can do all data tasks of the old app that section 10 of the 
 - [ ] Key map
 - [ ] Blank screen, presentation mode light or dark
 - [ ] Optional number splash
+- [ ] Renderer as a stack of regions (base, right column, overlay, full screen), so that layers can come later
 
 Done when: the owner runs a full mock service with the real data on two screens.
 
@@ -85,7 +90,7 @@ Done when: the owner runs a full mock service with the real data on two screens.
 - [ ] `release.yml` and the release command in `Lyra.Tools`
 - [ ] Update check and update flow in the app
 - [ ] Runbooks: `docs/release.md`, `docs/server-setup.md`
-- [ ] Setup on the Pi with the owner
+- [ ] Setup on the Pi: `~/lyra/docker-compose.yml` on port 8090, `lyra update`, nightly timer
 
 Done when: an install from the homepage works on a clean PC, and version N updates itself to N + 1 with a data migration.
 
@@ -95,19 +100,33 @@ Done when: an install from the homepage works on a clean PC, and version N updat
 - [ ] Fix what the pilot finds
 - [ ] Release 1.0.0
 
-## Open questions for the owner
+### M8 Layers (proposal first)
 
-| # | Question | Proposal |
+- [ ] Spec and mockups for layers (translation, picture, Bible verse; right column, overlay, full screen)
+- [ ] Owner decision, then build
+
+## Decisions of the owner (2026-12-13)
+
+| # | Question | Decision |
 |---|---|---|
-| 1 | The legacy repo is `ogirard/lyra`. Which name gets the new repo? | Rename the old repo to `lyra-legacy`, make the new one `ogirard/lyra`, private. |
-| 2 | In the old app PageUp loads the next song. Keep this direction? | PageDown = next (as presenter remotes send it), and a setting for the old direction. |
-| 3 | Translations: only 3 exist. Drop the separate feature? | Yes. The import appends them to the song as a block with an anchor. |
-| 4 | Where does the data folder live by default? | `%LOCALAPPDATA%\Lyra\data`, with a setting for another folder. |
-| 5 | How does the Pi get a new web image without an admin page? | A host command `lyra update` (pull and restart), plus an optional nightly timer. |
-| 6 | Which public address serves the homepage, and is TLS in front of it? | Needed for `install.ps1` and the update source. |
-| 7 | Crash mail: is "open a mail with the ZIP attached, or show the ZIP to attach" enough? | Yes. No upload to the Pi, because there is no admin part to read it. |
-| 8 | Do people use the picture viewer, the F3 to F8 files, or the cover window (F12)? | Out of scope for version 1 unless the answer is yes. |
-| 9 | Does one PC hold the data, or do several operators have a copy each? | Decides if an export and import of the full data folder is part of version 1. |
+| 1 | Repo name | New repo `github.com/ogirard/lyra`. The owner made it and pushed M0. |
+| 2 | Direction of PageUp and PageDown | PageDown = next song (as presenter remotes send it). A setting gives the old direction. |
+| 3 | Translations | No separate translation feature in the base presentation. The import appends the 3 legacy translations to the song as a block with an anchor. Later: a proposal for "layers" (see below). The presentation design must leave room for it. |
+| 4 | Default data folder | `%LOCALAPPDATA%\Lyra\data`, with a setting for another folder. |
+| 5 | Update of the Pi | Host command `lyra update` (pull and restart), plus an optional nightly timer. |
+| 6 | Public address | `https://lyra.familiegirard.ch`, behind Caddy on the Pi (`rasparis`), like Blockwerk. |
+| 7 | Crash mail | Open a mail with the ZIP attached, or show the ZIP to attach. No upload to the Pi. |
+| 8 | Picture viewer, F3 to F8 files, cover window (F12) | Not in version 1. Add later if somebody needs them. |
+| 9 | Operators and data | One notebook holds the data on its local disk. The users make backups by hand (OneDrive). Consequences: the legacy import is a command line (no UI needed), and the app gets a backup and restore function. |
+
+## Idea for later: layers
+
+Owner's idea (2026-12-13): the base presentation shows the song text. The operator can add more "layers" to it, for example a translation, a picture or a Bible verse.
+Each layer has a clear place with a default: right column, overlay (for example a bottom band), or full screen (replaces the base presentation).
+The operator selects a layer with one action in the live zone.
+
+Plan: build the base presentation first (M4). Make the renderer a stack of regions from the start, so that a layer needs no rebuild.
+After M4, write a proposal (spec and mockups) for layers. The owner decides then.
 
 ## Risks
 
