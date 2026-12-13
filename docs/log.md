@@ -7,6 +7,7 @@ Newest entry first.
 - The app has a help page: the button "?" next to the settings, or F1. Topics at the left with a filter, the open topic at the right. The texts are in `src/Lyra.App/Help/de.md` and `en.md`, read by `HelpDocument` in `Lyra.Core`.
 - The list of all keys moved from the flyout in the live zone to the help topic "keys". The button "All keys" opens it.
 - The repo can be public: no secrets and no protected song texts in the history. The homepage footer, the settings and the help topic "About Lyra" link to the source code on GitHub.
+- The code is under the MIT license (`LICENSE`). The repo is public.
 
 ## 2026-12-13 – Logo and title bar (0.4.0)
 

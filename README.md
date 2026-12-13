@@ -31,3 +31,7 @@ The legacy import: `Lyra.exe import-legacy <folder> [--replace|--merge] [--dry-r
 - [Layers proposal](docs/layers.md)
 - [Decisions](docs/adr/README.md)
 - [Log](docs/log.md)
+
+## License
+
+The code is under the [MIT license](LICENSE). The sample songs in `samples/` are in the public domain. Song data of a church is not part of this repo.
