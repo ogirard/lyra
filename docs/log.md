@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-13 – Fix the homepage on a phone (0.1.1)
+
+- The install section was 691 px wide on a 375 px phone, so the browser showed the whole page small. Grid columns now use `minmax(0, 1fr)`, and the command and code blocks wrap.
+- On a phone, the hero shows the projector picture instead of the full app window. A note says that Lyra runs on a Windows PC.
+- HTML, CSS and JS now revalidate on each load (`no-cache`), so a new version shows at once. A web test checks this.
+
 ## 2026-12-13 – Add the justfile
 
 - Added the `justfile` with recipes for check, the app in the sandbox `.sandbox/`, the legacy import, the published EXE, a local update test, the web site, the image and the tools.

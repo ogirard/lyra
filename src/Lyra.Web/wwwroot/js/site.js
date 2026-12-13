@@ -40,7 +40,9 @@
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
 
   var cmd = document.getElementById('cmd');
-  cmd.textContent = 'irm ' + location.origin + '/install.ps1 | iex';
+  // <wbr> lets a narrow screen wrap the command before the path, not inside a word.
+  cmd.textContent = '';
+  cmd.append('irm ' + location.origin, document.createElement('wbr'), '/install.ps1 | iex');
   document.getElementById('copy').addEventListener('click', function (e) {
     var btn = e.currentTarget;
     navigator.clipboard.writeText(cmd.textContent).then(function () {

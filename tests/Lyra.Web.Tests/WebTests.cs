@@ -82,4 +82,15 @@ public sealed class WebTests : IDisposable
         var html = await client.GetStringAsync("/", TestContext.Current.CancellationToken);
         Assert.Contains("install.ps1", html);
     }
+
+    [Fact]
+    public async Task StylesAndScriptsRevalidateOnEachLoad()
+    {
+        using var client = Client();
+        foreach (var path in new[] { "/css/site.css", "/js/site.js", "/" })
+        {
+            using var response = await client.GetAsync(path, TestContext.Current.CancellationToken);
+            Assert.Equal("no-cache", response.Headers.CacheControl?.ToString());
+        }
+    }
 }

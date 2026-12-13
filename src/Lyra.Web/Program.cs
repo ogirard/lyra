@@ -43,9 +43,11 @@ app.UseStaticFiles(
         OnPrepareResponse = ctx =>
         {
             var name = ctx.File.Name;
-            ctx.Context.Response.Headers.CacheControl = name.EndsWith(".html")
-                ? "no-cache"
-                : "public, max-age=3600";
+            // HTML, CSS and JS revalidate on each load, so that a new version shows at once.
+            ctx.Context.Response.Headers.CacheControl =
+                name.EndsWith(".html") || name.EndsWith(".css") || name.EndsWith(".js")
+                    ? "no-cache"
+                    : "public, max-age=3600";
         },
     }
 );
