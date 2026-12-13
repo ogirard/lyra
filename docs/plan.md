@@ -103,6 +103,7 @@ Done when: an install from the homepage works on a clean PC, and version N updat
 ### M8 Layers (proposal first)
 
 - [x] Spec and sketches for layers: [layers.md](layers.md)
+- [ ] Owner decides the proposal [slides and panels](specs/slides-and-panels.md), which replaces layers
 - [ ] Owner decision, then build
 
 ## Decisions of the owner (2026-12-13)

@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## 2026-12-13 – Proposal: slides and panels
+
+- New proposal `docs/specs/slides-and-panels.md` for M8. Slides are Markdown files with pictures in the data folder (`slides/`, `media/`), part of every backup. A slide shows full screen, in a right column or in a bottom band next to the song. It replaces the layers proposal. The owner decides the open questions before any code.
+
 ## 2026-12-13 – Help page and GitHub links (0.5.0)
 
 - The app has a help page: the button "?" next to the settings, or F1. Topics at the left with a filter, the open topic at the right. The texts are in `src/Lyra.App/Help/de.md` and `en.md`, read by `HelpDocument` in `Lyra.Core`.

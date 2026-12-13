@@ -1,6 +1,6 @@
 # Layers (proposal for M8)
 
-Status: proposal. The owner decides before any code.
+Status: replaced by [specs/slides-and-panels.md](specs/slides-and-panels.md) on 2026-12-13.
 
 ## Goal
 
