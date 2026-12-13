@@ -27,3 +27,4 @@ Deciders: <names>
 | [0006](0006-a-release-updates-the-pi-through-a-deploy-hook.md) | A release updates the Pi through a deploy hook | accepted |
 | [0007](0007-key-caps-on-alt-hold-and-full-screen-here.md) | Key caps on Alt hold, and full screen here | accepted |
 | [0008](0008-avaloniaedit-for-the-song-editor.md) | AvaloniaEdit for the song editor | accepted |
+| [0009](0009-own-title-bar.md) | The main window draws its own title bar | accepted |

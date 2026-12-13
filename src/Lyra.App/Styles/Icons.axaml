@@ -26,6 +26,12 @@
   <x:String x:Key="Icon.Stop">&#xE71A;</x:String>
   <x:String x:Key="Icon.FullScreen">&#xE740;</x:String>
   <x:String x:Key="Icon.BackToWindow">&#xE73F;</x:String>
+  <x:String x:Key="Icon.Bold">&#xE8DD;</x:String>
+  <x:String x:Key="Icon.Italic">&#xE8DB;</x:String>
+  <x:String x:Key="Icon.Minimize">&#xE921;</x:String>
+  <x:String x:Key="Icon.Maximize">&#xE922;</x:String>
+  <x:String x:Key="Icon.Restore">&#xE923;</x:String>
+  <x:String x:Key="Icon.ChromeClose">&#xE8BB;</x:String>
   <x:String x:Key="Icon.Song">&#xEC4F;</x:String>
   <x:String x:Key="Icon.Keyboard">&#xE765;</x:String>
   <x:String x:Key="Icon.Blank">&#xE890;</x:String>

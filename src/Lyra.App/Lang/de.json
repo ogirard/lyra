@@ -231,5 +231,8 @@
   "keys.previousSong": "Voriges Lied",
   "keys.here": "Vollbild auf diesem Bildschirm",
   "search.titleOnly.tip": "Findet nur Lieder, deren Titel das Wort enthält. Ohne Haken sucht Lyra auch im Liedtext.",
-  "keys.allKeys": "Diese Liste zeigen"
+  "keys.allKeys": "Diese Liste zeigen",
+  "window.minimize": "Minimieren",
+  "window.maximize": "Maximieren",
+  "window.close": "Schliessen"
 }

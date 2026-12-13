@@ -79,6 +79,28 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnMinimize(object? sender, RoutedEventArgs e) =>
+        WindowState = WindowState.Minimized;
+
+    private void OnMaximize(object? sender, RoutedEventArgs e) =>
+        WindowState =
+            WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void OnClose(object? sender, RoutedEventArgs e) => Close();
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == WindowStateProperty && MaximizeGlyph is not null)
+        {
+            var key = WindowState == WindowState.Maximized ? "Icon.Restore" : "Icon.Maximize";
+            if (this.TryFindResource(key, out var glyph) && glyph is string text)
+            {
+                MaximizeGlyph.Text = text;
+            }
+        }
+    }
+
     private void OnPreviewKeyUp(object? sender, KeyEventArgs e)
     {
         if (e.Key is Key.LeftAlt or Key.RightAlt)

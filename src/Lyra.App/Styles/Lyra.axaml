@@ -18,12 +18,22 @@
             Source="avares://Lyra/Assets/bg-light.jpg"
             Stretch="UniformToFill"
           />
+          <ImageBrush
+            x:Key="Lyra.Logo"
+            Source="avares://Lyra/Assets/lyra-mark.png"
+            Stretch="Uniform"
+          />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <ImageBrush
             x:Key="Lyra.Backdrop"
             Source="avares://Lyra/Assets/bg-dark.jpg"
             Stretch="UniformToFill"
+          />
+          <ImageBrush
+            x:Key="Lyra.Logo"
+            Source="avares://Lyra/Assets/lyra-mark-dark.png"
+            Stretch="Uniform"
           />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
@@ -146,6 +156,25 @@
     <Setter Property="Padding" Value="18,14" />
   </Style>
   <!-- No focus: Space and B must reach the presentation, not a focused button. -->
+  <!-- The window buttons in the title bar, as in Windows 11: 46 x 36, no frame. -->
+  <Style Selector="Button.caption">
+    <Setter Property="Width" Value="46" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+  <Style Selector="Button.caption:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceHover}" />
+  </Style>
+  <Style Selector="Button.caption.close:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.DangerBase}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentOn}" />
+  </Style>
   <Style Selector="Button.overlay">
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Padding" Value="12,9" />

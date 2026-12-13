@@ -96,7 +96,7 @@
       Spacing="10"
       MaxWidth="360"
     >
-      <Image Source="avares://Lyra/Assets/lyra-mark.png" Width="56" Height="56" Opacity="0.5" />
+      <Border Background="{DynamicResource Lyra.Logo}" Width="56" Height="56" Opacity="0.5" />
       <TextBlock Classes="h3" Text="{l:Tr detail.empty.title}" HorizontalAlignment="Center" />
       <TextBlock
         Classes="quiet"

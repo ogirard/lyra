@@ -8,6 +8,11 @@ html[data-lang="de"] h1 [lang="de"], html[data-lang="en"] h1 [lang="en"] { displ
 /* The soft background picture (design/backgrounds), calmed by a veil of the base colour.
    A fixed layer behind the page, because background-attachment: fixed fails on phones. */
 :root { --lyra-backdrop: url("../img/bg-light.jpg"); }
+/* The logo for the mode: deep teal on light, light teal on dark. */
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-light { display: none; } :root:not([data-theme="light"]) .logo-dark { display: inline; } }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: inline; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lyra-backdrop: url("../img/bg-dark.jpg"); } }
 :root[data-theme="dark"] { --lyra-backdrop: url("../img/bg-dark.jpg"); }
 body::before {

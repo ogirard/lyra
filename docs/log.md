@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-13 – Logo and title bar (0.4.0)
+
+- A new logo: a lyre in teal with a gold crossbar, made with Nano Banana. The pictures are in `design/logo`. `dotnet run --project src/Lyra.Tools -- icon` makes the Windows icon, the favicon and the logo files from them. App and homepage show the light or dark logo for the mode.
+- The main window draws its own title bar (ADR 0009): logo, search, navigation and the window buttons in one row of 60 px. An empty place moves the window. The maximize button keeps the snap layouts of Windows 11.
+- The editor buttons for bold and italic use glyphs of the icon font. The italic "I" was clipped before.
+
 ## 2026-12-13 – Feedback round after 0.2.0 (0.3.0)
 
 - The menu "Mehr" (···) was empty. It now builds its items before it opens: duplicate, add to a list, delete.

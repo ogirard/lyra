@@ -49,10 +49,10 @@
       </Button>
       <Border Width="1" Margin="6,6" Background="{DynamicResource Lyra.LineSoft}" />
       <Button Classes="subtle" Click="OnBold" ToolTip.Tip="{l:Tr editor.tool.bold}">
-        <TextBlock Text="B" FontWeight="Bold" FontSize="15" />
+        <TextBlock Classes="icon" Text="{StaticResource Icon.Bold}" FontSize="15" />
       </Button>
       <Button Classes="subtle" Click="OnItalic" ToolTip.Tip="{l:Tr editor.tool.italic}">
-        <TextBlock Text="I" FontStyle="Italic" FontWeight="SemiBold" FontSize="15" />
+        <TextBlock Classes="icon" Text="{StaticResource Icon.Italic}" FontSize="15" />
       </Button>
       <Button Classes="subtle" Click="OnIndent" ToolTip.Tip="{l:Tr editor.tool.indent}">
         <TextBlock Text="→" />

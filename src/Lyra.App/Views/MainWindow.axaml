@@ -4,6 +4,7 @@
   xmlns:l="using:Lyra.App.Services"
   xmlns:vm="using:Lyra.App.ViewModels"
   xmlns:v="using:Lyra.App.Views"
+  xmlns:chrome="using:Avalonia.Controls.Chrome"
   x:Class="Lyra.App.Views.MainWindow"
   x:DataType="vm:MainViewModel"
   Title="Lyra"
@@ -13,16 +14,26 @@
   MinWidth="1000"
   MinHeight="620"
   WindowStartupLocation="CenterScreen"
+  ExtendClientAreaToDecorationsHint="True"
+  ExtendClientAreaTitleBarHeightHint="60"
+  chrome:WindowDrawnDecorations.TitleBarDecorations="None"
 >
   <Panel>
     <!-- A soft picture behind everything, calmed by a veil of the base colour. -->
     <Border Background="{DynamicResource Lyra.Backdrop}" />
     <Border Background="{DynamicResource Lyra.SurfaceVeil}" />
     <Grid RowDefinitions="Auto,Auto,*,Auto">
-      <!-- Top bar -->
-      <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="20,14,20,10">
+      <!-- Title bar: the app draws it. An empty place drags the window, a double click maximizes. -->
+      <Grid
+        Grid.Row="0"
+        ColumnDefinitions="Auto,*,Auto,Auto"
+        Height="60"
+        Margin="20,0,0,4"
+        Background="Transparent"
+        chrome:WindowDecorationProperties.ElementRole="TitleBar"
+      >
         <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-          <Image Source="avares://Lyra/Assets/lyra-mark.png" Width="28" Height="28" />
+          <Border Background="{DynamicResource Lyra.Logo}" Width="36" Height="36" />
           <TextBlock
             Text="Lyra"
             FontSize="20"
@@ -31,7 +42,13 @@
             VerticalAlignment="Center"
           />
         </StackPanel>
-        <Panel Grid.Column="1" Margin="28,0" MaxWidth="640" HorizontalAlignment="Stretch">
+        <Panel
+          Grid.Column="1"
+          Margin="28,0"
+          MaxWidth="640"
+          HorizontalAlignment="Stretch"
+          VerticalAlignment="Center"
+        >
           <TextBox
             x:Name="SearchBox"
             Classes="search"
@@ -112,6 +129,43 @@
           >
             <TextBlock Classes="icon" Text="{StaticResource Icon.Settings}" />
           </ToggleButton>
+        </StackPanel>
+        <!-- Window buttons. The roles give Windows the snap layouts on the maximize button. -->
+        <StackPanel
+          Grid.Column="3"
+          Orientation="Horizontal"
+          VerticalAlignment="Top"
+          Margin="16,0,0,0"
+        >
+          <Button
+            Classes="caption"
+            Click="OnMinimize"
+            ToolTip.Tip="{l:Tr window.minimize}"
+            chrome:WindowDecorationProperties.ElementRole="MinimizeButton"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.Minimize}" FontSize="10" />
+          </Button>
+          <Button
+            Classes="caption"
+            Click="OnMaximize"
+            ToolTip.Tip="{l:Tr window.maximize}"
+            chrome:WindowDecorationProperties.ElementRole="MaximizeButton"
+          >
+            <TextBlock
+              x:Name="MaximizeGlyph"
+              Classes="icon"
+              Text="{StaticResource Icon.Maximize}"
+              FontSize="10"
+            />
+          </Button>
+          <Button
+            Classes="caption close"
+            Click="OnClose"
+            ToolTip.Tip="{l:Tr window.close}"
+            chrome:WindowDecorationProperties.ElementRole="CloseButton"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.ChromeClose}" FontSize="10" />
+          </Button>
         </StackPanel>
       </Grid>
 

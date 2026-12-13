@@ -96,4 +96,6 @@ One window, three zones. No tabs for the main tasks.
 
 ## 8. Icon
 
-A simple lyre mark with few lines, in lake green on sand white. It must read at 16 px. Drawn as SVG, exported to ICO in the build.
+A flat lyre in teal with a gold crossbar (`design/logo/lyra-logo-light.png` for light surfaces, `lyra-logo-dark.png` for dark ones). The Windows icon puts the light logo on a sand-white rounded square. The `icon` command makes all sizes from these pictures.
+
+The main window has no Windows title bar. Its top row is the title bar: the logo (36 px) and "Lyra" at the left, the search in the middle, the navigation and the window buttons (46 × 36 px) at the right. See ADR 0009.

@@ -1,4 +1,8 @@
 {
+  "0.4.0": {
+    "de": "Neues Logo. Die Titelleiste gehört jetzt zu Lyra: Logo, Suche, Navigation und Fensterknöpfe in einer Zeile. Fett und Kursiv im Editor haben klare Symbole.",
+    "en": "New logo. The title bar is now part of Lyra: logo, search, navigation and window buttons in one row. Bold and italic in the editor have clear symbols."
+  },
   "0.3.0": {
     "de": "Der Editor färbt die Tags ein. Die Anker stehen in der Live-Zone untereinander. F1 zeigt alle Tasten, Alt zeigt sie schneller. Im Vollbild steht die Liednummer oben links, und «Vollbild beenden» ist unten. «Leer» blendet auch die Nummer aus. Das Menü «Mehr» funktioniert wieder. Ein sanftes Hintergrundbild scheint durch die Flächen.",
     "en": "The editor colours the tags. The anchors in the live zone stand one below the other. F1 shows all keys, and Alt shows them sooner. In full screen the song number is at the top left, and “Leave full screen” is at the bottom. “Blank” also hides the number. The menu “More” works again. A soft background picture shines through the panes."
