@@ -70,7 +70,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial BackupEntry? SelectedBackup { get; set; }
 
-    public string DataFolder => _host.DataFolder;
+    public string DataFolder => LyraPaths.Display(_host.DataFolder);
     public string Version => _host.Version;
     public string SongCount =>
         Loc.F(
@@ -123,7 +123,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         CheckForUpdates = s.CheckForUpdates;
         UpdateSource = s.UpdateSource;
         CrashMailAddress = s.CrashMailAddress;
-        BackupFolder = s.BackupFolder;
+        BackupFolder = LyraPaths.Display(s.BackupFolder);
         _loading = false;
         RefreshBackups();
         OnPropertyChanged(nameof(SongCount));

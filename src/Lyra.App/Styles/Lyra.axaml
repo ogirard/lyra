@@ -77,13 +77,45 @@
     <Setter Property="Height" Value="1" />
     <Setter Property="Background" Value="{DynamicResource Lyra.LineSoft}" />
   </Style>
+  <!-- Key caps: a border and a deeper bottom edge. KeyCaps puts a muted + or / between caps. -->
   <Style Selector="Border.kbd">
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
-    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderThickness" Value="1,1,1,2" />
     <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Sm}" />
-    <Setter Property="Padding" Value="5,0" />
-    <Setter Property="MinWidth" Value="18" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="Padding" Value="5,1" />
+    <Setter Property="MinWidth" Value="20" />
     <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.keySign">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXs}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <!-- Caps on a control, shown while Alt is held (KeyHints). -->
+  <Style Selector="StackPanel.hint Border.kbd">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentBase}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+  </Style>
+  <Style Selector="StackPanel.hint Border.kbd > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="StackPanel.hint TextBlock.keySign">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+  </Style>
+  <!-- The controls of "full screen here". -->
+  <Style Selector="Border.overlayBar">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Xl}" />
+    <Setter Property="Padding" Value="18,14" />
+  </Style>
+  <Style Selector="Button.overlay">
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="MinWidth" Value="44" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
   </Style>
   <Style Selector="Border.kbd > TextBlock">
     <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXs}" />

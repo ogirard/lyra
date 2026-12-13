@@ -161,6 +161,8 @@ Rules for compatibility:
 
 - A second top-level window, no border, full bounds of the selected screen. The settings remember the screen by its device name, with a fallback to "not the primary screen".
 - With one screen only, the presentation opens as a normal window (for tests and for practice).
+- "Full screen here" (F5 or the button in the live zone) shows the presentation full screen on the screen of the main window. A mouse move shows a control bar and the button "Leave full screen". The bar hides after 2.5 seconds. This window has the focus and uses the same live keys. Esc or F5 ends the mode. ADR 0007.
+- The mouse wheel over the preview scrolls the presentation by two steps for each notch.
 - The renderer is one custom control. It draws the document tree with the theme, in the light or the dark colour set.
 - The text is continuous. Scroll moves are animated (about 250 ms) so that the congregation can follow.
 - The control panel in the main window shows a live preview of the projector picture, the anchors as buttons, the next and previous song, and the source list.
@@ -177,7 +179,9 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | Tab, Shift+Tab | Next, previous anchor |
 | PageDown, PageUp | Next, previous song in the source list (a setting reverses this, as in the old app) |
 | B | Blank screen on/off |
-| Esc | Close the presentation |
+| Esc | Close the presentation (in "full screen here": leave full screen) |
+| F5 | Full screen on the screen of the main window, on/off |
+| Alt (hold 2 s) | Show the key caps on the visible buttons |
 | Ctrl+F or `/` | Focus the search field |
 | digits + Enter in the search field | Show the song with that number |
 

@@ -120,4 +120,18 @@ public class StoreTests
         Assert.Contains("songs.json", ex.Message);
         Assert.Equal("{ \"songs\": [ { broken", File.ReadAllText(songs));
     }
+
+    [Fact]
+    public void Display_uses_the_separator_of_the_system()
+    {
+        var mixed = Path.GetTempPath().TrimEnd('\\', '/') + "/lyra/home/data/";
+        var shown = LyraPaths.Display(mixed);
+
+        if (OperatingSystem.IsWindows())
+        {
+            Assert.DoesNotContain('/', shown);
+        }
+        Assert.EndsWith(Path.Combine("lyra", "home", "data"), shown);
+        Assert.Equal("", LyraPaths.Display(""));
+    }
 }

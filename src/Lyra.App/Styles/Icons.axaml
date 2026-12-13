@@ -24,6 +24,9 @@
   <x:String x:Key="Icon.Close">&#xE711;</x:String>
   <x:String x:Key="Icon.Copy">&#xE8C8;</x:String>
   <x:String x:Key="Icon.Stop">&#xE71A;</x:String>
+  <x:String x:Key="Icon.FullScreen">&#xE740;</x:String>
+  <x:String x:Key="Icon.BackToWindow">&#xE73F;</x:String>
+  <x:String x:Key="Icon.Keyboard">&#xE765;</x:String>
   <x:String x:Key="Icon.Blank">&#xE890;</x:String>
   <x:String x:Key="Icon.Library">&#xE8F1;</x:String>
   <x:String x:Key="Icon.Folder">&#xE838;</x:String>

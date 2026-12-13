@@ -1,7 +1,7 @@
 {
-  "0.1.2": {
-    "de": "Die Webseite nennt die Autoren und erklärt in «Über Lyra», wie Lyra funktioniert. Keine Änderung an der App.",
-    "en": "The web site names the authors and explains in “About Lyra” how Lyra works. No change to the app."
+  "0.2.0": {
+    "de": "Halte Alt, um die Tasten an den Knöpfen zu sehen. F5 zeigt die Präsentation als Vollbild auf diesem Bildschirm, mit Steuerung bei Mausbewegung. Das Mausrad über der Vorschau scrollt den Text. Das Protokoll öffnet sich in einem Fenster. Die Webseite nennt die Autoren und erklärt «Über Lyra».",
+    "en": "Hold Alt to see the keys on the buttons. F5 shows the presentation full screen on this screen, with controls on a mouse move. The mouse wheel over the preview scrolls the text. The log opens in a window. The web site names the authors and explains “About Lyra”."
   },
   "0.1.1": {
     "de": "Die Webseite passt jetzt auf das Handy. Keine Änderung an der App.",

@@ -25,3 +25,4 @@ Deciders: <names>
 | [0004](0004-backup-zip-with-a-manifest.md) | Backup ZIP with a manifest | accepted |
 | [0005](0005-update-from-our-own-server.md) | Update from our own server | accepted |
 | [0006](0006-a-release-updates-the-pi-through-a-deploy-hook.md) | A release updates the Pi through a deploy hook | accepted |
+| [0007](0007-key-caps-on-alt-hold-and-full-screen-here.md) | Key caps on Alt hold, and full screen here | accepted |

@@ -29,8 +29,14 @@ public sealed partial class LiveViewModel : ObservableObject
         {
             OnPropertyChanged(nameof(IsProjectorOpen));
             OnPropertyChanged(nameof(ProjectorLabel));
+            OnPropertyChanged(nameof(IsHere));
         };
-        host.SettingsChanged += (_, _) => OnPropertyChanged(nameof(IsDarkMode));
+        host.SettingsChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(IsDarkMode));
+            OnPropertyChanged(nameof(NextKey));
+            OnPropertyChanged(nameof(PreviousKey));
+        };
         Loc.Instance.LanguageChanged += (_, _) => RefreshTexts();
     }
 
@@ -40,10 +46,19 @@ public sealed partial class LiveViewModel : ObservableObject
 
     public bool IsLive => State.Song is not null;
     public bool IsProjectorOpen => Projector.IsOpen;
+    public bool IsHere => Projector.IsHere;
+
+    /// <summary>The key of the next song. A setting swaps PageDown and PageUp.</summary>
+    public string NextKey => _host.Settings.ReversePageKeys ? "PgUp" : "PgDn";
+    public string PreviousKey => _host.Settings.ReversePageKeys ? "PgDn" : "PgUp";
     public bool IsDarkMode => State.Mode == ColorMode.Dark;
     public string ProjectorLabel =>
         Projector.IsOpen
-            ? (Projector.IsWindowed ? Loc.T("live.projector.window") : Loc.T("live.projector.on"))
+            ? (
+                Projector.IsHere ? Loc.T("live.projector.here")
+                : Projector.IsWindowed ? Loc.T("live.projector.window")
+                : Loc.T("live.projector.on")
+            )
             : Loc.T("live.projector.off");
     public string Title => State.Song is { } s ? $"{s.Number} · {s.Title}" : "";
     public string SourceLabel => State.Source is { Label.Length: > 0 } src ? src.Label : "";
@@ -197,6 +212,23 @@ public sealed partial class LiveViewModel : ObservableObject
         {
             Projector.EnsureOpen();
         }
+    }
+
+    /// <summary>Shows the presentation full screen on this screen (F5), or ends it.</summary>
+    [RelayCommand]
+    private void ToggleHere()
+    {
+        if (Projector.IsHere)
+        {
+            Projector.LeaveHere();
+            return;
+        }
+        if (!IsLive)
+        {
+            return;
+        }
+        ActionTrail.Add("Live: full screen here");
+        Projector.OpenHere(new Views.PresentationControls { DataContext = this });
     }
 
     [RelayCommand]

@@ -1,0 +1,50 @@
+<Window
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  x:Class="Lyra.App.Views.LogWindow"
+  Title="{l:Tr log.title}"
+  Width="900"
+  Height="600"
+  MinWidth="560"
+  MinHeight="360"
+  WindowStartupLocation="CenterOwner"
+  ShowInTaskbar="False"
+>
+  <Grid RowDefinitions="Auto,*,Auto" Margin="24,20">
+    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+      <StackPanel Spacing="2">
+        <TextBlock Classes="h2" Text="{l:Tr log.title}" />
+        <TextBlock Classes="quiet" Text="{l:Tr log.intro}" TextWrapping="Wrap" />
+      </StackPanel>
+      <ComboBox x:Name="FileBox" Grid.Column="1" MinWidth="220" VerticalAlignment="Bottom" />
+    </Grid>
+    <TextBox
+      x:Name="LogText"
+      Grid.Row="1"
+      Classes="log"
+      IsReadOnly="True"
+      AcceptsReturn="True"
+      TextWrapping="NoWrap"
+      FontFamily="Cascadia Mono, Consolas, monospace"
+      FontSize="12"
+      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+      ScrollViewer.VerticalScrollBarVisibility="Auto"
+    />
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="0,14,0,0">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="{l:Tr log.copy}" Click="OnCopy" />
+        <Button Content="{l:Tr settings.openFolder}" Click="OnOpenFolder" />
+        <Button Content="{l:Tr log.refresh}" Classes="subtle" Click="OnRefresh" />
+      </StackPanel>
+      <Button
+        Grid.Column="2"
+        Content="{l:Tr dialog.close}"
+        Classes="primary"
+        IsCancel="True"
+        IsDefault="True"
+        Click="OnClose"
+      />
+    </Grid>
+  </Grid>
+</Window>

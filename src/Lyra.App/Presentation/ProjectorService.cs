@@ -17,10 +17,17 @@ public sealed class ProjectorService(AppHost host)
 {
     private PresentationWindow? _window;
     private Window? _owner;
+    private bool _leaving;
 
     public event EventHandler? StateChanged;
 
     public bool IsOpen => _window is not null;
+
+    /// <summary>True when the presentation fills the screen of the main window (F5).</summary>
+    public bool IsHere { get; private set; }
+
+    /// <summary>The key handler of the main window. The full screen window here uses it too.</summary>
+    public Func<Avalonia.Input.KeyEventArgs, bool>? KeyHandler { get; set; }
 
     /// <summary>True when the projector window is a normal window, because there is only one screen.</summary>
     public bool IsWindowed { get; private set; }
@@ -55,9 +62,13 @@ public sealed class ProjectorService(AppHost host)
             host.Presentation.Aspect = target.Bounds.Width / (double)target.Bounds.Height;
             _window.ShowOn(target);
         }
+        var opened = _window;
         _window.Closed += (_, _) =>
         {
-            _window = null;
+            if (_window == opened)
+            {
+                _window = null;
+            }
             StateChanged?.Invoke(this, EventArgs.Empty);
         };
         _owner.Activate();
@@ -67,8 +78,70 @@ public sealed class ProjectorService(AppHost host)
 
     public void Close()
     {
-        _window?.Close();
+        var window = _window;
         _window = null;
+        IsHere = false;
+        window?.Close();
+        StateChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>Ends the full screen here. A projector window that was open before opens again.</summary>
+    public void LeaveHere()
+    {
+        if (!IsHere)
+        {
+            return;
+        }
+        _leaving = true;
+        var window = _window;
+        _window = null;
+        IsHere = false;
+        window?.Close();
+    }
+
+    /// <summary>
+    /// Shows the presentation full screen on the screen of the main window, with controls that
+    /// show on a mouse move. Esc or the close button ends it. A projector window that was open
+    /// before opens again.
+    /// </summary>
+    public void OpenHere(Control controls)
+    {
+        if (_owner is null || IsHere)
+        {
+            return;
+        }
+        var reopen = _window is not null;
+        Close();
+        var screen = _owner.Screens.ScreenFromWindow(_owner) ?? _owner.Screens.Primary;
+        if (screen is null)
+        {
+            return;
+        }
+        var window = new PresentationWindow(host.Presentation);
+        _window = window;
+        IsHere = true;
+        IsWindowed = false;
+        host.Presentation.Aspect = screen.Bounds.Width / (double)screen.Bounds.Height;
+        window.Closed += (_, _) =>
+        {
+            // Esc, F5 or the close button in the window, or LeaveHere: open the projector again.
+            // Close (stop the presentation) does not.
+            var self = _window == window;
+            if (self)
+            {
+                _window = null;
+                IsHere = false;
+            }
+            _owner?.Activate();
+            if ((self || _leaving) && reopen && _window is null)
+            {
+                EnsureOpen();
+            }
+            _leaving = false;
+            StateChanged?.Invoke(this, EventArgs.Empty);
+        };
+        window.ShowHere(screen, controls, KeyHandler);
+        Log.Info($"Presentation full screen on {screen.DisplayName}.");
         StateChanged?.Invoke(this, EventArgs.Empty);
     }
 

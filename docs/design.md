@@ -71,7 +71,8 @@ One window, three zones. No tabs for the main tasks.
 - Editor, themes and settings open in the middle zone or as a side sheet. No pile of dialogs.
 - Spacing on a 4 px grid, generous. Corners 6 px. Borders thin. Shadows almost none.
 - Motion: 150 to 250 ms, ease out. Scroll in the presentation is the only larger motion.
-- Each action has a key. A small key hint shows next to the action.
+- Each action has a key. The key caps on the buttons show only while the user holds Alt for 2 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. The live zone shows "[Alt] hold: show the keys" and a flyout with all keys. ADR 0007.
+- A key cap has a border and a deeper bottom edge. A muted "+" separates the caps of a combination (`Ctrl` + `F`), a muted "/" separates alternatives.
 
 ## 6. Presentation themes
 

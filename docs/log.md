@@ -2,11 +2,21 @@
 
 Newest entry first.
 
-## 2026-12-13 – Credits and "About Lyra" on the homepage (0.1.2)
+## 2026-12-13 – Key caps on Alt, full screen here, log dialog (0.2.0)
+
+- Key caps show on the visible buttons only while Alt is held for 2 seconds (`KeyHints`, `KeyCaps`). Each key has a border, a "+" separates a combination. The always-visible legend in the live zone is now a line and a flyout with all keys. ADR 0007.
+- "Full screen here" (F5): the presentation fills the screen of the main window. A mouse move shows a control bar (songs, scroll, anchors, blank) and "Leave full screen". Esc or F5 ends it.
+- The mouse wheel over the preview scrolls the presentation.
+- Settings show the paths with the separator of the system (`LyraPaths.Display`). The backup folder has the button "Open in Explorer".
+- The log opens in a dialog with copy, reload and "Open in Explorer".
+- The search option "Nur Titel" is now "Nur im Titel suchen" and has a tooltip.
+- New screenshots `live-keys-*` and `here-*`.
+
+## 2026-12-13 – Credits and "About Lyra" on the homepage
 
 - The footer names Olivier Girard (author) and Andreas Jost (co-author, idea together with the author), and says that Claude Opus built Lyra.
 - The footer link "Über Lyra" opens a dialog: who is behind Lyra, how Lyra works from the user's view (install, local data, two windows, updates, crash reports) and the technology in short.
-- Checked at 375 px and on the desktop. 0.1.2 is the first release that the deploy hook puts on the Pi.
+- Checked at 375 px and on the desktop. This change goes out with 0.2.0, the first release that the deploy hook puts on the Pi.
 
 ## 2026-12-13 – A release updates the Pi
 

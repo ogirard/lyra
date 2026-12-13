@@ -8,6 +8,7 @@ using Lyra.App;
 using Lyra.App.Presentation;
 using Lyra.App.Services;
 using Lyra.App.ViewModels;
+using Lyra.App.Views;
 using Lyra.Core.Model;
 using Lyra.Core.Settings;
 
@@ -85,6 +86,29 @@ public static class ScreenshotCommand
                 Wait(600);
                 Pump();
                 Save(window, $"live-{lang}-{mode}");
+
+                // 2b. Live with the key caps (Alt held).
+                KeyHints.AlwaysShow = true;
+                Wait(300);
+                Save(window, $"live-keys-{lang}-{mode}");
+                KeyHints.AlwaysShow = false;
+
+                // 2c. Full screen here, with the controls.
+                var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 810 };
+                var hereCanvas = (Control)here.Content!;
+                here.Content = null;
+                here.Content = new Panel
+                {
+                    Children =
+                    {
+                        hereCanvas,
+                        new PresentationControls { DataContext = vm.Live },
+                    },
+                };
+                here.Show();
+                Wait(300);
+                Save(here, $"here-{lang}-{mode}");
+                here.Close();
 
                 // 3. Editor.
                 vm.EditSelectedCommand.Execute(null);

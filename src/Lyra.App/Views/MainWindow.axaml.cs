@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using Lyra.App.Services;
 using Lyra.App.ViewModels;
 using Lyra.Core.Diagnostics;
 
@@ -15,6 +16,8 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
+        AddHandler(KeyUpEvent, OnPreviewKeyUp, RoutingStrategies.Tunnel);
+        Deactivated += (_, _) => KeyHints.Instance.Hide();
         SearchBox.AddHandler(KeyDownEvent, OnSearchKeyDown, RoutingStrategies.Tunnel);
         DataContextChanged += (_, _) =>
         {
@@ -22,6 +25,10 @@ public partial class MainWindow : Window
             {
                 vm.FocusSearchRequested += (_, _) => FocusSearch();
                 vm.FocusLiveRequested += (_, _) => Dispatcher.UIThread.Post(() => LivePane.Focus());
+                vm.Projector.KeyHandler = e =>
+                    !e.KeyModifiers.HasFlag(KeyModifiers.Control)
+                    && !e.KeyModifiers.HasFlag(KeyModifiers.Alt)
+                    && HandleLiveKey(vm, e.Key, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
             }
         };
         Opened += (_, _) => FocusSearch();
@@ -72,8 +79,22 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnPreviewKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (e.Key is Key.LeftAlt or Key.RightAlt)
+        {
+            KeyHints.Instance.Hide();
+        }
+    }
+
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
+        if (e.Key is Key.LeftAlt or Key.RightAlt)
+        {
+            KeyHints.Instance.AltDown(e.KeyModifiers.HasFlag(KeyModifiers.Control));
+            return;
+        }
+        KeyHints.Instance.Hide();
         if (Vm is not { } vm)
         {
             return;
@@ -95,6 +116,12 @@ public partial class MainWindow : Window
             e.Handled = true;
             return;
         }
+        if (e.Key == Key.F5 && vm.Host.Presentation.IsLive)
+        {
+            vm.Live.ToggleHereCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
         if (inText || ctrl || e.KeyModifiers.HasFlag(KeyModifiers.Alt))
         {
             return;
@@ -104,7 +131,6 @@ public partial class MainWindow : Window
             return;
         }
 
-        var live = vm.Live;
         var isLive = vm.Host.Presentation.IsLive;
         if (e.Key == Key.Oem2 || e.Key == Key.Divide)
         {
@@ -124,9 +150,28 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (e.Key == Key.Escape)
+        {
+            vm.Live.StopCommand.Execute(null);
+            FocusSearch();
+            ActionTrail.Add("Key Escape");
+            e.Handled = true;
+            return;
+        }
+        e.Handled = HandleLiveKey(vm, e.Key, shift);
+    }
+
+    /// <summary>The keys of a running presentation. The full screen window here uses them too.</summary>
+    private static bool HandleLiveKey(MainViewModel vm, Key key, bool shift)
+    {
+        if (!vm.Host.Presentation.IsLive)
+        {
+            return false;
+        }
+        var live = vm.Live;
         var reverse = vm.Host.Settings.ReversePageKeys;
         var handled = true;
-        switch (e.Key)
+        switch (key)
         {
             case Key.Down:
                 live.LineDownCommand.Execute(null);
@@ -155,12 +200,8 @@ public partial class MainWindow : Window
             case Key.B:
                 live.ToggleBlankCommand.Execute(null);
                 break;
-            case Key.Escape:
-                live.StopCommand.Execute(null);
-                FocusSearch();
-                break;
             default:
-                if (DigitOf(e.Key) is { } digit and > 0)
+                if (DigitOf(key) is { } digit and > 0)
                 {
                     vm.Host.Presentation.JumpToAnchor(digit - 1);
                 }
@@ -172,9 +213,9 @@ public partial class MainWindow : Window
         }
         if (handled)
         {
-            ActionTrail.Add("Key " + e.Key);
+            ActionTrail.Add("Key " + key);
         }
-        e.Handled = handled;
+        return handled;
     }
 
     private static bool IsInsideEditor(IInputElement? element) =>

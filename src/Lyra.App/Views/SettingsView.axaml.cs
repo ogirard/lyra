@@ -53,18 +53,40 @@ public partial class SettingsView : UserControl
 
     private void OnRefreshScreens(object? sender, RoutedEventArgs e) => LoadScreens();
 
-    private static void OpenFolder(string path)
+    /// <summary>Opens the folder in Windows Explorer.</summary>
+    public static void OpenFolder(string path)
     {
         if (Directory.Exists(path))
         {
-            Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true });
+            Process.Start(
+                new ProcessStartInfo
+                {
+                    FileName = "explorer.exe",
+                    ArgumentList = { LyraPaths.Display(path) },
+                    UseShellExecute = false,
+                }
+            );
         }
     }
 
     private void OnOpenDataFolder(object? sender, RoutedEventArgs e) =>
         OpenFolder(AppHost.Current.DataFolder);
 
-    private void OnOpenLogs(object? sender, RoutedEventArgs e) => OpenFolder(LyraPaths.LogsDir);
+    private void OnOpenBackupFolder(object? sender, RoutedEventArgs e)
+    {
+        if (Vm is { HasBackupFolder: true } vm)
+        {
+            OpenFolder(vm.BackupFolder);
+        }
+    }
+
+    private async void OnShowLog(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is Window owner)
+        {
+            await new LogWindow().ShowDialog(owner);
+        }
+    }
 
     private async Task<string?> PickFolder(string title)
     {
@@ -90,7 +112,7 @@ public partial class SettingsView : UserControl
             );
             if (ok)
             {
-                vm.SetDataFolder(path);
+                vm.SetDataFolder(LyraPaths.Display(path));
             }
         }
     }
@@ -99,7 +121,7 @@ public partial class SettingsView : UserControl
     {
         if (await PickFolder(Loc.T("settings.chooseBackupFolder")) is { } path && Vm is { } vm)
         {
-            vm.BackupFolder = path;
+            vm.BackupFolder = LyraPaths.Display(path);
         }
     }
 
