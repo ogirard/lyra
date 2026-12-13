@@ -51,6 +51,14 @@
     });
   });
 
+  var about = document.getElementById('about');
+  document.getElementById('about-open').addEventListener('click', function () { about.showModal(); });
+  // A click on the backdrop closes the dialog too.
+  about.addEventListener('click', function (e) {
+    var r = about.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) about.close();
+  });
+
   fetch('/api/info', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (info) {

@@ -1,4 +1,8 @@
 {
+  "0.1.2": {
+    "de": "Die Webseite nennt die Autoren und erklärt in «Über Lyra», wie Lyra funktioniert. Keine Änderung an der App.",
+    "en": "The web site names the authors and explains in “About Lyra” how Lyra works. No change to the app."
+  },
   "0.1.1": {
     "de": "Die Webseite passt jetzt auf das Handy. Keine Änderung an der App.",
     "en": "The web site now fits a phone. No change to the app."

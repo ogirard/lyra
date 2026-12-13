@@ -150,11 +150,69 @@
   </main>
 
   <footer>
-    <img src="img/lyra-mark.png" alt="" width="20" height="20">
-    <span>Lyra <span id="footer-version"></span></span>
-    <span class="dot">·</span>
-    <span lang="de">Windows 10 und 11</span><span lang="en">Windows 10 and 11</span>
+    <div class="footer-row">
+      <img src="img/lyra-mark.png" alt="" width="20" height="20">
+      <span>Lyra <span id="footer-version"></span></span>
+      <span class="dot">·</span>
+      <span lang="de">Windows 10 und 11</span><span lang="en">Windows 10 and 11</span>
+    </div>
+    <div class="footer-row credits">
+      <span lang="de">Von Olivier Girard und Andreas Jost</span><span lang="en">By Olivier Girard and Andreas Jost</span>
+      <span class="dot">·</span>
+      <span lang="de">umgesetzt mit Claude Opus</span><span lang="en">built with Claude Opus</span>
+      <span class="dot">·</span>
+      <button type="button" class="link" id="about-open"><span lang="de">Über Lyra</span><span lang="en">About Lyra</span></button>
+    </div>
   </footer>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog" class="about-close"><button class="chip" aria-label="Schliessen · Close">✕</button></form>
+    <h2 id="about-title"><span lang="de">Über Lyra</span><span lang="en">About Lyra</span></h2>
+
+    <h3><span lang="de">Wer hinter Lyra steht</span><span lang="en">Who is behind Lyra</span></h3>
+    <dl class="people">
+      <div><dt>Olivier Girard</dt><dd><span lang="de">Autor, Idee</span><span lang="en">Author, idea</span></dd></div>
+      <div><dt>Andreas Jost</dt><dd><span lang="de">Co-Autor, Idee</span><span lang="en">Co-author, idea</span></dd></div>
+      <div><dt>Claude Opus</dt><dd><span lang="de">Umsetzung: App, Webseite und Updates. Ein KI-Modell von Anthropic.</span><span lang="en">Implementation: app, web site and updates. An AI model by Anthropic.</span></dd></div>
+    </dl>
+
+    <h3><span lang="de">So funktioniert Lyra</span><span lang="en">How Lyra works</span></h3>
+    <ol class="how">
+      <li>
+        <strong><span lang="de">Installation.</span><span lang="en">Install.</span></strong>
+        <span lang="de">Ein Befehl lädt Lyra.exe von dieser Seite, prüft die Datei und legt Verknüpfungen an. Du brauchst keine Administratorrechte.</span>
+        <span lang="en">One command gets Lyra.exe from this site, checks the file and adds shortcuts. You do not need administrator rights.</span>
+      </li>
+      <li>
+        <strong><span lang="de">Deine Daten bleiben auf dem PC.</span><span lang="en">Your data stays on the PC.</span></strong>
+        <span lang="de">Lieder, Listen und Themes liegen als Dateien im Ordner %LOCALAPPDATA%\Lyra\data. Im Gottesdienst braucht Lyra kein Internet. Vor der ersten Änderung eines Tages macht Lyra eine Sicherung. Eine Sicherung als ZIP, zum Beispiel in OneDrive, machst Du in den Einstellungen.</span>
+        <span lang="en">Songs, lists and themes are files in the folder %LOCALAPPDATA%\Lyra\data. In the service, Lyra needs no internet. Before the first change of a day, Lyra makes a backup. You make a backup as a ZIP file, for example in OneDrive, in the settings.</span>
+      </li>
+      <li>
+        <strong><span lang="de">Zwei Fenster.</span><span lang="en">Two windows.</span></strong>
+        <span lang="de">Auf dem Notebook steuerst Du: Suche, Vorschau, Anker. Der Beamer zeigt ein Fenster ohne Rand und ohne Menü, nur das Lied. Die Tasten wirken im Steuerfenster.</span>
+        <span lang="en">You control Lyra on the notebook: search, preview, anchors. The projector shows a window with no border and no menu, only the song. The keys work in the control window.</span>
+      </li>
+      <li>
+        <strong><span lang="de">Updates.</span><span lang="en">Updates.</span></strong>
+        <span lang="de">Beim Start fragt Lyra diese Seite nach einer neuen Version. Ein ruhiger Hinweis erscheint, nie während einer Präsentation. Ein Klick lädt die neue Version, prüft sie und startet Lyra neu. Lyra passt Deine Daten dabei selbst an.</span>
+        <span lang="en">At start, Lyra asks this site for a new version. A quiet note shows, never during a presentation. One click gets the new version, checks it and starts Lyra again. Lyra updates your data itself.</span>
+      </li>
+      <li>
+        <strong><span lang="de">Fehler.</span><span lang="en">Errors.</span></strong>
+        <span lang="de">Nach einem Absturz macht Lyra einen Bericht als ZIP-Datei. Du entscheidest, ob Du ihn per Mail sendest. Lyra sendet nichts von selbst.</span>
+        <span lang="en">After a crash, Lyra makes a report as a ZIP file. You decide if you send it by mail. Lyra sends nothing by itself.</span>
+      </li>
+    </ol>
+
+    <h3><span lang="de">Technik</span><span lang="en">Technology</span></h3>
+    <ul class="tech">
+      <li><span lang="de">.NET 11 und C#, Oberfläche mit Avalonia. Eine einzige EXE von etwa 50 MB, .NET ist darin enthalten.</span><span lang="en">.NET 11 and C#, user interface with Avalonia. One single EXE of about 50 MB that includes .NET.</span></li>
+      <li><span lang="de">Die Daten sind JSON-Dateien. Eine neue Version passt sie beim Start an und macht vorher eine Sicherung.</span><span lang="en">The data is JSON files. A new version updates them at start and makes a backup first.</span></li>
+      <li><span lang="de">Diese Seite: ASP.NET Core in einem Docker-Container auf einem Raspberry Pi. GitHub baut und testet jede Version und spielt sie auf den Pi.</span><span lang="en">This site: ASP.NET Core in a Docker container on a Raspberry Pi. GitHub builds and tests each version and puts it on the Pi.</span></li>
+      <li><span lang="de">Diese Seite setzt keine Cookies. Sprache und Modus speichert nur Dein Browser.</span><span lang="en">This site sets no cookies. Only your browser stores the language and the mode.</span></li>
+    </ul>
+  </dialog>
 
   <script src="js/site.js"></script>
 </body>

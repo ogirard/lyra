@@ -2,6 +2,12 @@
 
 Newest entry first.
 
+## 2026-12-13 – Credits and "About Lyra" on the homepage (0.1.2)
+
+- The footer names Olivier Girard (author) and Andreas Jost (co-author, idea together with the author), and says that Claude Opus built Lyra.
+- The footer link "Über Lyra" opens a dialog: who is behind Lyra, how Lyra works from the user's view (install, local data, two windows, updates, crash reports) and the technology in short.
+- Checked at 375 px and on the desktop. 0.1.2 is the first release that the deploy hook puts on the Pi.
+
 ## 2026-12-13 – A release updates the Pi
 
 - Added the deploy hook `deploy/hook/deploy-hook.py` with `deploy-hook.service`. It runs on the Pi, behind Caddy at `/hooks/*` of the Lyra and the Blockwerk site. ADR 0006.
