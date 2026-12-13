@@ -28,7 +28,7 @@ The legacy import: `Lyra.exe import-legacy <folder> [--replace|--merge] [--dry-r
 - [Plan](docs/plan.md)
 - [Legacy analysis](docs/legacy-analysis.md)
 - [Release](docs/release.md) and [server setup](docs/server-setup.md)
-- [Layers proposal](docs/layers.md)
+- [Slides and pictures](docs/specs/slides-and-pictures.md)
 - [Decisions](docs/adr/README.md)
 - [Log](docs/log.md)
 

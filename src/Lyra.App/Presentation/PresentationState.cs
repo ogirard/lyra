@@ -1,5 +1,6 @@
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Lyra.Core.Markup;
 using Lyra.Core.Model;
 
 namespace Lyra.App.Presentation;
@@ -65,10 +66,16 @@ public sealed partial class PresentationState : ObservableObject
     [ObservableProperty]
     public partial DateTimeOffset? ShownSince { get; private set; }
 
-    /// <summary>Gives the theme and the image folder for a song. Set by the app at start.</summary>
-    public Func<Song?, Theme>? ThemeResolver { get; set; }
+    /// <summary>The slide of the song on show. Anchors and scrolling work inside this slide.</summary>
+    [ObservableProperty]
+    public partial int SlideIndex { get; private set; }
 
-    public Func<string, string?>? ImageResolver { get; set; }
+    /// <summary>The names of the slides of the song on show. The first slide is the song itself.</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<string> SlideNames { get; private set; } = [];
+
+    /// <summary>Gives the theme of a song. Set by the app at start.</summary>
+    public Func<Song?, Theme>? ThemeResolver { get; set; }
 
     public bool IsLive => Song is not null;
 
@@ -77,7 +84,9 @@ public sealed partial class PresentationState : ObservableObject
     public Song? Previous => Neighbor(-1);
 
     public SongLayout? Layout =>
-        Song is { } s && Theme is { } t ? SongLayoutEngine.Layout(s, t, Mode, Aspect) : null;
+        Song is { } s && Theme is { } t
+            ? SongLayoutEngine.Layout(s, SlideIndex, t, Mode, Aspect)
+            : null;
 
     public event EventHandler<Song>? SongShown;
 
@@ -93,6 +102,8 @@ public sealed partial class PresentationState : ObservableObject
         Source = source;
         SourceIndex = Math.Max(0, index);
         Song = song;
+        SlideNames = ReadSlideNames(song);
+        SlideIndex = 0;
         Theme = ThemeResolver?.Invoke(song) ?? BuiltInThemes.Night;
         ShownSince = DateTimeOffset.Now;
         _timer.Stop();
@@ -134,6 +145,8 @@ public sealed partial class PresentationState : ObservableObject
         if (changed is not null && changed.Id == Song.Id)
         {
             Song = changed;
+            SlideNames = ReadSlideNames(changed);
+            SlideIndex = Math.Min(SlideIndex, SlideNames.Count - 1);
         }
         Theme = ThemeResolver?.Invoke(Song) ?? Theme;
         OnPropertyChanged(nameof(Layout));
@@ -144,6 +157,8 @@ public sealed partial class PresentationState : ObservableObject
     {
         _timer.Stop();
         Song = null;
+        SlideNames = [];
+        SlideIndex = 0;
         Source = null;
         ShownSince = null;
         SplashNumber = null;
@@ -242,6 +257,28 @@ public sealed partial class PresentationState : ObservableObject
         NotifyNeighbors();
     }
 
+    /// <summary>Shows a slide of the song from its top. The text fades in, as for a new song.</summary>
+    public void ShowSlide(int index)
+    {
+        if (Song is null || index < 0 || index >= SlideNames.Count || index == SlideIndex)
+        {
+            return;
+        }
+        SlideIndex = index;
+        SplashNumber = null;
+        Offset = 0;
+        _fromOffset = 0;
+        _targetOffset = 0;
+        if (!IsBlank)
+        {
+            TextOpacity = 0;
+            FadeTo(1);
+        }
+        OnPropertyChanged(nameof(Layout));
+    }
+
+    public void NextSlide(int direction) => ShowSlide(SlideIndex + direction);
+
     public void ToggleBlank()
     {
         IsBlank = !IsBlank;
@@ -307,6 +344,9 @@ public sealed partial class PresentationState : ObservableObject
         OnPropertyChanged(nameof(IsLive));
         OnPropertyChanged(nameof(Layout));
     }
+
+    private static IReadOnlyList<string> ReadSlideNames(Song song) =>
+        SongDocument.Parse(song.Text).Slides.Select(s => s.Name).DefaultIfEmpty("").ToList();
 
     private static int IndexOf(PresentationSource source, Song song)
     {

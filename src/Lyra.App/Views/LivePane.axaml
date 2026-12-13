@@ -84,7 +84,7 @@
             Offset="{Binding State.Offset}"
             TextOpacity="{Binding State.TextOpacity}"
             SplashNumber="{Binding State.SplashNumber}"
-            ImagePath="{Binding ImagePath}"
+            Slide="{Binding State.SlideIndex}"
             ShowIndicator="True"
           />
           <TextBlock
@@ -128,34 +128,49 @@
       </StackPanel>
     </StackPanel>
 
-    <!-- Anchors: top to bottom, in the order of the text -->
-    <ScrollViewer
-      Grid.Row="3"
-      Margin="0,12,0,0"
-      MaxHeight="260"
-      VerticalScrollBarVisibility="Auto"
-      IsVisible="{Binding HasAnchors}"
-    >
-      <ItemsControl ItemsSource="{Binding Anchors}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <StackPanel Spacing="2" />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="vm:AnchorButton">
-            <Button
-              Classes="anchorRow"
-              Classes.current="{Binding IsCurrent}"
-              l:KeyHints.Keys="{Binding Key}"
-              Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
-              CommandParameter="{Binding}"
-            >
-              <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-            </Button>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
+    <!-- Slides, then the anchors of the slide on show, in the order of the text -->
+    <ScrollViewer Grid.Row="3" Margin="0,12,0,0" MaxHeight="300" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="10">
+        <ItemsControl ItemsSource="{Binding Slides}" IsVisible="{Binding HasSlides}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel ItemSpacing="4" LineSpacing="4" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:SlideButton">
+              <Button
+                Classes="chip"
+                Classes.current="{Binding IsCurrent}"
+                Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).ShowSlideCommand}"
+                CommandParameter="{Binding}"
+              >
+                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" MaxWidth="160" />
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ItemsControl ItemsSource="{Binding Anchors}" IsVisible="{Binding HasAnchors}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="2" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:AnchorButton">
+              <Button
+                Classes="anchorRow"
+                Classes.current="{Binding IsCurrent}"
+                l:KeyHints.Keys="{Binding Key}"
+                Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
+                CommandParameter="{Binding}"
+              >
+                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
     </ScrollViewer>
 
     <!-- Controls -->

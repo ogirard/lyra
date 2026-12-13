@@ -28,8 +28,8 @@ public sealed class AppHost
         {
             Mode = settings.PresentationMode,
             ThemeResolver = store.ThemeFor,
-            ImageResolver = store.ImagePath,
         };
+        Pictures.Resolve = store.ImagePath;
         Attach(store);
     }
 
@@ -92,7 +92,7 @@ public sealed class AppHost
         Presentation.Clear();
         Store = LyraStore.Open(DataFolder, Version, SampleData.Load);
         Presentation.ThemeResolver = Store.ThemeFor;
-        Presentation.ImageResolver = Store.ImagePath;
+        Pictures.Resolve = Store.ImagePath;
         Index = new SongIndex(Store.Songs);
         Attach(Store);
         IndexChanged?.Invoke(this, EventArgs.Empty);

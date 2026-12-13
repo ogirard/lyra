@@ -27,20 +27,7 @@ public partial class ThemeEditorView : UserControl
         {
             return;
         }
-        var files = await top.StorageProvider.OpenFilePickerAsync(
-            new FilePickerOpenOptions
-            {
-                Title = Loc.T("themes.chooseImage"),
-                AllowMultiple = false,
-                FileTypeFilter =
-                [
-                    new FilePickerFileType(Loc.T("themes.imageFiles"))
-                    {
-                        Patterns = ["*.jpg", "*.jpeg", "*.png", "*.bmp", "*.webp"],
-                    },
-                ],
-            }
-        );
+        var files = await top.StorageProvider.OpenFilePickerAsync(ImageDialogs.Open());
         if (files.FirstOrDefault()?.TryGetLocalPath() is { } path)
         {
             vm.SetImage(path);

@@ -51,6 +51,9 @@ public class MarkupTests
     [InlineData("<indent n=\"16\">in <i>dent</i></indent>\nout")]
     [InlineData("<aside>a <b>b</b> c</aside>")]
     [InlineData("tab\tbefore (2x)")]
+    [InlineData("Song\n<slide name=\"Prayer\" />\nAmen")]
+    [InlineData("A\n<image key=\"img-1.jpg\" align=\"left\" width=\"480px\" />\nB")]
+    [InlineData("<slide name=\"Start\" />\nA\n<slide />")]
     public void Writes_canonical_markup_unchanged(string text) =>
         Assert.Equal(text, MarkupWriter.Normalize(text));
 
@@ -93,6 +96,8 @@ public class MarkupTests
             "<p8>",
             "</p8>",
             "<jumpmark name=\"a\" />",
+            "<slide name=\"s\" />",
+            "<image key=\"k\" width=\"50%\" />",
             "x",
             "\n",
             "<",
@@ -107,5 +112,72 @@ public class MarkupTests
             var once = MarkupWriter.Normalize(text);
             Assert.Equal(once, MarkupWriter.Normalize(once));
         }
+    }
+
+    [Fact]
+    public void A_text_without_slide_tags_is_one_slide()
+    {
+        var doc = SongDocument.Parse("A\nB");
+
+        var slide = Assert.Single(doc.Slides);
+        Assert.Equal("", slide.Name);
+        Assert.Equal(2, slide.Lines.Count);
+    }
+
+    [Fact]
+    public void Slide_tags_start_new_slides_with_their_own_anchors_and_styles()
+    {
+        var doc = SongDocument.Parse(
+            "<anchor name=\"V1\" />Song <refrain>open\n<slide name=\"Prayer\" />\n<anchor name=\"P1\" />Amen"
+        );
+
+        Assert.Equal(["", "Prayer"], doc.Slides.Select(s => s.Name));
+        Assert.Equal([new Anchor("V1", 0)], doc.Slides[0].Anchors);
+        Assert.Equal([new Anchor("P1", 0)], doc.Slides[1].Anchors);
+        Assert.False(doc.Slides[1].Lines[0].Has(RunStyle.Refrain));
+    }
+
+    [Fact]
+    public void A_leading_slide_tag_names_the_first_slide()
+    {
+        var doc = SongDocument.Parse("<slide name=\"Welcome\" />\nHello");
+
+        Assert.Equal("Welcome", Assert.Single(doc.Slides).Name);
+    }
+
+    [Theory]
+    [InlineData("<image key=\"a.jpg\" />", ImageAlign.Center, 100, true)]
+    [InlineData(
+        "<image key=\"a.jpg\" align=\"right\" width=\"40%\" />",
+        ImageAlign.Right,
+        40,
+        true
+    )]
+    [InlineData(
+        "<image key=\"a.jpg\" align=\"left\" width=\"300px\" />",
+        ImageAlign.Left,
+        300,
+        false
+    )]
+    [InlineData("<image key=\"a.jpg\" width=\"250\" />", ImageAlign.Center, 250, false)]
+    public void Reads_a_picture_on_a_line_of_its_own(
+        string tag,
+        ImageAlign align,
+        double width,
+        bool percent
+    )
+    {
+        var doc = SongDocument.Parse("Before" + tag + "\nAfter");
+
+        Assert.Equal(3, doc.Lines.Count);
+        Assert.Equal(new SongImage("a.jpg", align, width, percent), doc.Lines[1].Image);
+        Assert.Equal("After", doc.Lines[2].PlainText);
+        Assert.Equal(["a.jpg"], doc.ImageKeys);
+    }
+
+    [Fact]
+    public void A_picture_without_a_key_is_ignored()
+    {
+        Assert.Equal("AB", SongDocument.Parse("A<image />B").PlainText);
     }
 }

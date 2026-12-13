@@ -32,6 +32,8 @@ Lyra started more than 25 years ago as a hobby project of the owner. One church 
 | Song | Number, title and text |
 | Anchor | A named jump target in a song text (old name: jump mark) |
 | Aside | Text that people do not sing (old name: special) |
+| Slide | A page of a song text. A slide covers the slide before it in full |
+| Picture | An image in a song text, stored in the data folder |
 | Theme | Font, sizes and colours of the presentation, with a light and a dark colour set (old name: style) |
 | List | A named, ordered set of songs |
 | History | The songs shown in this session |

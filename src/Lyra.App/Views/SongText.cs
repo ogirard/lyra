@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Media;
+using Lyra.App.Services;
 using Lyra.Core.Markup;
 using Run = Avalonia.Controls.Documents.Run;
 
@@ -18,6 +19,7 @@ public sealed class SongText : SelectableTextBlock
         TextWrapping = TextWrapping.Wrap;
         FontSize = 17;
         LineHeight = 27;
+        ActualThemeVariantChanged += (_, _) => Build();
     }
 
     public SongDocument? Document
@@ -38,7 +40,6 @@ public sealed class SongText : SelectableTextBlock
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);
-        ActualThemeVariantChanged += (_, _) => Build();
         Build();
     }
 
@@ -50,59 +51,75 @@ public sealed class SongText : SelectableTextBlock
     private void Build()
     {
         var inlines = new InlineCollection();
-        if (Document is { } doc)
+        var slides = Document?.Slides ?? [];
+        for (var s = 0; s < slides.Count; s++)
         {
-            var anchorBrush = Res("Lyra.AccentStrong");
-            var asideBrush = Res("Lyra.TextQuiet");
-            var normal = Res("Lyra.TextStrong");
-            for (var i = 0; i < doc.Lines.Count; i++)
+            var slide = slides[s];
+            if (s > 0 || slide.Name.Length > 0)
             {
-                var line = doc.Lines[i];
-                foreach (var anchor in doc.Anchors.Where(a => a.LineIndex == i))
+                if (s > 0)
                 {
-                    inlines.Add(
-                        new Run("▸ " + anchor.Name)
-                        {
-                            Foreground = anchorBrush,
-                            FontSize = 12,
-                            FontWeight = FontWeight.SemiBold,
-                        }
-                    );
                     inlines.Add(new LineBreak());
                 }
-                if (line.Indent > 0)
+                inlines.Add(
+                    Label("▣ " + (slide.Name.Length > 0 ? slide.Name : (s + 1).ToString()))
+                );
+                inlines.Add(new LineBreak());
+            }
+            for (var i = 0; i < slide.Lines.Count; i++)
+            {
+                foreach (var anchor in slide.Anchors.Where(a => a.LineIndex == i))
                 {
-                    inlines.Add(new Run(new string(' ', line.Indent * 4)));
+                    inlines.Add(Label("▸ " + anchor.Name));
+                    inlines.Add(new LineBreak());
                 }
-                foreach (var run in line.Runs)
-                {
-                    if (run.Text.Length == 0)
-                    {
-                        continue;
-                    }
-                    var r = new Run(run.Text) { Foreground = normal };
-                    if (run.Style.HasFlag(RunStyle.Refrain) || run.Style.HasFlag(RunStyle.Bold))
-                    {
-                        r.FontWeight = FontWeight.SemiBold;
-                    }
-                    if (run.Style.HasFlag(RunStyle.Italic))
-                    {
-                        r.FontStyle = FontStyle.Italic;
-                    }
-                    if (run.Style.HasFlag(RunStyle.Aside))
-                    {
-                        r.FontStyle = FontStyle.Italic;
-                        r.Foreground = asideBrush;
-                        r.FontSize = 15;
-                    }
-                    inlines.Add(r);
-                }
-                if (i < doc.Lines.Count - 1)
+                AddLine(inlines, slide.Lines[i]);
+                if (i < slide.Lines.Count - 1)
                 {
                     inlines.Add(new LineBreak());
                 }
             }
         }
         Inlines = inlines;
+    }
+
+    private Run Label(string text) =>
+        new(text)
+        {
+            Foreground = Res("Lyra.AccentStrong"),
+            FontSize = 12,
+            FontWeight = FontWeight.SemiBold,
+        };
+
+    private void AddLine(InlineCollection inlines, DocLine line)
+    {
+        if (line.Image is { } image)
+        {
+            inlines.Add(Label($"▧ {Loc.T("image.preview")} · {image.WidthText}"));
+            return;
+        }
+        if (line.Indent > 0)
+        {
+            inlines.Add(new Run(new string(' ', line.Indent * 4)));
+        }
+        foreach (var run in line.Runs.Where(r => r.Text.Length > 0))
+        {
+            var r = new Run(run.Text) { Foreground = Res("Lyra.TextStrong") };
+            if (run.Style.HasFlag(RunStyle.Refrain) || run.Style.HasFlag(RunStyle.Bold))
+            {
+                r.FontWeight = FontWeight.SemiBold;
+            }
+            if (run.Style.HasFlag(RunStyle.Italic))
+            {
+                r.FontStyle = FontStyle.Italic;
+            }
+            if (run.Style.HasFlag(RunStyle.Aside))
+            {
+                r.FontStyle = FontStyle.Italic;
+                r.Foreground = Res("Lyra.TextQuiet");
+                r.FontSize = 15;
+            }
+            inlines.Add(r);
+        }
     }
 }

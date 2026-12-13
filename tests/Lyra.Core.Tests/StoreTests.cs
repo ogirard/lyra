@@ -134,4 +134,46 @@ public class StoreTests
         Assert.EndsWith(Path.Combine("lyra", "home", "data"), shown);
         Assert.Equal("", LyraPaths.Display(""));
     }
+
+    [Fact]
+    public void The_same_picture_gets_the_same_key()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        var a = Path.Combine(dir.Sub("in"), "a.JPG");
+        File.WriteAllBytes(a, [1, 2, 3]);
+        var b = Path.Combine(dir.Path, "in", "b.jpg");
+        File.WriteAllBytes(b, [1, 2, 3]);
+
+        var key = store.ImportImage(a);
+
+        Assert.Equal(key, store.ImportImage(b));
+        Assert.StartsWith("img-", key);
+        Assert.EndsWith(".jpg", key);
+        Assert.True(File.Exists(store.ImagePath(key)));
+    }
+
+    [Fact]
+    public void Unused_pictures_go_at_the_next_start_and_used_ones_stay()
+    {
+        using var dir = new TempDir();
+        var store = LyraStore.Open(dir.Path, "1.0.0");
+        var source = Path.Combine(dir.Sub("in"), "p.png");
+        File.WriteAllBytes(source, [1]);
+        var inSong = store.ImportImage(source);
+        File.WriteAllBytes(source, [2]);
+        var inTheme = store.ImportImage(source);
+        File.WriteAllBytes(source, [3]);
+        var unused = store.ImportImage(source);
+        store.SaveSong(Song.Create(1, "A", $"<image key=\"{inSong}\" />"));
+        store.SaveTheme(store.DefaultTheme with { BackgroundImage = inTheme });
+
+        Assert.True(File.Exists(store.ImagePath(unused)));
+
+        LyraStore.Open(dir.Path, "1.0.0");
+
+        Assert.True(File.Exists(store.ImagePath(inSong)));
+        Assert.True(File.Exists(store.ImagePath(inTheme)));
+        Assert.False(File.Exists(store.ImagePath(unused)));
+    }
 }

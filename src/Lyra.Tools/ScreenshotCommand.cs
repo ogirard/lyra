@@ -9,6 +9,7 @@ using Lyra.App.Presentation;
 using Lyra.App.Services;
 using Lyra.App.ViewModels;
 using Lyra.App.Views;
+using Lyra.Core.Markup;
 using Lyra.Core.Model;
 using Lyra.Core.Settings;
 
@@ -49,6 +50,7 @@ public static class ScreenshotCommand
             .SetupWithoutStarting();
 
         var host = AppHost.Start("0.0.0-screenshot");
+        AddPictureSlide(host, Path.Combine(root, "design", "logo", "lyra-logo-dark.png"));
         var written = new List<string>();
         foreach (var lang in new[] { "de", "en" })
         {
@@ -86,6 +88,16 @@ public static class ScreenshotCommand
                 Wait(600);
                 Pump();
                 Save(window, $"live-{lang}-{mode}");
+
+                // 2a. Live on the second slide, with a picture.
+                host.Presentation.ShowSlide(1);
+                Wait(600);
+                Pump();
+                Save(window, $"slide-{lang}-{mode}");
+                host.Presentation.ShowSlide(0);
+                host.Presentation.JumpToAnchor(1);
+                Wait(600);
+                Pump();
 
                 // 2b. Live with the key caps (Alt held).
                 KeyHints.AlwaysShow = true;
@@ -190,13 +202,13 @@ public static class ScreenshotCommand
         }
     }
 
+    // Runs the dispatcher loop, so that the timers of the scroll and fade animations tick.
     private static void Wait(int ms)
     {
-        var end = DateTime.UtcNow.AddMilliseconds(ms);
-        while (DateTime.UtcNow < end)
-        {
-            Pump();
-        }
+        var frame = new DispatcherFrame();
+        DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(ms));
+        Dispatcher.UIThread.PushFrame(frame);
+        Pump();
     }
 
     private static void Pump()
@@ -208,5 +220,20 @@ public static class ScreenshotCommand
         }
         Thread.Sleep(30);
         Dispatcher.UIThread.RunJobs();
+    }
+
+    // The sample song 10 gets a second slide with the Lyra logo, to show slides and pictures.
+    private static void AddPictureSlide(AppHost host, string picture)
+    {
+        var song = host.Store.Songs.First(s => s.Number == 10);
+        var tag = SongImage.Create(host.Store.ImportImage(picture)) with { Width = 35 };
+        host.Store.SaveSong(
+            song with
+            {
+                Text =
+                    song.Text
+                    + $"\n<slide name=\"Lyra\" />\n{tag.Tag}\n<aside>Lyra – github.com/ogirard/lyra</aside>",
+            }
+        );
     }
 }

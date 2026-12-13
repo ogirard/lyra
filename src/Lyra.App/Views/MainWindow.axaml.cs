@@ -220,6 +220,12 @@ public partial class MainWindow : Window
             case Key.Tab:
                 vm.Host.Presentation.NextAnchor(shift ? -1 : +1);
                 break;
+            case Key.Right:
+                live.NextSlideCommand.Execute(null);
+                break;
+            case Key.Left:
+                live.PreviousSlideCommand.Execute(null);
+                break;
             case Key.PageDown:
                 (reverse ? live.PreviousSongCommand : live.NextSongCommand).Execute(null);
                 break;

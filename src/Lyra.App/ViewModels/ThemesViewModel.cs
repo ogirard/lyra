@@ -123,9 +123,6 @@ public sealed partial class ThemesViewModel : ObservableObject
     [ObservableProperty]
     public partial Song? PreviewSong { get; set; }
 
-    public string? PreviewImagePath =>
-        PreviewTheme is { } t ? _host.Store.ImagePath(t.BackgroundImage) : null;
-
     public bool IsDefault => Selected?.Id == _host.Store.DefaultThemeId;
     public bool CanDelete => Selected is not null && !IsDefault && Themes.Count > 1;
     public bool HasImage => BackgroundImage.Length > 0;
@@ -169,7 +166,6 @@ public sealed partial class ThemesViewModel : ObservableObject
         PreviewTheme = value;
         OnPropertyChanged(nameof(IsDefault));
         OnPropertyChanged(nameof(CanDelete));
-        OnPropertyChanged(nameof(PreviewImagePath));
     }
 
     private void Fill(ObservableCollection<ColorField> target, ThemeColors colors)
@@ -231,7 +227,6 @@ public sealed partial class ThemesViewModel : ObservableObject
             return;
         }
         PreviewTheme = Current();
-        OnPropertyChanged(nameof(PreviewImagePath));
         _saveTimer.Stop();
         _saveTimer.Start();
     }
@@ -356,7 +351,7 @@ public sealed partial class ThemesViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            _toast(Loc.F("themes.imageError", ex.Message), null);
+            _toast(Loc.F("image.error", ex.Message), null);
         }
     }
 

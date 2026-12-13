@@ -1,7 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Media.Imaging;
 using Avalonia.Media.TextFormatting;
 using Lyra.Core.Model;
 
@@ -41,13 +40,10 @@ public sealed class SongCanvas : Control
         SongCanvas,
         bool
     >(nameof(ShowIndicator));
-    public static readonly StyledProperty<string?> ImagePathProperty = AvaloniaProperty.Register<
+    public static readonly StyledProperty<int> SlideProperty = AvaloniaProperty.Register<
         SongCanvas,
-        string?
-    >(nameof(ImagePath));
-
-    private Bitmap? _image;
-    private string? _imagePath;
+        int
+    >(nameof(Slide));
 
     static SongCanvas()
     {
@@ -59,7 +55,7 @@ public sealed class SongCanvas : Control
             TextOpacityProperty,
             SplashNumberProperty,
             ShowIndicatorProperty,
-            ImagePathProperty
+            SlideProperty
         );
     }
 
@@ -98,10 +94,12 @@ public sealed class SongCanvas : Control
         get => GetValue(ShowIndicatorProperty);
         set => SetValue(ShowIndicatorProperty, value);
     }
-    public string? ImagePath
+
+    /// <summary>The index of the slide of the song to draw.</summary>
+    public int Slide
     {
-        get => GetValue(ImagePathProperty);
-        set => SetValue(ImagePathProperty, value);
+        get => GetValue(SlideProperty);
+        set => SetValue(SlideProperty, value);
     }
 
     public override void Render(DrawingContext context)
@@ -114,7 +112,7 @@ public sealed class SongCanvas : Control
         var theme = SongTheme ?? BuiltInThemes.Night;
         var colors = theme.Colors(Mode);
         context.FillRectangle(SongLayoutEngine.Brush(colors.Background), bounds);
-        DrawImage(context, bounds, theme);
+        DrawBackground(context, bounds, theme);
 
         var scale = bounds.Height / Lyra.Core.Model.Theme.ReferenceHeight;
         var aspect = bounds.Width / bounds.Height;
@@ -165,7 +163,7 @@ public sealed class SongCanvas : Control
             return;
         }
 
-        var layout = SongLayoutEngine.Layout(song, theme, Mode, aspect);
+        var layout = SongLayoutEngine.Layout(song, Slide, theme, Mode, aspect);
         using (context.PushTransform(Matrix.CreateScale(scale, scale)))
         using (context.PushOpacity(Math.Clamp(TextOpacity, 0, 1)))
         {
@@ -215,6 +213,15 @@ public sealed class SongCanvas : Control
                             )
                         );
                     }
+                    if (line.Picture is { } picture)
+                    {
+                        context.DrawImage(
+                            picture,
+                            new Rect(picture.Size),
+                            line.PictureRect.Translate(new Vector(layout.TextArea.X, y))
+                        );
+                        continue;
+                    }
                     line.Layout?.Draw(context, new Point(layout.TextArea.X + line.Left, y));
                 }
             }
@@ -237,38 +244,20 @@ public sealed class SongCanvas : Control
         }
     }
 
-    private void DrawImage(DrawingContext context, Rect bounds, Theme theme)
+    private static void DrawBackground(DrawingContext context, Rect bounds, Theme theme)
     {
-        var path = ImagePath;
-        if (path != _imagePath)
-        {
-            _image?.Dispose();
-            _image = null;
-            _imagePath = path;
-            if (!string.IsNullOrEmpty(path) && File.Exists(path))
-            {
-                try
-                {
-                    _image = new Bitmap(path);
-                }
-                catch (Exception)
-                {
-                    _image = null;
-                }
-            }
-        }
-        if (_image is null)
+        if (Pictures.Get(theme.BackgroundImage) is not { } image)
         {
             return;
         }
-        var size = _image.Size;
+        var size = image.Size;
         var fill = Math.Max(bounds.Width / size.Width, bounds.Height / size.Height);
         var w = size.Width * fill;
         var h = size.Height * fill;
         using (context.PushOpacity(Math.Clamp(theme.BackgroundImageOpacity, 0, 1)))
         {
             context.DrawImage(
-                _image,
+                image,
                 new Rect(size),
                 new Rect((bounds.Width - w) / 2, (bounds.Height - h) / 2, w, h)
             );

@@ -47,6 +47,12 @@
       <Button Classes="subtle" Click="OnAnchor" ToolTip.Tip="{l:Tr editor.tool.anchorTip}">
         <TextBlock Text="{l:Tr editor.tool.anchor}" />
       </Button>
+      <Button Classes="subtle" Click="OnSlide" ToolTip.Tip="{l:Tr editor.tool.slideTip}">
+        <TextBlock Text="{l:Tr editor.tool.slide}" />
+      </Button>
+      <Button Classes="subtle" Click="OnImage" ToolTip.Tip="{l:Tr editor.tool.imageTip}">
+        <TextBlock Text="{l:Tr editor.tool.image}" />
+      </Button>
       <Border Width="1" Margin="6,6" Background="{DynamicResource Lyra.LineSoft}" />
       <Button Classes="subtle" Click="OnBold" ToolTip.Tip="{l:Tr editor.tool.bold}">
         <TextBlock Classes="icon" Text="{StaticResource Icon.Bold}" FontSize="15" />
@@ -102,6 +108,7 @@
         VerticalAlignment="Top"
       >
         <p:SongCanvas
+          x:Name="Preview"
           Song="{Binding PreviewSong}"
           SongTheme="{Binding PreviewTheme}"
           Mode="{Binding PreviewMode}"

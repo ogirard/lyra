@@ -1,4 +1,6 @@
+using System.Security.Cryptography;
 using Lyra.Core.Backup;
+using Lyra.Core.Markup;
 using Lyra.Core.Model;
 
 namespace Lyra.Core.Storage;
@@ -17,6 +19,7 @@ public sealed class LyraStore
     private List<SongList> _lists;
     private Guid _defaultThemeId;
     private DateOnly? _lastBackupDay;
+    private readonly HashSet<string> _importedThisSession = new(StringComparer.OrdinalIgnoreCase);
 
     private LyraStore(
         DataFolder folder,
@@ -163,7 +166,7 @@ public sealed class LyraStore
             }
         }
 
-        return new LyraStore(
+        var store = new LyraStore(
             folder,
             appVersion,
             clock,
@@ -171,6 +174,8 @@ public sealed class LyraStore
             Read(folder.ThemesFile, new ThemesFile()),
             Read(folder.ListsFile, new ListsFile())
         );
+        store.RemoveUnusedImages();
+        return store;
     }
 
     private static void Initialize(DataFolder folder, string appVersion, SeedData seed)
@@ -378,19 +383,64 @@ public sealed class LyraStore
         }
     }
 
-    /// <summary>Copies an image file into the images folder and returns its file name.</summary>
+    /// <summary>
+    /// Copies a picture into the images folder and returns its key (the file name). The same
+    /// content gives the same key, so a picture is never stored twice.
+    /// </summary>
     public string ImportImage(string sourcePath)
     {
+        var bytes = File.ReadAllBytes(sourcePath);
+        var hash = Convert.ToHexStringLower(SHA256.HashData(bytes))[..16];
+        var key = $"img-{hash}{Path.GetExtension(sourcePath).ToLowerInvariant()}";
         Directory.CreateDirectory(Folder.ImagesDir);
-        var name = $"{Guid.NewGuid():N}{Path.GetExtension(sourcePath).ToLowerInvariant()}";
-        File.Copy(sourcePath, Path.Combine(Folder.ImagesDir, name));
-        return name;
+        var target = Path.Combine(Folder.ImagesDir, key);
+        if (!File.Exists(target))
+        {
+            File.WriteAllBytes(target, bytes);
+        }
+        lock (_gate)
+        {
+            _importedThisSession.Add(key);
+        }
+        return key;
     }
 
-    public string? ImagePath(string fileName) =>
-        string.IsNullOrEmpty(fileName)
-            ? null
-            : Path.Combine(Folder.ImagesDir, Path.GetFileName(fileName));
+    public string? ImagePath(string key) =>
+        string.IsNullOrEmpty(key) ? null : Path.Combine(Folder.ImagesDir, Path.GetFileName(key));
+
+    /// <summary>
+    /// Deletes the pictures that no song and no theme uses. A picture imported in this session
+    /// stays until the next start, because an open editor can still use it.
+    /// </summary>
+    public IReadOnlyList<string> RemoveUnusedImages()
+    {
+        if (!Directory.Exists(Folder.ImagesDir))
+        {
+            return [];
+        }
+        HashSet<string> keep;
+        lock (_gate)
+        {
+            keep = new HashSet<string>(_importedThisSession, StringComparer.OrdinalIgnoreCase);
+            keep.UnionWith(_themes.Select(t => t.BackgroundImage));
+            keep.UnionWith(
+                _songs
+                    .Where(s => s.Text.Contains("<image", StringComparison.OrdinalIgnoreCase))
+                    .SelectMany(s => SongDocument.Parse(s.Text).ImageKeys)
+            );
+        }
+        var removed = new List<string>();
+        foreach (var file in Directory.EnumerateFiles(Folder.ImagesDir))
+        {
+            var key = Path.GetFileName(file);
+            if (!keep.Contains(key))
+            {
+                File.Delete(file);
+                removed.Add(key);
+            }
+        }
+        return removed;
+    }
 
     // ----- Lists -----
 
@@ -492,7 +542,14 @@ public sealed class LyraStore
         _lastBackupDay = today;
     }
 
-    private void Raise(StoreChange change) => Changed?.Invoke(this, change);
+    private void Raise(StoreChange change)
+    {
+        if ((change & (StoreChange.Songs | StoreChange.Themes)) != 0)
+        {
+            RemoveUnusedImages();
+        }
+        Changed?.Invoke(this, change);
+    }
 }
 
 [Flags]

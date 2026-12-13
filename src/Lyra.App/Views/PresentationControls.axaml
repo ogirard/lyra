@@ -84,6 +84,26 @@
           >
             <TextBlock Classes="icon" Text="{StaticResource Icon.Next}" />
           </Button>
+          <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasSlides}">
+            <Border Width="1" Margin="6,4" Background="{DynamicResource Lyra.LineSoft}" />
+            <Button
+              Classes="overlay"
+              Command="{Binding PreviousSlideCommand}"
+              ToolTip.Tip="{l:Tr live.previousSlide}"
+              l:KeyHints.Keys="Left"
+            >
+              <TextBlock Classes="icon" Text="{StaticResource Icon.SlidePrevious}" />
+            </Button>
+            <TextBlock Text="{Binding SlidePosition}" VerticalAlignment="Center" />
+            <Button
+              Classes="overlay"
+              Command="{Binding NextSlideCommand}"
+              ToolTip.Tip="{l:Tr live.nextSlide}"
+              l:KeyHints.Keys="Right"
+            >
+              <TextBlock Classes="icon" Text="{StaticResource Icon.SlideNext}" />
+            </Button>
+          </StackPanel>
           <Border Width="1" Margin="6,4" Background="{DynamicResource Lyra.LineSoft}" />
           <ItemsControl ItemsSource="{Binding Anchors}" VerticalAlignment="Center">
             <ItemsControl.ItemsPanel>

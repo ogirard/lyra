@@ -57,15 +57,10 @@ public sealed class PresentationWindow : Window
             SongCanvas.SplashNumberProperty,
             new Binding(nameof(PresentationState.SplashNumber)) { Source = state }
         );
-        state.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName is nameof(PresentationState.Theme) or nameof(PresentationState.Song))
-            {
-                canvas.ImagePath = state.Theme is { } t
-                    ? state.ImageResolver?.Invoke(t.BackgroundImage)
-                    : null;
-            }
-        };
+        canvas.Bind(
+            SongCanvas.SlideProperty,
+            new Binding(nameof(PresentationState.SlideIndex)) { Source = state }
+        );
         Content = canvas;
     }
 

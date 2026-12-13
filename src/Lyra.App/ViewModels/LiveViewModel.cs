@@ -14,6 +14,12 @@ public sealed record AnchorButton(int Index, string Name, bool IsCurrent)
     public string Key => Index < 9 ? (Index + 1).ToString() : "";
 }
 
+/// <summary>A slide in the slide row. A slide without a name shows its number.</summary>
+public sealed record SlideButton(int Index, string Name, bool IsCurrent)
+{
+    public string Label => Name.Length > 0 ? Name : (Index + 1).ToString();
+}
+
 /// <summary>The live zone: preview and control of the projector.</summary>
 public sealed partial class LiveViewModel : ObservableObject
 {
@@ -43,9 +49,12 @@ public sealed partial class LiveViewModel : ObservableObject
     public PresentationState State { get; }
     public ProjectorService Projector { get; }
     public ObservableCollection<AnchorButton> Anchors { get; } = [];
+    public ObservableCollection<SlideButton> Slides { get; } = [];
 
     public bool IsLive => State.Song is not null;
     public bool HasAnchors => Anchors.Count > 0;
+    public bool HasSlides => Slides.Count > 1;
+    public string SlidePosition => $"{State.SlideIndex + 1} / {Slides.Count}";
     public bool IsProjectorOpen => Projector.IsOpen;
     public bool IsHere => Projector.IsHere;
 
@@ -69,8 +78,6 @@ public sealed partial class LiveViewModel : ObservableObject
     public bool HasNeighbors => State.Next is not null;
     public string ShownSince =>
         State.ShownSince is { } t ? Loc.F("live.since", t.ToString("HH:mm")) : "";
-    public string? ImagePath =>
-        State.Theme is { } t ? _host.Store.ImagePath(t.BackgroundImage) : null;
 
     private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -88,9 +95,11 @@ public sealed partial class LiveViewModel : ObservableObject
             is nameof(PresentationState.Song)
                 or nameof(PresentationState.Layout)
                 or nameof(PresentationState.Theme)
+                or nameof(PresentationState.SlideIndex)
         )
         {
             RebuildAnchors();
+            RebuildSlides();
         }
     }
 
@@ -105,7 +114,6 @@ public sealed partial class LiveViewModel : ObservableObject
         OnPropertyChanged(nameof(HasNeighbors));
         OnPropertyChanged(nameof(ShownSince));
         OnPropertyChanged(nameof(IsDarkMode));
-        OnPropertyChanged(nameof(ImagePath));
         OnPropertyChanged(nameof(ProjectorLabel));
     }
 
@@ -125,6 +133,17 @@ public sealed partial class LiveViewModel : ObservableObject
             }
         }
         OnPropertyChanged(nameof(HasAnchors));
+    }
+
+    private void RebuildSlides()
+    {
+        Slides.Clear();
+        for (var i = 0; i < State.SlideNames.Count; i++)
+        {
+            Slides.Add(new SlideButton(i, State.SlideNames[i], i == State.SlideIndex));
+        }
+        OnPropertyChanged(nameof(HasSlides));
+        OnPropertyChanged(nameof(SlidePosition));
     }
 
     private void UpdateCurrentAnchor()
@@ -186,6 +205,21 @@ public sealed partial class LiveViewModel : ObservableObject
             State.JumpToAnchor(anchor.Index);
         }
     }
+
+    [RelayCommand]
+    private void ShowSlide(SlideButton? slide)
+    {
+        if (slide is not null)
+        {
+            State.ShowSlide(slide.Index);
+        }
+    }
+
+    [RelayCommand]
+    private void NextSlide() => State.NextSlide(+1);
+
+    [RelayCommand]
+    private void PreviousSlide() => State.NextSlide(-1);
 
     [RelayCommand]
     private void ToggleBlank()

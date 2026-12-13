@@ -68,8 +68,10 @@ The text stays one continuous string with a small tag set. The import maps the o
 | `<b>`, `<i>` | `<b>`, `<i>` | Bold, italic |
 | `<pN>` | `<indent n="N">` | Block indent |
 | `<pagebreak />` | removed | Not in use |
+| – | `<slide name="X" />` | Starts a new slide, ADR 0010 |
+| – | `<image key="K" align="center" width="60%" />` | A picture on a line of its own, ADR 0010 |
 
-A parser in `Lyra.Core` turns the text into a document tree (blocks, runs, anchors). The renderer and the search both use this tree.
+A parser in `Lyra.Core` turns the text into a document tree: slides, lines, runs, anchors and pictures. See [slides and pictures](specs/slides-and-pictures.md). The renderer and the search both use this tree.
 The parser repairs unbalanced tags and never fails on bad input.
 The editor shows the plain markup with syntax colours, a toolbar and a live preview at the side. The editor control is AvaloniaEdit. `MarkupHighlighter` in `Lyra.Core` finds the tags and the styled parts. ADR 0008.
 
@@ -77,7 +79,7 @@ The editor shows the plain markup with syntax colours, a toolbar and a live prev
 
 The real data has 3 translations. People use anchors ("Englisch", "Deutsch") and unsung text for this job.
 Decision: no separate translation feature in the base presentation. The import appends each legacy translation to its song as a block with an anchor ("Übersetzung (en)").
-A later "layers" feature can show a translation in its own region (see section 5.1 and the [plan](plan.md)).
+A translation can also go on a slide of its own.
 
 ## 4. Data folder
 
@@ -96,7 +98,7 @@ Default: `%LOCALAPPDATA%\Lyra\data`. The settings can point to another folder (f
     songs.json
     themes.json        { "defaultThemeId": "…", "themes": [ … ] }
     lists.json
-    images/            theme background images
+    images/            pictures of songs and theme backgrounds, named by a hash of the content
     backups/           automatic daily backups before the first change of a day, newest 30 kept
 ```
 
@@ -177,6 +179,7 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | Home, End | Top, end |
 | 1 to 9 | Jump to anchor 1 to 9 |
 | Tab, Shift+Tab | Next, previous anchor |
+| Right, Left | Next, previous slide |
 | PageDown, PageUp | Next, previous song in the source list (a setting reverses this, as in the old app) |
 | B | Blank screen on/off |
 | Esc | Close the presentation (in "full screen here": leave full screen) |
@@ -186,11 +189,10 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | Ctrl+F or `/` | Focus the search field |
 | digits + Enter in the search field | Show the song with that number |
 
-### 5.1 Regions for later layers
+### 5.1 Layout
 
-The layout engine (`SongLayoutEngine`) places the song in named regions of a 1080 pixel reference frame: the title band and the text area.
-The canvas scales the frame to the screen. Version 1 has these two regions only.
-A later "layers" feature (translation, picture, Bible verse) adds the right column, the overlay band and the full screen region next to them. See [layers.md](layers.md).
+The layout engine (`SongLayoutEngine`) places one slide of a song in the regions of a 1080 pixel reference frame: the title band and the text area.
+The canvas scales the frame to the screen. `Pictures` loads the pictures of the data folder once and keeps them in a cache.
 
 ## 6. Search
 
@@ -277,4 +279,4 @@ The SHA-256 check is an addition to the Blockwerk pattern. Code signing is out o
 
 ## 10. Out of scope for version 1
 
-Picture viewer, F-key file launcher, HTML export, LTX import, print, write protection with password, the cover window for the primary screen, song statistics, code signing, an installer package, a legacy import in the UI, layers (M8).
+Picture viewer, F-key file launcher, HTML export, LTX import, print, write protection with password, the cover window for the primary screen, song statistics, code signing, an installer package, a legacy import in the UI. Panels next to the song (a right column, a band): the slides of M8 replace them.

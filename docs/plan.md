@@ -70,7 +70,7 @@ Done when: a person can do all data tasks of the old app that section 10 of the 
 - [x] Key map
 - [x] Blank screen, presentation mode light or dark
 - [x] Optional number splash
-- [x] Layout in regions of a reference frame (title band, text area). The right column, the overlay and the full screen come with M8, see [layers.md](layers.md)
+- [x] Layout in regions of a reference frame (title band, text area)
 
 Done when: the owner runs a full mock service with the real data on two screens.
 
@@ -100,11 +100,10 @@ Done when: an install from the homepage works on a clean PC, and version N updat
 - [ ] Fix what the pilot finds
 - [ ] Release 1.0.0
 
-### M8 Layers (proposal first)
+### M8 Slides and pictures
 
-- [x] Spec and sketches for layers: [layers.md](layers.md)
-- [ ] Owner decides the proposal [slides and panels](specs/slides-and-panels.md), which replaces layers
-- [ ] Owner decision, then build
+- [x] Owner decision: slides and pictures in the song markup ([spec](specs/slides-and-pictures.md), ADR 0010)
+- [x] Markup, presentation, live zone, editor, clean-up of unused pictures
 
 ## Decisions of the owner (2026-12-13)
 
@@ -112,22 +111,13 @@ Done when: an install from the homepage works on a clean PC, and version N updat
 |---|---|---|
 | 1 | Repo name | New repo `github.com/ogirard/lyra`. The owner made it and pushed M0. |
 | 2 | Direction of PageUp and PageDown | PageDown = next song (as presenter remotes send it). A setting gives the old direction. |
-| 3 | Translations | No separate translation feature in the base presentation. The import appends the 3 legacy translations to the song as a block with an anchor. Later: a proposal for "layers" (see below). The presentation design must leave room for it. |
+| 3 | Translations | No separate translation feature in the base presentation. The import appends the 3 legacy translations to the song as a block with an anchor. A translation can go on a slide of its own (M8). |
 | 4 | Default data folder | `%LOCALAPPDATA%\Lyra\data`, with a setting for another folder. |
 | 5 | Update of the Pi | Host command `lyra update` (pull and restart), plus an optional nightly timer. |
 | 6 | Public address | `https://lyra.familiegirard.ch`, behind Caddy on the Pi (`rasparis`), like Blockwerk. |
 | 7 | Crash mail | Open a mail with the ZIP attached, or show the ZIP to attach. No upload to the Pi. |
 | 8 | Picture viewer, F3 to F8 files, cover window (F12) | Not in version 1. Add later if somebody needs them. |
 | 9 | Operators and data | One notebook holds the data on its local disk. The users make backups by hand (OneDrive). Consequences: the legacy import is a command line (no UI needed), and the app gets a backup and restore function. |
-
-## Idea for later: layers
-
-Owner's idea (2026-12-13): the base presentation shows the song text. The operator can add more "layers" to it, for example a translation, a picture or a Bible verse.
-Each layer has a clear place with a default: right column, overlay (for example a bottom band), or full screen (replaces the base presentation).
-The operator selects a layer with one action in the live zone.
-
-Plan: build the base presentation first (M4). Make the renderer a stack of regions from the start, so that a layer needs no rebuild.
-After M4, write a proposal (spec and mockups) for layers. The owner decides then.
 
 ## Risks
 

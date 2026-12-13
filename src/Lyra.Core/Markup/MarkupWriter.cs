@@ -20,6 +20,28 @@ public static class MarkupWriter
     public static string Write(SongDocument document)
     {
         var sb = new StringBuilder();
+        for (var i = 0; i < document.Slides.Count; i++)
+        {
+            var slide = document.Slides[i];
+            if (i > 0)
+            {
+                sb.Append('\n');
+            }
+            if (i > 0 || slide.Name.Length > 0)
+            {
+                sb.Append(SlideTag(slide.Name));
+                if (slide.Lines.Count > 0)
+                {
+                    sb.Append('\n');
+                }
+            }
+            WriteLines(sb, slide.Lines);
+        }
+        return sb.ToString();
+    }
+
+    private static void WriteLines(StringBuilder sb, IReadOnlyList<DocLine> lines)
+    {
         var stack = new List<OpenTag>();
 
         bool Wanted(OpenTag tag, RunStyle style, int indent) =>
@@ -41,10 +63,9 @@ public static class MarkupWriter
         // The next run with text after line li, so that tags close before the line break.
         Run? NextTextRun(int li)
         {
-            for (var k = li + 1; k < document.Lines.Count; k++)
+            for (var k = li + 1; k < lines.Count; k++)
             {
-                var run = document
-                    .Lines[k]
+                var run = lines[k]
                     .Runs.FirstOrDefault(r => !r.IsAnchor && !string.IsNullOrWhiteSpace(r.Text));
                 if (run is not null)
                 {
@@ -82,7 +103,7 @@ public static class MarkupWriter
             }
         }
 
-        for (var li = 0; li < document.Lines.Count; li++)
+        for (var li = 0; li < lines.Count; li++)
         {
             if (li > 0)
             {
@@ -90,11 +111,16 @@ public static class MarkupWriter
                 CloseUnwanted(next?.Style ?? RunStyle.None, next?.Indent ?? 0);
                 sb.Append('\n');
             }
-            foreach (var run in document.Lines[li].Runs)
+            if (lines[li].Image is { } image)
+            {
+                sb.Append(image.Tag);
+                continue;
+            }
+            foreach (var run in lines[li].Runs)
             {
                 if (run.AnchorName is { } name)
                 {
-                    sb.Append("<anchor name=\"").Append(name.Replace('"', '\'')).Append("\" />");
+                    sb.Append("<anchor name=\"").Append(Quote(name)).Append("\" />");
                     continue;
                 }
                 if (run.Text.Length == 0)
@@ -111,11 +137,15 @@ public static class MarkupWriter
         }
 
         MoveTo(RunStyle.None, 0);
-        return sb.ToString();
     }
 
     /// <summary>Parses and writes the text again: repairs tags and converts Lyra 2 tags.</summary>
     public static string Normalize(string? text) => Write(MarkupParser.Parse(text));
+
+    private static string SlideTag(string name) =>
+        name.Length == 0 ? "<slide />" : $"<slide name=\"{Quote(name)}\" />";
+
+    private static string Quote(string value) => value.Replace('"', '\'');
 
     private static string OpenTagText(OpenTag tag) =>
         tag.Style switch

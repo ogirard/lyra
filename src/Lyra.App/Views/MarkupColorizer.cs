@@ -8,17 +8,17 @@ using Lyra.Core.Markup;
 namespace Lyra.App.Views;
 
 /// <summary>
-/// Colours the song markup in the editor: tags quiet, anchors warm, and the styled text bold,
-/// italic or quiet as on the projector. The spans come from <see cref="MarkupHighlighter"/>.
+/// Colours the song markup in the editor: tags quiet, anchors warm, slides and pictures in the
+/// accent colour, and the styled text bold, italic or quiet as on the projector. The spans come from <see cref="MarkupHighlighter"/>.
 /// </summary>
 public sealed class MarkupColorizer : DocumentColorizingTransformer
 {
-    private IReadOnlyList<MarkupSpan> _spans = [];
-
     public ThemeVariant? Theme { get; set; }
 
+    public IReadOnlyList<MarkupSpan> Spans { get; private set; } = [];
+
     /// <summary>Reads the spans again after a change of the text.</summary>
-    public void Update(TextDocument document) => _spans = MarkupHighlighter.Spans(document.Text);
+    public void Update(TextDocument document) => Spans = MarkupHighlighter.Spans(document.Text);
 
     protected override void ColorizeLine(DocumentLine line)
     {
@@ -26,7 +26,8 @@ public sealed class MarkupColorizer : DocumentColorizingTransformer
         var anchor = Brush("Lyra.WarmBase");
         var aside = Brush("Lyra.TextQuiet");
         var refrain = Brush("Lyra.AccentStrong");
-        foreach (var span in _spans)
+        var image = Brush("Lyra.AccentBase");
+        foreach (var span in Spans)
         {
             var start = Math.Max(span.Start, line.Offset);
             var end = Math.Min(span.End, line.EndOffset);
@@ -48,6 +49,15 @@ public sealed class MarkupColorizer : DocumentColorizingTransformer
                         props.SetTypeface(
                             new Typeface(face.FontFamily, face.Style, FontWeight.SemiBold)
                         );
+                        break;
+                    case MarkupSpanKind.SlideTag:
+                        props.SetForegroundBrush(refrain);
+                        props.SetTypeface(
+                            new Typeface(face.FontFamily, face.Style, FontWeight.Bold)
+                        );
+                        break;
+                    case MarkupSpanKind.ImageTag:
+                        props.SetForegroundBrush(image);
                         break;
                     case MarkupSpanKind.Bold:
                         props.SetTypeface(

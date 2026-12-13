@@ -44,6 +44,20 @@ public sealed partial class SongEditorViewModel : ObservableObject
 
     public bool IsNew { get; }
 
+    /// <summary>Copies a picture into the data folder and returns its tag, or null after an error.</summary>
+    public string? ImportImage(string path)
+    {
+        try
+        {
+            return SongImage.Create(_host.Store.ImportImage(path)).Tag;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Error = Loc.F("image.error", ex.Message);
+            return null;
+        }
+    }
+
     public event EventHandler<Song?>? Closed;
 
     public ObservableCollection<ThemeChoice> ThemeChoices { get; }

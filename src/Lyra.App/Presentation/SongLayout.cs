@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Media.TextFormatting;
 using Avalonia.Utilities;
 using Lyra.Core.Markup;
@@ -7,19 +8,21 @@ using Lyra.Core.Model;
 
 namespace Lyra.App.Presentation;
 
-/// <summary>One laid-out line of a song, in reference pixels.</summary>
+/// <summary>One laid-out line of a slide, in reference pixels. A picture line has a <see cref="Picture"/>.</summary>
 public sealed record LaidOutLine(
     DocLine Source,
     TextLayout? Layout,
     double Top,
     double Height,
     double Left,
-    bool Refrain
+    bool Refrain,
+    Bitmap? Picture = null,
+    Rect PictureRect = default
 );
 
 /// <summary>
-/// The layout of one song on a virtual canvas of <see cref="Theme.ReferenceHeight"/> pixels height.
-/// The projector, the live preview and the editor preview all draw this layout, scaled to their size.
+/// The layout of one slide of a song on a virtual canvas of <see cref="Theme.ReferenceHeight"/>
+/// pixels height. The projector and all previews draw this layout, scaled to their size.
 /// </summary>
 public sealed class SongLayout
 {
@@ -50,14 +53,20 @@ public static class SongLayoutEngine
     private const double BottomPadding = 40;
 
     private static readonly Dictionary<
-        (Guid, DateTimeOffset, Theme, ColorMode, double),
+        (Guid, DateTimeOffset, string, int, Theme, ColorMode, double),
         SongLayout
     > Cache = new();
 
-    public static SongLayout Layout(Song song, Theme theme, ColorMode mode, double aspect)
+    public static SongLayout Layout(
+        Song song,
+        int slide,
+        Theme theme,
+        ColorMode mode,
+        double aspect
+    )
     {
         aspect = Math.Clamp(aspect, 1.0, 3.0);
-        var key = (song.Id, song.Modified, theme, mode, Math.Round(aspect, 3));
+        var key = (song.Id, song.Modified, song.Text, slide, theme, mode, Math.Round(aspect, 3));
         lock (Cache)
         {
             if (Cache.TryGetValue(key, out var cached) && cached is not null)
@@ -65,7 +74,7 @@ public static class SongLayoutEngine
                 return cached;
             }
         }
-        var layout = Build(song, theme, mode, aspect);
+        var layout = Build(song, slide, theme, mode, aspect);
         lock (Cache)
         {
             if (Cache.Count > 64)
@@ -82,7 +91,13 @@ public static class SongLayoutEngine
             ? new FontFamily("fonts:Inter#Inter, $Default")
             : new FontFamily(name + ", fonts:Inter#Inter, $Default");
 
-    private static SongLayout Build(Song song, Theme theme, ColorMode mode, double aspect)
+    private static SongLayout Build(
+        Song song,
+        int slideIndex,
+        Theme theme,
+        ColorMode mode,
+        double aspect
+    )
     {
         var colors = theme.Colors(mode);
         var width = Theme.ReferenceHeight * aspect;
@@ -135,7 +150,11 @@ public static class SongLayoutEngine
         var family = FontOf(theme.FontFamily);
         var size0 = theme.FontSize;
         var lineStep = size0 * theme.LineHeight;
-        var doc = SongDocument.Parse(song.Text);
+        var slides = SongDocument.Parse(song.Text).Slides;
+        var slide =
+            slides.Count > 0
+                ? slides[Math.Clamp(slideIndex, 0, slides.Count - 1)]
+                : new Slide("", []);
         var lines = new List<LaidOutLine>();
         var anchors = new List<(Anchor, double)>();
         var y = 0.0;
@@ -143,12 +162,19 @@ public static class SongLayoutEngine
             ? size0 * 0.6
             : 0;
 
-        for (var i = 0; i < doc.Lines.Count; i++)
+        for (var i = 0; i < slide.Lines.Count; i++)
         {
-            var line = doc.Lines[i];
-            foreach (var a in doc.Anchors.Where(a => a.LineIndex == i))
+            var line = slide.Lines[i];
+            foreach (var a in slide.Anchors.Where(a => a.LineIndex == i))
             {
                 anchors.Add((a, y));
+            }
+            if (line.Image is { } image)
+            {
+                var picture = PictureLine(line, image, textArea, lineStep, y);
+                lines.Add(picture);
+                y += picture.Height;
+                continue;
             }
             if (line.IsBlank)
             {
@@ -178,6 +204,46 @@ public static class SongLayoutEngine
             Title = title,
             Number = number,
         };
+    }
+
+    // A picture keeps its aspect ratio and is never wider than the text area or higher than it.
+    private static LaidOutLine PictureLine(
+        DocLine line,
+        SongImage image,
+        Rect textArea,
+        double lineStep,
+        double top
+    )
+    {
+        var gap = lineStep * 0.25;
+        var bitmap = Pictures.Get(image.Key);
+        var size = bitmap?.Size ?? new Size(16, 9);
+        var width = Math.Min(
+            textArea.Width,
+            image.WidthIsPercent ? textArea.Width * image.Width / 100 : image.Width
+        );
+        var height = width * size.Height / size.Width;
+        if (height > textArea.Height - 2 * gap)
+        {
+            height = textArea.Height - 2 * gap;
+            width = height * size.Width / size.Height;
+        }
+        var left = image.Align switch
+        {
+            ImageAlign.Left => 0,
+            ImageAlign.Right => textArea.Width - width,
+            _ => (textArea.Width - width) / 2,
+        };
+        return new LaidOutLine(
+            line,
+            null,
+            top,
+            height + 2 * gap,
+            0,
+            false,
+            bitmap,
+            new Rect(left, gap, width, height)
+        );
     }
 
     private static TextLayout BuildLine(

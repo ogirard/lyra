@@ -1,8 +1,10 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
 using Lyra.App.Services;
 using Lyra.App.ViewModels;
+using Lyra.Core.Markup;
 
 namespace Lyra.App.Views;
 
@@ -24,6 +26,7 @@ public partial class SongEditorView : UserControl
         {
             _colorizer.Update(TextEditor.Document);
             TextEditor.TextArea.TextView.Redraw();
+            ShowCaretSlide();
             if (!_syncing && _vm is not null)
             {
                 _syncing = true;
@@ -31,6 +34,8 @@ public partial class SongEditorView : UserControl
                 _syncing = false;
             }
         };
+        TextEditor.TextArea.DoubleTapped += OnDoubleTapped;
+        TextEditor.TextArea.Caret.PositionChanged += (_, _) => ShowCaretSlide();
         ActualThemeVariantChanged += (_, _) => ApplyTheme();
         DataContextChanged += (_, _) =>
         {
@@ -160,6 +165,54 @@ public partial class SongEditorView : UserControl
 
     private void OnIndent(object? sender, RoutedEventArgs e) =>
         Wrap("<indent n=\"1\">", "</indent>", wholeLines: true);
+
+    // The preview shows the slide of the caret. A slide tag at the very start names the first slide.
+    private void ShowCaretSlide()
+    {
+        var text = TextEditor.Text ?? "";
+        var tags = _colorizer.Spans.Where(s => s.Kind == MarkupSpanKind.SlideTag).ToList();
+        var before = tags.Count(s => s.Start < TextEditor.CaretOffset);
+        var leading = tags.Count > 0 && text[..tags[0].Start].Trim().Length == 0 ? 1 : 0;
+        Preview.Slide = Math.Max(0, before - leading);
+    }
+
+    private void OnSlide(object? sender, RoutedEventArgs e) => Insert("<slide />\n");
+
+    private async void OnImage(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is not { } top || DataContext is not SongEditorViewModel vm)
+        {
+            return;
+        }
+        var files = await top.StorageProvider.OpenFilePickerAsync(ImageDialogs.Open());
+        if (
+            files.FirstOrDefault()?.TryGetLocalPath() is { } path
+            && vm.ImportImage(path) is { } tag
+        )
+        {
+            Insert(tag + "\n");
+        }
+    }
+
+    // A double click on an image tag shows the picture.
+    private async void OnDoubleTapped(object? sender, TappedEventArgs e)
+    {
+        var text = TextEditor.Text ?? "";
+        var at = TextEditor.CaretOffset;
+        var span = _colorizer.Spans.FirstOrDefault(s =>
+            s.Kind == MarkupSpanKind.ImageTag && s.Start <= at && at <= s.End
+        );
+        if (span.Length == 0)
+        {
+            return;
+        }
+        var image = SongDocument.Parse(text[span.Start..span.End]).Lines.FirstOrDefault()?.Image;
+        if (image is not null)
+        {
+            e.Handled = true;
+            await Dialogs.ShowPicture(this, image.Key);
+        }
+    }
 
     private void OnAnchor(object? sender, RoutedEventArgs e)
     {

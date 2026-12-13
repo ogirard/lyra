@@ -1,31 +1,18 @@
 namespace Lyra.Core.Markup;
 
-/// <summary>The parsed form of a song text.</summary>
-public sealed record SongDocument(IReadOnlyList<DocLine> Lines)
+/// <summary>The parsed form of a song text: one or more slides.</summary>
+public sealed record SongDocument(IReadOnlyList<Slide> Slides)
 {
-    public IReadOnlyList<Anchor> Anchors { get; } = FindAnchors(Lines);
-
     public static SongDocument Parse(string? text) => MarkupParser.Parse(text);
 
-    /// <summary>The text without tags, lines joined with a line feed.</summary>
+    public IReadOnlyList<DocLine> Lines { get; } = Slides.SelectMany(s => s.Lines).ToList();
+
+    public IReadOnlyList<Anchor> Anchors { get; } = Slides.SelectMany(s => s.Anchors).ToList();
+
     public string PlainText => string.Join('\n', Lines.Select(l => l.PlainText));
 
-    /// <summary>The first line that has visible text, or an empty string.</summary>
     public string FirstLine => Lines.FirstOrDefault(l => !l.IsBlank)?.PlainText.Trim() ?? "";
 
-    private static List<Anchor> FindAnchors(IReadOnlyList<DocLine> lines)
-    {
-        var anchors = new List<Anchor>();
-        for (var i = 0; i < lines.Count; i++)
-        {
-            foreach (var run in lines[i].Runs)
-            {
-                if (run.AnchorName is { } name)
-                {
-                    anchors.Add(new Anchor(name, i));
-                }
-            }
-        }
-        return anchors;
-    }
+    public IEnumerable<string> ImageKeys =>
+        Lines.Where(l => l.Image is not null).Select(l => l.Image!.Key);
 }

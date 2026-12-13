@@ -38,7 +38,7 @@ Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“.
 [keys] 1–9 :: Zum Anker springen
 [keys] Tab / Shift+Tab :: Nächster, voriger Anker
 [keys] ↑ / ↓ :: Eine Zeile
-[keys] Space / Shift+Space :: Eine Seite
+[keys] Space / Shift+Space :: Einen Bildschirm weiter, zurück
 [keys] B :: Text aus- und einblenden
 [keys] Esc :: Präsentation beenden
 
@@ -88,6 +88,32 @@ Ein Hinweis ist Text, der nicht gesungen wird, zum Beispiel „2×“ oder eine 
 „Live testen“ zeigt den aktuellen Stand auf dem Beamer, ohne zu speichern. Die Bemerkung unten ist nur für Dich. Der Beamer zeigt sie nie.
 
 [keys] Ctrl+N :: Neues Lied
+[topic] slides :: Seiten und Bilder
+
+# Seiten und Bilder {#slides}
+Ein Lied kann mehrere Seiten haben, zum Beispiel für einen Bibeltext. Eine neue Seite deckt die Seite davor ganz ab. Der Text vor der ersten Marke ist Seite 1.
+
+## Seite
+„Seite“ setzt eine Marke vor die aktuelle Zeile. Der Name ist freiwillig. Ohne Namen zeigt Lyra die Nummer.
+
+    <slide name="Psalm 23" />
+
+Im Live-Bereich steht eine Zeile mit den Seiten über den Ankern. Die Anker gelten für die Seite, die Du zeigst. Das nächste Lied beginnt immer auf Seite 1.
+
+## Bild
+„Bild“ öffnet die Dateiauswahl. Lyra kopiert das Bild in den Datenordner und setzt diese Zeile:
+
+    <image key="img-7f3a9c2d41e0b866.png" align="center" width="60%" />
+
+- align: left, center oder right.
+- width: Prozent der Textbreite (60%) oder Pixel (480px, bei einem Beamer mit 1080 Pixeln Höhe).
+- Ein Bild ist nie höher als der Textbereich. Es scrollt mit dem Text.
+- Ein PNG mit transparentem Hintergrund passt zu jedem Theme, hell und dunkel.
+- Ein Doppelklick auf die Zeile zeigt das Bild.
+
+Lyra löscht Bilder, die kein Lied und kein Theme mehr braucht. Die Sicherung enthält alle Bilder.
+
+[keys] → / ← :: Nächste, vorige Seite
 
 # Themes {#themes}
 Ein Theme legt fest, wie ein Lied auf dem Beamer aussieht: Schrift, Grösse, Farben, Titelzeile und ein Hintergrundbild. Jedes Theme hat Farben für den hellen und den dunklen Modus.
@@ -112,10 +138,11 @@ Halte Alt gedrückt: Lyra zeigt die Tasten direkt an den Knöpfen.
 
 ## Während der Präsentation
 [keys] ↑ / ↓ :: Eine Zeile
-[keys] Space / Shift+Space :: Eine Seite
+[keys] Space / Shift+Space :: Einen Bildschirm weiter, zurück
 [keys] Home / End :: Anfang, Ende
 [keys] 1–9 :: Zum Anker springen
 [keys] Tab / Shift+Tab :: Nächster, voriger Anker
+[keys] → / ← :: Nächste, vorige Seite
 [keys] {next} :: Nächstes Lied
 [keys] {previous} :: Voriges Lied
 [keys] B :: Text aus- und einblenden

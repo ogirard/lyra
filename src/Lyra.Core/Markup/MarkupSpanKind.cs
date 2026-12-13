@@ -5,6 +5,8 @@ public enum MarkupSpanKind
 {
     Tag,
     AnchorTag,
+    SlideTag,
+    ImageTag,
     Bold,
     Italic,
     Refrain,

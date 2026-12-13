@@ -38,7 +38,7 @@ An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or
 [keys] 1–9 :: Jump to an anchor
 [keys] Tab / Shift+Tab :: Next, previous anchor
 [keys] ↑ / ↓ :: One line
-[keys] Space / Shift+Space :: One page
+[keys] Space / Shift+Space :: One screen on, back
 [keys] B :: Hide and show the text
 [keys] Esc :: End the presentation
 
@@ -88,6 +88,32 @@ An aside is text that is not sung, for example "2×" or a translation. The proje
 "Try live" shows the current text on the projector without saving it. The remark at the bottom is only for you. The projector never shows it.
 
 [keys] Ctrl+N :: New song
+[topic] slides :: Slides and pictures
+
+# Slides and pictures {#slides}
+A song can have more than one slide, for example for a Bible text. A new slide covers the slide before it completely. The text before the first mark is slide 1.
+
+## Slide
+"Slide" puts a mark before the current line. The name is optional. Without a name, Lyra shows the number.
+
+    <slide name="Psalm 23" />
+
+The live zone shows a row with the slides above the anchors. The anchors are those of the slide on show. The next song always starts on slide 1.
+
+## Picture
+"Image" opens the file picker. Lyra copies the picture into the data folder and inserts this line:
+
+    <image key="img-7f3a9c2d41e0b866.png" align="center" width="60%" />
+
+- align: left, center or right.
+- width: a percent of the text width (60%) or pixels (480px, for a projector with a height of 1080 pixels).
+- A picture is never higher than the text area. It scrolls with the text.
+- A PNG with a transparent background fits every theme, light and dark.
+- A double click on the line shows the picture.
+
+Lyra deletes the pictures that no song and no theme needs. The backup holds all pictures.
+
+[keys] → / ← :: Next, previous slide
 
 # Themes {#themes}
 A theme sets how a song looks on the projector: font, size, colours, title line and a background picture. Each theme has colours for the light and the dark mode.
@@ -112,10 +138,11 @@ Hold Alt: Lyra shows the keys at the buttons.
 
 ## During the presentation
 [keys] ↑ / ↓ :: One line
-[keys] Space / Shift+Space :: One page
+[keys] Space / Shift+Space :: One screen on, back
 [keys] Home / End :: Start, end
 [keys] 1–9 :: Jump to an anchor
 [keys] Tab / Shift+Tab :: Next, previous anchor
+[keys] → / ← :: Next, previous slide
 [keys] {next} :: Next song
 [keys] {previous} :: Previous song
 [keys] B :: Hide and show the text

@@ -2,9 +2,14 @@
 
 Newest entry first.
 
-## 2026-12-13 – Proposal: slides and panels
+## 2026-12-13 – Slides and pictures
 
-- New proposal `docs/specs/slides-and-panels.md` for M8. Slides are Markdown files with pictures in the data folder (`slides/`, `media/`), part of every backup. A slide shows full screen, in a right column or in a bottom band next to the song. It replaces the layers proposal. The owner decides the open questions before any code.
+- A song can have more slides: `<slide name="…" />` starts a new slide, which covers the slide before it. → and ← change the slide. The live zone shows a slide row above the anchors, and the full screen bar has arrow buttons. The next song starts on slide 1. ADR 0010, [spec](specs/slides-and-pictures.md).
+- A song can show pictures: `<image key="…" align="center" width="60%" />`. The editor button "Image" copies the picture into `images/` and inserts the tag. A double click on the tag shows the picture. The key is a hash of the content.
+- Lyra deletes the pictures that no song and no theme uses, at start and after each change. The backup holds all pictures.
+- The editor preview shows the slide of the caret. The song view shows the slide names and a label for each picture.
+- The screenshot tool runs the dispatcher loop while it waits. Before, the live screenshots showed the text at half opacity.
+- Clean-up: the old drafts `layers.md` and `slides-and-panels.md` are gone. One picture cache (`Pictures`) and one file picker (`ImageDialogs`) serve songs and themes. "Seite" in the German UI now means a slide only: scrolling says "Bildschirm".
 
 ## 2026-12-13 – Help page and GitHub links (0.5.0)
 

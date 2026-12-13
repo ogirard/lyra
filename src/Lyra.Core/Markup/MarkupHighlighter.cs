@@ -31,16 +31,7 @@ public static partial class MarkupHighlighter
         {
             var closing = m.Groups[1].Length > 0;
             var name = m.Groups[2].Value;
-            var isAnchor =
-                name.Equals("anchor", StringComparison.OrdinalIgnoreCase)
-                || name.Equals("jumpmark", StringComparison.OrdinalIgnoreCase);
-            spans.Add(
-                new MarkupSpan(
-                    m.Index,
-                    m.Length,
-                    isAnchor ? MarkupSpanKind.AnchorTag : MarkupSpanKind.Tag
-                )
-            );
+            spans.Add(new MarkupSpan(m.Index, m.Length, TagKind(name)));
             if (!Styles.TryGetValue(name, out var kind))
             {
                 continue;
@@ -70,6 +61,15 @@ public static partial class MarkupHighlighter
         spans.Sort((a, b) => a.Start.CompareTo(b.Start));
         return spans;
     }
+
+    private static MarkupSpanKind TagKind(string name) =>
+        name.ToLowerInvariant() switch
+        {
+            "anchor" or "jumpmark" => MarkupSpanKind.AnchorTag,
+            "slide" => MarkupSpanKind.SlideTag,
+            "image" => MarkupSpanKind.ImageTag,
+            _ => MarkupSpanKind.Tag,
+        };
 
     [GeneratedRegex(@"<(/?)([A-Za-z][A-Za-z0-9]*)\b[^<>]*>")]
     private static partial Regex TagRegex();
