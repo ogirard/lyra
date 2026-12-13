@@ -29,6 +29,9 @@ public sealed class ProjectorService(AppHost host)
     /// <summary>The key handler of the main window. The full screen window here uses it too.</summary>
     public Func<Avalonia.Input.KeyEventArgs, bool>? KeyHandler { get; set; }
 
+    /// <summary>Makes the controls for a normal window and for "full screen here".</summary>
+    public Func<Control>? ControlsFactory { get; set; }
+
     /// <summary>True when the projector window is a normal window, because there is only one screen.</summary>
     public bool IsWindowed { get; private set; }
 
@@ -54,7 +57,20 @@ public sealed class ProjectorService(AppHost host)
         if (target is null)
         {
             IsWindowed = true;
-            _window.ShowWindowed();
+            // One screen: a normal window with controls. A projector screen never shows controls.
+            var window = _window;
+            window.Closing += (_, _) =>
+                host.UpdateSettings(s =>
+                    s with
+                    {
+                        ProjectorWindowPlacement = WindowPlacement.Capture(window),
+                    }
+                );
+            window.ShowWindowed(
+                ControlsFactory?.Invoke(),
+                KeyHandler,
+                host.Settings.ProjectorWindowPlacement
+            );
         }
         else
         {

@@ -12,15 +12,14 @@
     <DataTemplate x:DataType="vm:ColorField">
       <Grid ColumnDefinitions="*,Auto,96" Margin="0,2">
         <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
-        <Border
+        <!-- A click on the swatch opens the colour picker. It sets the hex value on "Apply". -->
+        <Button
           Grid.Column="1"
-          Width="22"
-          Height="22"
-          CornerRadius="11"
+          Classes="swatch"
           Background="{Binding Swatch}"
-          BorderBrush="{DynamicResource Lyra.LineStrong}"
-          BorderThickness="1"
           Margin="8,0"
+          Click="OnPickColor"
+          ToolTip.Tip="{l:Tr themes.pickTip}"
         />
         <TextBox
           Grid.Column="2"
@@ -31,12 +30,80 @@
         />
       </Grid>
     </DataTemplate>
+    <DataTemplate x:DataType="vm:ModeFields">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="h3" Text="{Binding Title}" />
+        <ItemsControl ItemsSource="{Binding Colors}" />
+        <TextBlock Classes="label" Text="{l:Tr themes.image}" Margin="0,10,0,0" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="{l:Tr image.choose}" Click="OnChooseImage" />
+          <Button
+            Classes="subtle"
+            Content="{l:Tr themes.removeImage}"
+            Command="{Binding RemoveImageCommand}"
+            IsVisible="{Binding HasImage}"
+          />
+        </StackPanel>
+        <TextBlock
+          Classes="quiet"
+          Text="{Binding BackgroundImage}"
+          TextTrimming="CharacterEllipsis"
+          IsVisible="{Binding HasImage}"
+        />
+        <Grid ColumnDefinitions="Auto,*,48" ColumnSpacing="10" IsVisible="{Binding HasImage}">
+          <TextBlock Text="{l:Tr themes.imageOpacity}" VerticalAlignment="Center" />
+          <Slider
+            Grid.Column="1"
+            Minimum="0"
+            Maximum="1"
+            Value="{Binding ImageOpacity}"
+            TickFrequency="0.05"
+            IsSnapToTickEnabled="True"
+          />
+          <TextBlock
+            Grid.Column="2"
+            Text="{Binding ImageOpacity, StringFormat={}{0:P0}}"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Right"
+          />
+        </Grid>
+      </StackPanel>
+    </DataTemplate>
   </UserControl.DataTemplates>
   <ScrollViewer>
     <StackPanel Margin="24,20,24,24" Spacing="18">
       <Grid ColumnDefinitions="*,Auto">
-        <TextBox Text="{Binding Name}" FontSize="20" FontWeight="SemiBold" />
-        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
+        <TextBlock
+          Classes="h2"
+          Text="{Binding Name}"
+          IsVisible="{Binding IsViewing}"
+          VerticalAlignment="Center"
+          TextTrimming="CharacterEllipsis"
+        />
+        <TextBox
+          Text="{Binding Name}"
+          FontSize="20"
+          FontWeight="SemiBold"
+          IsVisible="{Binding IsEditing}"
+        />
+        <!-- Editing: Cancel and Save. Viewing: Edit, Make default, Delete. -->
+        <StackPanel
+          Grid.Column="1"
+          Orientation="Horizontal"
+          Spacing="6"
+          Margin="12,0,0,0"
+          IsVisible="{Binding IsEditing}"
+        >
+          <Button Content="{l:Tr dialog.cancel}" Command="{Binding CancelCommand}" />
+          <Button Classes="primary" Content="{l:Tr themes.save}" Command="{Binding SaveCommand}" />
+        </StackPanel>
+        <StackPanel
+          Grid.Column="1"
+          Orientation="Horizontal"
+          Spacing="6"
+          Margin="12,0,0,0"
+          IsVisible="{Binding IsViewing}"
+        >
           <Border
             Background="{DynamicResource Lyra.AccentSoft}"
             CornerRadius="12"
@@ -50,6 +117,7 @@
               Foreground="{DynamicResource Lyra.AccentStrong}"
             />
           </Border>
+          <Button Classes="primary" Content="{l:Tr themes.edit}" Command="{Binding EditCommand}" />
           <Button
             Content="{l:Tr themes.makeDefault}"
             Command="{Binding MakeDefaultCommand}"
@@ -106,8 +174,8 @@
         </StackPanel>
       </Grid>
 
-      <!-- Type -->
-      <StackPanel Spacing="10">
+      <!-- Type. The fields take input only in the edit mode. -->
+      <StackPanel Spacing="10" IsEnabled="{Binding IsEditing}">
         <TextBlock Classes="h3" Text="{l:Tr themes.type}" />
         <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
           <TextBlock Grid.Row="0" Text="{l:Tr themes.font}" VerticalAlignment="Center" />
@@ -194,49 +262,11 @@
         </Grid>
       </StackPanel>
 
-      <!-- Colours -->
-      <Grid ColumnDefinitions="*,24,*">
-        <StackPanel Spacing="6">
-          <TextBlock Classes="h3" Text="{l:Tr themes.colorsDark}" />
-          <ItemsControl ItemsSource="{Binding DarkColors}" />
-        </StackPanel>
-        <StackPanel Grid.Column="2" Spacing="6">
-          <TextBlock Classes="h3" Text="{l:Tr themes.colorsLight}" />
-          <ItemsControl ItemsSource="{Binding LightColors}" />
-        </StackPanel>
+      <!-- Colours and background picture of each mode -->
+      <Grid ColumnDefinitions="*,24,*" IsEnabled="{Binding IsEditing}">
+        <ContentControl Content="{Binding Dark}" />
+        <ContentControl Grid.Column="2" Content="{Binding Light}" />
       </Grid>
-
-      <!-- Background image -->
-      <StackPanel Spacing="8">
-        <TextBlock Classes="h3" Text="{l:Tr themes.image}" />
-        <StackPanel Orientation="Horizontal" Spacing="8">
-          <Button Content="{l:Tr image.choose}" Click="OnChooseImage" />
-          <Button
-            Classes="subtle"
-            Content="{l:Tr themes.removeImage}"
-            Command="{Binding RemoveImageCommand}"
-            IsVisible="{Binding HasImage}"
-          />
-          <TextBlock Classes="quiet" Text="{Binding BackgroundImage}" VerticalAlignment="Center" />
-        </StackPanel>
-        <Grid ColumnDefinitions="140,*,48" IsVisible="{Binding HasImage}">
-          <TextBlock Text="{l:Tr themes.imageOpacity}" VerticalAlignment="Center" />
-          <Slider
-            Grid.Column="1"
-            Minimum="0"
-            Maximum="1"
-            Value="{Binding ImageOpacity}"
-            TickFrequency="0.05"
-            IsSnapToTickEnabled="True"
-          />
-          <TextBlock
-            Grid.Column="2"
-            Text="{Binding ImageOpacity, StringFormat={}{0:P0}}"
-            VerticalAlignment="Center"
-            HorizontalAlignment="Right"
-          />
-        </Grid>
-      </StackPanel>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

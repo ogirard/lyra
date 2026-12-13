@@ -2,6 +2,15 @@
 
 Newest entry first.
 
+## 2026-12-13 – Theme edit mode, colour picker, picture per mode, window controls
+
+- The theme editor opens in a view mode. "Bearbeiten" opens the fields, "Speichern" writes the theme, "Abbrechen" drops the changes. The theme list waits during the edit. The auto-save is gone.
+- A click on a colour circle opens the Avalonia colour picker (package `Avalonia.Controls.ColorPicker`). "Übernehmen" sets the hex value. The hex box stays.
+- Each mode has its own background picture and opacity. They moved from `Theme` into `ThemeColors` (`light.backgroundImage`, `dark.backgroundImage`). The format stays at version 1, because there are no users yet.
+- The theme preview uses a built-in sample song with a verse, a refrain and an aside, in the language of the app.
+- On a PC with one screen, the projector window shows the controls of "full screen here" on a mouse move. "Vollbild öffnen" (F5) changes to the full screen. A projector screen still shows no controls.
+- The normal projector window starts at 1280 × 720 and keeps its last position and size (`projectorWindowPlacement`).
+
 ## 2026-12-13 – Live switch, live dot, movable columns
 
 - The live header has the switch "Vollbild | Beamer | Aus" while a song is live. Without a second screen the middle choice is "Fenster". It replaces the buttons "Vollbild" and "Beamer aus".

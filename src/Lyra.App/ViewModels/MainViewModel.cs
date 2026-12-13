@@ -125,7 +125,6 @@ public sealed partial class MainViewModel : ObservableObject
 
     partial void OnSectionChanged(Section value)
     {
-        Themes.Flush();
         ActionTrail.Add("Section: " + value);
         if (value == Section.Library)
         {

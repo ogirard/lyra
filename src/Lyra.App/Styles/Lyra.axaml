@@ -314,6 +314,20 @@
     <Setter Property="Background" Value="{DynamicResource Lyra.DangerSoft}" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />
   </Style>
+  <!-- The round colour swatch of a theme colour. A click opens the colour picker. -->
+  <Style Selector="Button.swatch">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="12" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
+  </Style>
+  <Style Selector="Button.swatch:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{Binding $parent[Button].Background}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
   <Style Selector="Button.icon">
     <Setter Property="Padding" Value="8" />
     <Setter Property="MinWidth" Value="34" />

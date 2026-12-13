@@ -112,7 +112,7 @@ public sealed class SongCanvas : Control
         var theme = SongTheme ?? BuiltInThemes.Night;
         var colors = theme.Colors(Mode);
         context.FillRectangle(SongLayoutEngine.Brush(colors.Background), bounds);
-        DrawBackground(context, bounds, theme);
+        DrawBackground(context, bounds, colors);
 
         var scale = bounds.Height / Lyra.Core.Model.Theme.ReferenceHeight;
         var aspect = bounds.Width / bounds.Height;
@@ -244,9 +244,9 @@ public sealed class SongCanvas : Control
         }
     }
 
-    private static void DrawBackground(DrawingContext context, Rect bounds, Theme theme)
+    private static void DrawBackground(DrawingContext context, Rect bounds, ThemeColors colors)
     {
-        if (Pictures.Get(theme.BackgroundImage) is not { } image)
+        if (Pictures.Get(colors.BackgroundImage) is not { } image)
         {
             return;
         }
@@ -254,7 +254,7 @@ public sealed class SongCanvas : Control
         var fill = Math.Max(bounds.Width / size.Width, bounds.Height / size.Height);
         var w = size.Width * fill;
         var h = size.Height * fill;
-        using (context.PushOpacity(Math.Clamp(theme.BackgroundImageOpacity, 0, 1)))
+        using (context.PushOpacity(Math.Clamp(colors.BackgroundImageOpacity, 0, 1)))
         {
             context.DrawImage(
                 image,

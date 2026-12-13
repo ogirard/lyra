@@ -28,11 +28,5 @@ public sealed record Theme
     public required ThemeColors Light { get; init; }
     public required ThemeColors Dark { get; init; }
 
-    /// <summary>File name in the images folder of the data folder, or empty.</summary>
-    public string BackgroundImage { get; init; } = "";
-
-    /// <summary>Opacity of the background image, 0 to 1.</summary>
-    public double BackgroundImageOpacity { get; init; } = 1;
-
     public ThemeColors Colors(ColorMode mode) => mode == ColorMode.Dark ? Dark : Light;
 }

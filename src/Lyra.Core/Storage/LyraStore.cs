@@ -418,7 +418,9 @@ public sealed class LyraStore
         lock (_gate)
         {
             keep = new HashSet<string>(_importedThisSession, StringComparer.OrdinalIgnoreCase);
-            keep.UnionWith(_themes.Select(t => t.BackgroundImage));
+            keep.UnionWith(
+                _themes.SelectMany(t => new[] { t.Light, t.Dark }).Select(c => c.BackgroundImage)
+            );
             keep.UnionWith(
                 _songs
                     .Where(s => s.Text.Contains("<image", StringComparison.OrdinalIgnoreCase))

@@ -10,9 +10,9 @@ using Lyra.Core.Model;
 namespace Lyra.App.Presentation;
 
 /// <summary>
-/// The window on the projector. It has no frame, no cursor and no controls. All keys go to the
-/// main window, except when this window has the focus. In the mode "full screen here" it fills the
-/// screen of the main window and shows controls on a mouse move.
+/// The window on the projector. On a projector screen it has no frame, no cursor and no controls.
+/// All keys go to the main window, except when this window has the focus. In the mode "full screen
+/// here", and as a normal window on a PC with one screen, it shows controls on a mouse move.
 /// </summary>
 public sealed class PresentationWindow : Window
 {
@@ -23,6 +23,7 @@ public sealed class PresentationWindow : Window
     private Control? _controls;
     private Func<KeyEventArgs, bool>? _keys;
     private DispatcherTimer? _hideTimer;
+    private bool _windowed;
 
     public PresentationWindow(PresentationState state)
     {
@@ -78,11 +79,21 @@ public sealed class PresentationWindow : Window
         WindowState = WindowState.FullScreen;
     }
 
-    public void ShowWindowed()
+    /// <summary>A normal window on the one screen of the PC, with the controls of "full screen here".</summary>
+    /// <param name="placement">The last position and size (see <see cref="WindowPlacement"/>), or empty.</param>
+    public void ShowWindowed(Control? controls, Func<KeyEventArgs, bool>? keys, string placement)
     {
-        Width = 960;
-        Height = 540;
+        _windowed = true;
+        _keys = keys;
+        if (controls is not null)
+        {
+            AddControls(controls);
+            WatchPointer();
+        }
+        Width = 1280;
+        Height = 720;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        WindowPlacement.Restore(this, placement);
         ShowActivated = false;
         SizeChanged += (_, e) =>
         {
@@ -171,6 +182,17 @@ public sealed class PresentationWindow : Window
         Height = screen.Bounds.Height / screen.Scaling;
         ShowInTaskbar = true;
         Cursor = new Cursor(StandardCursorType.None);
+        WatchPointer();
+        Deactivated += (_, _) => KeyHints.Instance.Hide();
+        Show();
+        WindowState = WindowState.FullScreen;
+        Activate();
+        ShowControls();
+    }
+
+    /// <summary>A mouse move shows the controls. The mouse wheel scrolls the text.</summary>
+    private void WatchPointer()
+    {
         _hideTimer = new DispatcherTimer { Interval = ControlsTime };
         _hideTimer.Tick += (_, _) => HideControls();
         PointerMoved += (_, _) => ShowControls();
@@ -180,11 +202,6 @@ public sealed class PresentationWindow : Window
             _state.ScrollLines(e.Delta.Y > 0 ? -2 : 2);
             e.Handled = true;
         };
-        Deactivated += (_, _) => KeyHints.Instance.Hide();
-        Show();
-        WindowState = WindowState.FullScreen;
-        Activate();
-        ShowControls();
     }
 
     private void ShowControls()
@@ -220,6 +237,13 @@ public sealed class PresentationWindow : Window
             return;
         }
         KeyHints.Instance.Hide();
+        if (_windowed && e.Key == Key.F5 && _controls?.DataContext is ViewModels.LiveViewModel live)
+        {
+            // F5 in the window switches to "full screen here", as in the main window.
+            live.ToggleHereCommand.Execute(null);
+            e.Handled = true;
+            return;
+        }
         if (e.Key is Key.Escape or Key.F5)
         {
             Close();

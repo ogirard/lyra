@@ -122,10 +122,12 @@ public static class ScreenshotCommand
                 Save(window, $"editor-{lang}-{mode}");
                 vm.Editor?.CancelCommand.Execute(null);
 
-                // 4. Themes.
+                // 4. Themes, in the edit mode.
                 vm.Section = Section.Themes;
+                vm.Themes.EditCommand.Execute(null);
                 Pump();
                 Save(window, $"themes-{lang}-{mode}");
+                vm.Themes.CancelCommand.Execute(null);
 
                 // 5. Settings.
                 vm.Section = Section.Settings;

@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using Avalonia.Media;
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Lyra.App.Services;
@@ -9,61 +8,22 @@ using Lyra.Core.Model;
 
 namespace Lyra.App.ViewModels;
 
-/// <summary>One colour of a theme, edited as "#RRGGBB".</summary>
-public sealed partial class ColorField : ObservableObject
-{
-    private readonly Action _changed;
-
-    public ColorField(string key, string value, Action changed)
-    {
-        Key = key;
-        _changed = changed;
-        Hex = value;
-    }
-
-    public string Key { get; }
-    public string Label => Loc.T("themes.color." + Key);
-
-    [ObservableProperty]
-    public partial string Hex { get; set; }
-
-    public bool IsValid => Color.TryParse(Hex, out _) && Hex.StartsWith('#') && Hex.Length == 7;
-
-    public IBrush Swatch =>
-        Color.TryParse(Hex, out var c) ? new SolidColorBrush(c) : Brushes.Transparent;
-
-    partial void OnHexChanged(string value)
-    {
-        OnPropertyChanged(nameof(Swatch));
-        OnPropertyChanged(nameof(IsValid));
-        if (_changed is not null && IsValid)
-        {
-            _changed();
-        }
-    }
-}
-
-/// <summary>The list of themes and the editor of the selected theme. Each change saves after a short pause.</summary>
+/// <summary>
+/// The list of themes and the editor of the selected theme. "Edit" opens the fields. The preview
+/// follows each change. "Save" writes the theme, "Cancel" drops the changes.
+/// </summary>
 public sealed partial class ThemesViewModel : ObservableObject
 {
     private readonly AppHost _host;
     private readonly Action<string, Action?> _toast;
-    private readonly DispatcherTimer _saveTimer;
     private bool _loading;
 
     public ThemesViewModel(AppHost host, Action<string, Action?> toast)
     {
         _host = host;
         _toast = toast;
-        _saveTimer = new DispatcherTimer(
-            TimeSpan.FromMilliseconds(350),
-            DispatcherPriority.Background,
-            (_, _) =>
-            {
-                _saveTimer!.Stop();
-                Save();
-            }
-        );
+        Dark = new ModeFields(ColorMode.Dark, Changed);
+        Light = new ModeFields(ColorMode.Light, Changed);
         Fonts = FontManager
             .Current.SystemFonts.Select(f => f.Name)
             .Prepend("Inter")
@@ -71,18 +31,23 @@ public sealed partial class ThemesViewModel : ObservableObject
             .OrderBy(n => n)
             .ToList();
         host.StoreReplaced += (_, _) => Reload();
+        Loc.Instance.LanguageChanged += (_, _) => PreviewSong = SampleSong();
+        PreviewSong = SampleSong();
         Reload();
     }
 
     public ObservableCollection<Theme> Themes { get; } = [];
-    public ObservableCollection<ColorField> LightColors { get; } = [];
-    public ObservableCollection<ColorField> DarkColors { get; } = [];
+    public ModeFields Dark { get; }
+    public ModeFields Light { get; }
     public IReadOnlyList<string> Fonts { get; }
     public IReadOnlyList<TitleMode> TitleModes { get; } = Enum.GetValues<TitleMode>();
     public IReadOnlyList<RefrainStyle> RefrainStyles { get; } = Enum.GetValues<RefrainStyle>();
 
     [ObservableProperty]
     public partial Theme? Selected { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsEditing { get; private set; }
 
     [ObservableProperty]
     public partial string Name { get; set; } = "";
@@ -112,24 +77,24 @@ public sealed partial class ThemesViewModel : ObservableObject
     public partial double AsideScale { get; set; }
 
     [ObservableProperty]
-    public partial double ImageOpacity { get; set; }
-
-    [ObservableProperty]
-    public partial string BackgroundImage { get; set; } = "";
-
-    [ObservableProperty]
     public partial Theme? PreviewTheme { get; private set; }
 
     [ObservableProperty]
-    public partial Song? PreviewSong { get; set; }
+    public partial Song? PreviewSong { get; private set; }
 
     public bool IsDefault => Selected?.Id == _host.Store.DefaultThemeId;
-    public bool CanDelete => Selected is { } t && !IsDefault && !BuiltInThemes.Contains(t.Id);
-    public bool HasImage => BackgroundImage.Length > 0;
+    public bool CanDelete =>
+        !IsEditing && Selected is { } t && !IsDefault && !BuiltInThemes.Contains(t.Id);
+    public bool IsViewing => !IsEditing;
+
+    /// <summary>A song with a title, a refrain and an aside, so the preview shows each style.</summary>
+    private static Song SampleSong() =>
+        Song.Create(1, Loc.T("themes.sample.title"), Loc.T("themes.sample.text"));
 
     public void Reload()
     {
         var id = Selected?.Id;
+        IsEditing = false;
         Themes.Clear();
         foreach (var theme in _host.Store.Themes)
         {
@@ -138,16 +103,26 @@ public sealed partial class ThemesViewModel : ObservableObject
         Selected = Themes.FirstOrDefault(t => t.Id == id)
             ?? Themes.FirstOrDefault(t => t.Id == _host.Store.DefaultThemeId)
             ?? Themes.FirstOrDefault();
-        PreviewSong ??= _host.Store.Songs.OrderBy(s => s.Number).Skip(1).FirstOrDefault()
-            ?? _host.Store.Songs.FirstOrDefault();
     }
 
     partial void OnSelectedChanged(Theme? value)
     {
-        if (value is null)
+        if (value is not null)
         {
-            return;
+            Load(value);
         }
+        OnPropertyChanged(nameof(IsDefault));
+        OnPropertyChanged(nameof(CanDelete));
+    }
+
+    partial void OnIsEditingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsViewing));
+        OnPropertyChanged(nameof(CanDelete));
+    }
+
+    private void Load(Theme value)
+    {
         _loading = true;
         Name = value.Name;
         FontFamily = string.IsNullOrWhiteSpace(value.FontFamily) ? "Inter" : value.FontFamily;
@@ -158,42 +133,10 @@ public sealed partial class ThemesViewModel : ObservableObject
         TitleFontSize = value.TitleFontSize;
         RefrainStyle = value.RefrainStyle;
         AsideScale = value.AsideScale;
-        ImageOpacity = value.BackgroundImageOpacity;
-        BackgroundImage = value.BackgroundImage;
-        Fill(LightColors, value.Light);
-        Fill(DarkColors, value.Dark);
+        Dark.Fill(value.Dark);
+        Light.Fill(value.Light);
         _loading = false;
         PreviewTheme = value;
-        OnPropertyChanged(nameof(IsDefault));
-        OnPropertyChanged(nameof(CanDelete));
-    }
-
-    private void Fill(ObservableCollection<ColorField> target, ThemeColors colors)
-    {
-        target.Clear();
-        target.Add(new ColorField("text", colors.Text, Changed));
-        target.Add(new ColorField("background", colors.Background, Changed));
-        target.Add(new ColorField("aside", colors.Aside, Changed));
-        target.Add(new ColorField("accent", colors.Accent, Changed));
-        target.Add(new ColorField("titleText", colors.TitleText, Changed));
-        target.Add(new ColorField("titleBackground", colors.TitleBackground, Changed));
-    }
-
-    private static ThemeColors Read(ObservableCollection<ColorField> fields, ThemeColors fallback)
-    {
-        string V(string key, string old) =>
-            fields.FirstOrDefault(f => f.Key == key) is { IsValid: true } f
-                ? f.Hex.ToUpperInvariant()
-                : old;
-        return new ThemeColors
-        {
-            Text = V("text", fallback.Text),
-            Background = V("background", fallback.Background),
-            Aside = V("aside", fallback.Aside),
-            Accent = V("accent", fallback.Accent),
-            TitleText = V("titleText", fallback.TitleText),
-            TitleBackground = V("titleBackground", fallback.TitleBackground),
-        };
     }
 
     private Theme? Current()
@@ -213,22 +156,17 @@ public sealed partial class ThemesViewModel : ObservableObject
             TitleFontSize = Math.Clamp(TitleFontSize, 16, 120),
             RefrainStyle = RefrainStyle,
             AsideScale = Math.Clamp(AsideScale, 0.5, 1.0),
-            BackgroundImage = BackgroundImage,
-            BackgroundImageOpacity = Math.Clamp(ImageOpacity, 0, 1),
-            Light = Read(LightColors, t.Light),
-            Dark = Read(DarkColors, t.Dark),
+            Light = Light.Read(t.Light),
+            Dark = Dark.Read(t.Dark),
         };
     }
 
     private void Changed()
     {
-        if (_loading)
+        if (!_loading)
         {
-            return;
+            PreviewTheme = Current();
         }
-        PreviewTheme = Current();
-        _saveTimer.Stop();
-        _saveTimer.Start();
     }
 
     partial void OnNameChanged(string value) => Changed();
@@ -249,24 +187,26 @@ public sealed partial class ThemesViewModel : ObservableObject
 
     partial void OnAsideScaleChanged(double value) => Changed();
 
-    partial void OnImageOpacityChanged(double value) => Changed();
-
-    partial void OnBackgroundImageChanged(string value)
+    [RelayCommand]
+    private void Edit()
     {
-        OnPropertyChanged(nameof(HasImage));
-        Changed();
-    }
-
-    /// <summary>Writes pending changes at once, for example before the window closes.</summary>
-    public void Flush()
-    {
-        if (_saveTimer.IsEnabled)
+        if (Selected is not null)
         {
-            _saveTimer.Stop();
-            Save();
+            IsEditing = true;
         }
     }
 
+    [RelayCommand]
+    private void Cancel()
+    {
+        IsEditing = false;
+        if (Selected is { } theme)
+        {
+            Load(theme);
+        }
+    }
+
+    [RelayCommand]
     private void Save()
     {
         if (Current() is not { } theme)
@@ -274,40 +214,35 @@ public sealed partial class ThemesViewModel : ObservableObject
             return;
         }
         _host.Store.SaveTheme(theme);
+        ActionTrail.Add("Themes: save");
+        IsEditing = false;
         var index = Themes.IndexOf(Themes.First(t => t.Id == theme.Id));
-        _loading = true;
         Themes[index] = theme;
         Selected = theme;
-        _loading = false;
+        _host.Presentation.Refresh();
     }
 
     [RelayCommand]
-    private void New()
-    {
-        Flush();
-        var theme = BuiltInThemes.Night with
-        {
-            Id = Guid.NewGuid(),
-            Name = Loc.T("themes.newName"),
-        };
-        _host.Store.SaveTheme(theme);
-        ActionTrail.Add("Themes: new");
-        Reload();
-        Selected = Themes.First(t => t.Id == theme.Id);
-    }
+    private void New() =>
+        Add(BuiltInThemes.Night with { Id = Guid.NewGuid(), Name = Loc.T("themes.newName") });
 
     [RelayCommand]
     private void Duplicate()
     {
-        Flush();
-        if (Current() is not { } theme)
+        if (Selected is { } theme)
         {
-            return;
+            Add(theme with { Id = Guid.NewGuid(), Name = Loc.F("themes.copyName", theme.Name) });
         }
-        var copy = theme with { Id = Guid.NewGuid(), Name = Loc.F("themes.copyName", theme.Name) };
-        _host.Store.SaveTheme(copy);
+    }
+
+    /// <summary>Saves a new theme, selects it and opens the fields.</summary>
+    private void Add(Theme theme)
+    {
+        _host.Store.SaveTheme(theme);
+        ActionTrail.Add("Themes: new");
         Reload();
-        Selected = Themes.First(t => t.Id == copy.Id);
+        Selected = Themes.First(t => t.Id == theme.Id);
+        IsEditing = true;
     }
 
     [RelayCommand]
@@ -333,9 +268,8 @@ public sealed partial class ThemesViewModel : ObservableObject
     [RelayCommand]
     private void MakeDefault()
     {
-        if (Selected is { } theme)
+        if (Selected is { } theme && !IsEditing)
         {
-            Flush();
             _host.Store.SetDefaultTheme(theme.Id);
             OnPropertyChanged(nameof(IsDefault));
             OnPropertyChanged(nameof(CanDelete));
@@ -343,18 +277,16 @@ public sealed partial class ThemesViewModel : ObservableObject
         }
     }
 
-    public void SetImage(string sourcePath)
+    /// <summary>Copies a picture into the data folder and sets it as the background of one mode.</summary>
+    public void SetImage(ModeFields mode, string sourcePath)
     {
         try
         {
-            BackgroundImage = _host.Store.ImportImage(sourcePath);
+            mode.BackgroundImage = _host.Store.ImportImage(sourcePath);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             _toast(Loc.F("image.error", ex.Message), null);
         }
     }
-
-    [RelayCommand]
-    private void RemoveImage() => BackgroundImage = "";
 }

@@ -9,7 +9,13 @@
 >
   <Grid RowDefinitions="Auto,*,Auto">
     <TextBlock Classes="label" Text="{l:Tr themes.title}" Margin="16,14,12,8" />
-    <ListBox Grid.Row="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Selected}">
+    <!-- The list and the buttons wait while the editor is in the edit mode. -->
+    <ListBox
+      Grid.Row="1"
+      ItemsSource="{Binding Themes}"
+      SelectedItem="{Binding Selected}"
+      IsEnabled="{Binding IsViewing}"
+    >
       <ListBox.ItemTemplate>
         <DataTemplate x:DataType="m:Theme">
           <StackPanel Orientation="Horizontal" Spacing="10">
@@ -55,7 +61,13 @@
       </ListBox.ItemTemplate>
     </ListBox>
     <Border Grid.Row="2" Classes="divider" VerticalAlignment="Top" />
-    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6" Margin="12,10">
+    <StackPanel
+      Grid.Row="2"
+      Orientation="Horizontal"
+      Spacing="6"
+      Margin="12,10"
+      IsEnabled="{Binding IsViewing}"
+    >
       <Button Command="{Binding NewCommand}">
         <StackPanel Orientation="Horizontal" Spacing="8">
           <TextBlock

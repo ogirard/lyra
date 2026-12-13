@@ -48,7 +48,7 @@ An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or
 Lyra opens the projector window on the second screen. Select another screen in the settings.
 
 While a song is live, you choose at the top of the live zone where it shows:
-- "Projector" (or "Window" without a second screen) shows the song in the projector window.
+- "Projector" (or "Window" without a second screen) shows the song in the projector window. Without a projector, the window shows the same buttons as the full screen when you move the mouse. "Open full screen" changes to the full screen.
 - "Off" closes the window. The presentation continues in the live zone.
 - The dot next to "Live" glows red while a window shows the song. Without a song, it is an empty ring.
 - "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The song number shows quietly at the top left.
@@ -124,7 +124,11 @@ Lyra deletes the pictures that no song and no theme needs. The backup holds all 
 [keys] → / ← :: Next, previous slide
 
 # Themes {#themes}
-A theme sets how a song looks on the projector: font, size, colours, title line and a background picture. Each theme has colours for the light and the dark mode.
+A theme sets how a song looks on the projector: font, size, colours, title line and a background picture. Each theme has colours and its own background picture for the light and the dark mode.
+
+- "Edit" opens the fields. The preview shows each change at once with a sample song. "Save" keeps the changes, "Cancel" drops them.
+- Type a colour as a hex value, for example #1F7A6C. Or click the colour circle: the colour picker sets the hex value with "Apply".
+- "Nacht", "Papier" and "See" are always there. You can change them, but you cannot delete them.
 
 - One theme is the "Default". Songs without their own theme use it.
 - In the editor, you can select another theme for a song.

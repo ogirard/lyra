@@ -44,6 +44,9 @@ public sealed record AppSettings
     /// <summary>Main window placement, "x,y,width,height,maximized".</summary>
     public string WindowPlacement { get; init; } = "";
 
+    /// <summary>Placement of the projector window when it is a normal window (one screen only).</summary>
+    public string ProjectorWindowPlacement { get; init; } = "";
+
     /// <summary>The width of the left column (songs, lists, themes), set with the splitter.</summary>
     public double LeftColumnWidth { get; init; } = 330;
 

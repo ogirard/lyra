@@ -184,7 +184,12 @@ public class StoreTests
         File.WriteAllBytes(source, [3]);
         var unused = store.ImportImage(source);
         store.SaveSong(Song.Create(1, "A", $"<image key=\"{inSong}\" />"));
-        store.SaveTheme(store.DefaultTheme with { BackgroundImage = inTheme });
+        store.SaveTheme(
+            store.DefaultTheme with
+            {
+                Light = store.DefaultTheme.Light with { BackgroundImage = inTheme },
+            }
+        );
 
         Assert.True(File.Exists(store.ImagePath(unused)));
 

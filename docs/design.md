@@ -68,6 +68,8 @@ One window, three zones. No tabs for the main tasks.
 
 - The search field has the focus at start. Number + Enter shows a song. This path needs zero mouse moves.
 - The live zone is always visible while a song is on show. It shows exactly what the projector shows.
+- The theme editor starts in a view mode: "Bearbeiten", then "Abbrechen" or "Speichern". The preview follows each change. The colour circle opens a colour picker. Each mode has its own colours and background picture.
+- The projector window on a PC with one screen is a normal window (1280 × 720 at first, then its last place). It shows the full screen controls on a mouse move, with "Vollbild öffnen" in place of "Vollbild beenden". A projector screen never shows controls.
 - The live header has a dot and a switch "Vollbild | Beamer (Fenster) | Aus". The switch shows only while a song is live. The dot is an empty ring without a song, red while a song is live, and red with a soft pulse plus a red "Live" while a window shows the song.
 - The user drags the gaps between the three columns. The left column is 240 to 560 px, the live zone 320 to 720 px, the middle at least 360 px. The settings keep both widths.
 - Editor, themes and settings open in the middle zone or as a side sheet. No pile of dialogs.

@@ -45,6 +45,7 @@ public sealed partial class LiveViewModel : ObservableObject
         State = host.Presentation;
         State.PropertyChanged += OnStateChanged;
         projector.StateChanged += (_, _) => RefreshOutput();
+        projector.ControlsFactory = () => new Views.PresentationControls { DataContext = this };
         host.SettingsChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(IsDarkMode));
@@ -302,7 +303,7 @@ public sealed partial class LiveViewModel : ObservableObject
             return;
         }
         ActionTrail.Add("Live: full screen here");
-        Projector.OpenHere(new Views.PresentationControls { DataContext = this });
+        Projector.OpenHere(Projector.ControlsFactory!());
     }
 
     [RelayCommand]

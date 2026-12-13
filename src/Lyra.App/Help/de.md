@@ -48,7 +48,7 @@ Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“.
 Lyra öffnet das Beamer-Fenster auf dem zweiten Bildschirm. In den Einstellungen wählst Du einen anderen Bildschirm.
 
 Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
-- „Beamer“ (oder „Fenster“ ohne zweiten Bildschirm) zeigt das Lied im Beamer-Fenster.
+- „Beamer“ (oder „Fenster“ ohne zweiten Bildschirm) zeigt das Lied im Beamer-Fenster. Das Fenster ohne Beamer zeigt bei einer Mausbewegung die gleichen Knöpfe wie das Vollbild. „Vollbild öffnen“ wechselt ins Vollbild.
 - „Aus“ schliesst das Fenster. Die Präsentation läuft im Live-Bereich weiter.
 - Der Punkt neben „Live“ leuchtet rot, solange ein Fenster das Lied zeigt. Ohne Lied ist er ein leerer Kreis.
 - „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Oben links steht leise die Liednummer.
@@ -124,7 +124,11 @@ Lyra löscht Bilder, die kein Lied und kein Theme mehr braucht. Die Sicherung en
 [keys] → / ← :: Nächste, vorige Seite
 
 # Themes {#themes}
-Ein Theme legt fest, wie ein Lied auf dem Beamer aussieht: Schrift, Grösse, Farben, Titelzeile und ein Hintergrundbild. Jedes Theme hat Farben für den hellen und den dunklen Modus.
+Ein Theme legt fest, wie ein Lied auf dem Beamer aussieht: Schrift, Grösse, Farben, Titelzeile und ein Hintergrundbild. Jedes Theme hat Farben und ein eigenes Hintergrundbild für den hellen und den dunklen Modus.
+
+- „Bearbeiten“ öffnet die Felder. Die Vorschau zeigt jede Änderung sofort mit einem Beispiel-Lied. „Speichern“ übernimmt die Änderungen, „Abbrechen“ verwirft sie.
+- Tippe eine Farbe als Hex-Wert, zum Beispiel #1F7A6C. Oder klicke auf den Farbkreis: Der Farbwähler setzt den Hex-Wert mit „Übernehmen“.
+- „Nacht“, „Papier“ und „See“ sind immer da. Du kannst sie ändern, aber nicht löschen.
 
 - Ein Theme ist „Standard“. Lieder ohne eigenes Theme nutzen es.
 - Im Editor wählst Du für ein Lied ein anderes Theme.

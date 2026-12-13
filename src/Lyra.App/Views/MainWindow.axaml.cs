@@ -275,7 +275,6 @@ public partial class MainWindow : Window
 
     protected override void OnClosing(WindowClosingEventArgs e)
     {
-        Vm?.Themes.Flush();
         Vm?.Projector.Close();
         base.OnClosing(e);
     }
