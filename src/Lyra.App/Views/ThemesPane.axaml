@@ -1,0 +1,71 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:m="using:Lyra.Core.Model"
+  x:Class="Lyra.App.Views.ThemesPane"
+  x:DataType="vm:ThemesViewModel"
+>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <TextBlock Classes="label" Text="{l:Tr themes.title}" Margin="16,14,12,8" />
+    <ListBox Grid.Row="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Selected}">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="m:Theme">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Border
+              Width="34"
+              Height="22"
+              CornerRadius="4"
+              BorderThickness="1"
+              BorderBrush="{DynamicResource Lyra.LineSoft}"
+              Background="{Binding Dark.Background}"
+            >
+              <TextBlock
+                Text="Aa"
+                FontSize="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{Binding Dark.Text}"
+              />
+            </Border>
+            <Border
+              Width="34"
+              Height="22"
+              CornerRadius="4"
+              BorderThickness="1"
+              BorderBrush="{DynamicResource Lyra.LineSoft}"
+              Background="{Binding Light.Background}"
+            >
+              <TextBlock
+                Text="Aa"
+                FontSize="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{Binding Light.Text}"
+              />
+            </Border>
+            <TextBlock
+              Text="{Binding Name}"
+              VerticalAlignment="Center"
+              Foreground="{DynamicResource Lyra.TextStrong}"
+            />
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Border Grid.Row="2" Classes="divider" VerticalAlignment="Top" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6" Margin="12,10">
+      <Button Command="{Binding NewCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock
+            Classes="icon"
+            Text="{StaticResource Icon.Add}"
+            FontSize="12"
+          /><TextBlock Text="{l:Tr themes.new}" />
+        </StackPanel>
+      </Button>
+      <Button Command="{Binding DuplicateCommand}" Content="{l:Tr themes.duplicate}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

@@ -1,0 +1,12 @@
+<Application
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  x:Class="Lyra.App.App"
+  Name="Lyra"
+  RequestedThemeVariant="Default"
+>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Lyra/Styles/Lyra.axaml" />
+  </Application.Styles>
+</Application>

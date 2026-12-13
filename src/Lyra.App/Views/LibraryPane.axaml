@@ -1,0 +1,88 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  x:Class="Lyra.App.Views.LibraryPane"
+  x:DataType="vm:MainViewModel"
+>
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Grid Margin="16,14,12,8" ColumnDefinitions="*,Auto">
+      <TextBlock Classes="label" Text="{Binding ResultSummary}" VerticalAlignment="Center" />
+      <CheckBox
+        Grid.Column="1"
+        IsChecked="{Binding TitleOnly}"
+        Content="{l:Tr search.titleOnly}"
+        FontSize="12"
+        MinHeight="0"
+      />
+    </Grid>
+    <ListBox
+      x:Name="Results"
+      Grid.Row="1"
+      ItemsSource="{Binding Results}"
+      SelectedItem="{Binding SelectedResult}"
+    >
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:SongItem">
+          <Grid ColumnDefinitions="52,*">
+            <TextBlock
+              Classes="number"
+              Text="{Binding Number}"
+              FontSize="15"
+              VerticalAlignment="Top"
+              Margin="0,1,0,0"
+            />
+            <StackPanel Grid.Column="1" Spacing="2">
+              <TextBlock
+                Text="{Binding Title}"
+                Foreground="{DynamicResource Lyra.TextStrong}"
+                TextTrimming="CharacterEllipsis"
+              />
+              <TextBlock
+                Text="{Binding Snippet}"
+                Classes="quiet"
+                TextTrimming="CharacterEllipsis"
+                IsVisible="{Binding HasSnippet}"
+              />
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel
+      Grid.Row="1"
+      VerticalAlignment="Center"
+      HorizontalAlignment="Center"
+      Spacing="8"
+      Margin="24"
+      IsVisible="{Binding HasNoResults}"
+    >
+      <TextBlock Text="{l:Tr library.empty.title}" Classes="h3" HorizontalAlignment="Center" />
+      <TextBlock
+        Text="{l:Tr library.empty.hint}"
+        Classes="quiet"
+        TextWrapping="Wrap"
+        TextAlignment="Center"
+      />
+    </StackPanel>
+    <Border Grid.Row="2" Classes="divider" VerticalAlignment="Top" />
+    <Grid Grid.Row="2" Margin="12,10" ColumnDefinitions="*,Auto">
+      <Button Command="{Binding NewSongCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock
+            Classes="icon"
+            Text="{StaticResource Icon.Add}"
+            FontSize="12"
+          /><TextBlock Text="{l:Tr library.new}" />
+        </StackPanel>
+      </Button>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <Border Classes="kbd">
+          <TextBlock Text="Enter" />
+        </Border>
+        <TextBlock Text="{l:Tr library.enterHint}" Classes="quiet" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

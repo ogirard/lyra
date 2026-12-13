@@ -1,0 +1,83 @@
+/* Generated from design/tokens.json by `dotnet run --project src/Lyra.Tools -- tokens`. Do not edit. */
+:root {
+  --lyra-radius-sm: 4px;
+  --lyra-radius-md: 6px;
+  --lyra-radius-lg: 10px;
+  --lyra-radius-xl: 16px;
+  --lyra-space-1: 4px;
+  --lyra-space-2: 8px;
+  --lyra-space-3: 12px;
+  --lyra-space-4: 16px;
+  --lyra-space-5: 24px;
+  --lyra-space-6: 32px;
+  --lyra-space-7: 48px;
+  --lyra-font-family-ui: "Inter";
+  --lyra-font-size-xs: 11px;
+  --lyra-font-size-sm: 12.5px;
+  --lyra-font-size-md: 14px;
+  --lyra-font-size-lg: 17px;
+  --lyra-font-size-xl: 22px;
+  --lyra-font-size-xxl: 30px;
+}
+:root, :root[data-theme="light"] {
+  --lyra-surface-base: #F7F4EE;
+  --lyra-surface-raised: #FFFFFF;
+  --lyra-surface-sunken: #EEE9DF;
+  --lyra-surface-hover: #EFEAE0;
+  --lyra-line-soft: #DDD6C8;
+  --lyra-line-strong: #C5BCAA;
+  --lyra-text-strong: #1E2A2E;
+  --lyra-text-normal: #3D4B50;
+  --lyra-text-quiet: #5E6964;
+  --lyra-accent-base: #1F7A6C;
+  --lyra-accent-strong: #17645A;
+  --lyra-accent-soft: #DCEDE8;
+  --lyra-accent-on: #FFFFFF;
+  --lyra-warm-base: #9A6F33;
+  --lyra-warm-soft: #F3E8D6;
+  --lyra-danger-base: #A9483A;
+  --lyra-danger-soft: #F6E1DC;
+  --lyra-live-base: #B5402F;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --lyra-surface-base: #12191C;
+  --lyra-surface-raised: #1A2428;
+  --lyra-surface-sunken: #0D1316;
+  --lyra-surface-hover: #222F34;
+  --lyra-line-soft: #2A373C;
+  --lyra-line-strong: #3A4A50;
+  --lyra-text-strong: #ECE7DC;
+  --lyra-text-normal: #C3C9C6;
+  --lyra-text-quiet: #8A9794;
+  --lyra-accent-base: #4DB8A4;
+  --lyra-accent-strong: #6FCBB9;
+  --lyra-accent-soft: #1C3A36;
+  --lyra-accent-on: #0D1A18;
+  --lyra-warm-base: #D6A965;
+  --lyra-warm-soft: #3A2F1F;
+  --lyra-danger-base: #D9786A;
+  --lyra-danger-soft: #3D2320;
+  --lyra-live-base: #E07A66;
+}
+}
+:root[data-theme="dark"] {
+  --lyra-surface-base: #12191C;
+  --lyra-surface-raised: #1A2428;
+  --lyra-surface-sunken: #0D1316;
+  --lyra-surface-hover: #222F34;
+  --lyra-line-soft: #2A373C;
+  --lyra-line-strong: #3A4A50;
+  --lyra-text-strong: #ECE7DC;
+  --lyra-text-normal: #C3C9C6;
+  --lyra-text-quiet: #8A9794;
+  --lyra-accent-base: #4DB8A4;
+  --lyra-accent-strong: #6FCBB9;
+  --lyra-accent-soft: #1C3A36;
+  --lyra-accent-on: #0D1A18;
+  --lyra-warm-base: #D6A965;
+  --lyra-warm-soft: #3A2F1F;
+  --lyra-danger-base: #D9786A;
+  --lyra-danger-soft: #3D2320;
+  --lyra-live-base: #E07A66;
+}

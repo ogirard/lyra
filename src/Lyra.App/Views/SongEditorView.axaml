@@ -1,0 +1,120 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:p="using:Lyra.App.Presentation"
+  x:Class="Lyra.App.Views.SongEditorView"
+  x:DataType="vm:SongEditorViewModel"
+>
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="24,20,24,18">
+    <Grid ColumnDefinitions="110,12,*,12,200">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="label" Text="{l:Tr editor.number}" />
+        <TextBox Text="{Binding Number}" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="4">
+        <TextBlock Classes="label" Text="{l:Tr editor.title}" />
+        <TextBox x:Name="TitleBox" Text="{Binding Title}" />
+      </StackPanel>
+      <StackPanel Grid.Column="4" Spacing="4">
+        <TextBlock Classes="label" Text="{l:Tr editor.theme}" />
+        <ComboBox
+          ItemsSource="{Binding ThemeChoices}"
+          SelectedItem="{Binding SelectedTheme}"
+          HorizontalAlignment="Stretch"
+          MinWidth="0"
+        />
+      </StackPanel>
+    </Grid>
+
+    <!-- Toolbar -->
+    <WrapPanel Grid.Row="1" Margin="0,14,0,6">
+      <Button Classes="subtle" Click="OnRefrain" ToolTip.Tip="{l:Tr editor.tool.refrainTip}">
+        <TextBlock Text="{l:Tr editor.tool.refrain}" FontWeight="SemiBold" />
+      </Button>
+      <Button Classes="subtle" Click="OnAside" ToolTip.Tip="{l:Tr editor.tool.asideTip}">
+        <TextBlock Text="{l:Tr editor.tool.aside}" FontStyle="Italic" />
+      </Button>
+      <Button Classes="subtle" Click="OnAnchor" ToolTip.Tip="{l:Tr editor.tool.anchorTip}">
+        <TextBlock Text="{l:Tr editor.tool.anchor}" />
+      </Button>
+      <Border Width="1" Margin="6,6" Background="{DynamicResource Lyra.LineSoft}" />
+      <Button Classes="subtle" Click="OnBold" ToolTip.Tip="{l:Tr editor.tool.bold}">
+        <TextBlock Text="B" FontWeight="Bold" />
+      </Button>
+      <Button Classes="subtle" Click="OnItalic" ToolTip.Tip="{l:Tr editor.tool.italic}">
+        <TextBlock Text="I" FontStyle="Italic" />
+      </Button>
+      <Button Classes="subtle" Click="OnIndent" ToolTip.Tip="{l:Tr editor.tool.indent}">
+        <TextBlock Text="→" />
+      </Button>
+    </WrapPanel>
+
+    <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr editor.text}" Margin="0,0,0,4" />
+    <TextBox
+      Grid.Row="3"
+      x:Name="TextEditor"
+      Classes="mono"
+      Text="{Binding Text}"
+      AcceptsReturn="True"
+      TextWrapping="Wrap"
+      VerticalContentAlignment="Top"
+      ScrollViewer.VerticalScrollBarVisibility="Auto"
+    />
+
+    <Grid Grid.Row="4" Margin="0,12,0,0" ColumnDefinitions="*,16,256">
+      <StackPanel Spacing="8">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="{l:Tr editor.remark}" />
+          <TextBox Text="{Binding Remark}" PlaceholderText="{l:Tr editor.remarkHint}" />
+        </StackPanel>
+        <TextBlock Classes="quiet" Text="{l:Tr editor.help}" TextWrapping="Wrap" />
+      </StackPanel>
+      <Border
+        Grid.Column="2"
+        Width="256"
+        Height="144"
+        CornerRadius="{StaticResource Lyra.Radius.Md}"
+        ClipToBounds="True"
+        BorderBrush="{DynamicResource Lyra.LineSoft}"
+        BorderThickness="1"
+        VerticalAlignment="Top"
+      >
+        <p:SongCanvas
+          Song="{Binding PreviewSong}"
+          SongTheme="{Binding PreviewTheme}"
+          Mode="{Binding PreviewMode}"
+          ShowIndicator="True"
+        />
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="5" Margin="0,14,0,0" ColumnDefinitions="*,Auto">
+      <TextBlock
+        Classes="error"
+        Text="{Binding Error}"
+        IsVisible="{Binding HasError}"
+        VerticalAlignment="Center"
+      />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button Content="{l:Tr editor.cancel}" Classes="subtle" Command="{Binding CancelCommand}" />
+        <Button
+          Content="{l:Tr editor.tryLive}"
+          Command="{Binding PresentCommand}"
+          ToolTip.Tip="{l:Tr editor.tryLiveTip}"
+        />
+        <Button Classes="primary" Command="{Binding SaveCommand}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="{l:Tr editor.save}" /><TextBlock
+              Text="Ctrl S"
+              Opacity="0.7"
+              FontSize="11"
+              VerticalAlignment="Center"
+            />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,188 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Media.Imaging;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Lyra.App;
+using Lyra.App.Presentation;
+using Lyra.App.Services;
+using Lyra.App.ViewModels;
+using Lyra.Core.Model;
+using Lyra.Core.Settings;
+
+namespace Lyra.Tools;
+
+/// <summary>
+/// Renders the app with the sample songs in a headless window and writes PNG files. Light and
+/// dark, German and English. The files go to docs/screenshots and to the web site.
+/// </summary>
+public static class ScreenshotCommand
+{
+    public static int Run(string[] args)
+    {
+        // A neutral folder, because the settings page shows the path in the screenshot.
+        var home = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments),
+            "Lyra Demo"
+        );
+        if (Directory.Exists(home))
+        {
+            Console.WriteLine($"The folder {home} exists. Remove it first.");
+            return 1;
+        }
+        Directory.CreateDirectory(home);
+        Environment.SetEnvironmentVariable("LYRA_HOME", home);
+
+        var root = Repo.Root;
+        var docs = Path.Combine(root, "docs", "screenshots");
+        var web = Path.Combine(root, "src", "Lyra.Web", "wwwroot", "img", "screens");
+        Directory.CreateDirectory(docs);
+        Directory.CreateDirectory(web);
+
+        AppBuilder
+            .Configure<App.App>()
+            .UseSkia()
+            .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+            .WithInterFont()
+            .SetupWithoutStarting();
+
+        var host = AppHost.Start("0.0.0-screenshot");
+        var written = new List<string>();
+        foreach (var lang in new[] { "de", "en" })
+        {
+            Loc.Instance.SetLanguage(lang);
+            foreach (var variant in new[] { ThemeVariant.Light, ThemeVariant.Dark })
+            {
+                Application.Current!.RequestedThemeVariant = variant;
+                var mode = variant == ThemeVariant.Dark ? "dark" : "light";
+                var (window, vm, _) = App.App.CreateMainWindow(host);
+                window.Width = 1440;
+                window.Height = 900;
+                window.Show();
+                Pump();
+
+                // 1. Library with a search and a song in the middle.
+                host.Presentation.Clear();
+                vm.Query = "lobe";
+                vm.RunSearch();
+                Pump();
+                Save(window, $"library-{lang}-{mode}");
+
+                // 2. Live: a song on the projector, at its second anchor.
+                vm.Query = "";
+                vm.RunSearch();
+                var song = host.Store.Songs.First(s => s.Number == 10);
+                vm.SelectedResult = vm.Results.First(r => r.Song.Id == song.Id);
+                host.Presentation.Show(
+                    song,
+                    new PresentationSource(
+                        Loc.T("source.all"),
+                        host.Store.Songs.OrderBy(s => s.Number).ToList()
+                    )
+                );
+                host.Presentation.JumpToAnchor(1);
+                Wait(600);
+                Pump();
+                Save(window, $"live-{lang}-{mode}");
+
+                // 3. Editor.
+                vm.EditSelectedCommand.Execute(null);
+                Pump();
+                Save(window, $"editor-{lang}-{mode}");
+                vm.Editor?.CancelCommand.Execute(null);
+
+                // 4. Themes.
+                vm.Section = Section.Themes;
+                Pump();
+                Save(window, $"themes-{lang}-{mode}");
+
+                // 5. Settings.
+                vm.Section = Section.Settings;
+                Pump();
+                Save(window, $"settings-{lang}-{mode}");
+
+                vm.Section = Section.Library;
+                host.Presentation.Clear();
+                window.Close();
+                Pump();
+            }
+        }
+
+        // The projector view of each built-in theme in both modes.
+        foreach (var theme in BuiltInThemes.All)
+        {
+            foreach (var mode in new[] { ColorMode.Dark, ColorMode.Light })
+            {
+                var song = host.Store.Songs.First(s => s.Number == 10);
+                var canvas = new SongCanvas
+                {
+                    Song = song,
+                    SongTheme = theme,
+                    Mode = mode,
+                };
+                var window = new Window
+                {
+                    Width = 1280,
+                    Height = 720,
+                    Content = canvas,
+                };
+                window.Show();
+                Pump();
+                Save(
+                    window,
+                    $"projector-{theme.Name.ToLowerInvariant()}-{mode.ToString().ToLowerInvariant()}"
+                );
+                window.Close();
+            }
+        }
+
+        foreach (var file in Directory.EnumerateFiles(docs, "*.png"))
+        {
+            File.Copy(file, Path.Combine(web, Path.GetFileName(file)), overwrite: true);
+        }
+        Console.WriteLine($"Wrote {written.Count} screenshots to {docs} and {web}.");
+        try
+        {
+            Directory.Delete(home, true);
+        }
+        catch (IOException)
+        {
+            // A file can still be open. The temp folder is fine.
+        }
+        return 0;
+
+        void Save(Window window, string name)
+        {
+            Pump();
+            var frame = window.CaptureRenderedFrame();
+            if (frame is null)
+            {
+                Console.WriteLine($"No frame for {name}.");
+                return;
+            }
+            frame.Save(Path.Combine(docs, name + ".png"), new PngBitmapEncoderOptions());
+            written.Add(name);
+        }
+    }
+
+    private static void Wait(int ms)
+    {
+        var end = DateTime.UtcNow.AddMilliseconds(ms);
+        while (DateTime.UtcNow < end)
+        {
+            Pump();
+        }
+    }
+
+    private static void Pump()
+    {
+        for (var i = 0; i < 6; i++)
+        {
+            Dispatcher.UIThread.RunJobs();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        }
+        Thread.Sleep(30);
+        Dispatcher.UIThread.RunJobs();
+    }
+}

@@ -1,0 +1,35 @@
+<Window
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  x:Class="Lyra.App.Views.CrashWindow"
+  Title="Lyra"
+  Width="560"
+  SizeToContent="Height"
+  CanResize="False"
+  WindowStartupLocation="CenterOwner"
+  ShowInTaskbar="False"
+>
+  <StackPanel Margin="28,24" Spacing="14">
+    <TextBlock Classes="h2" x:Name="Heading" Text="{l:Tr crash.title}" />
+    <TextBlock x:Name="Intro" Text="{l:Tr crash.intro}" TextWrapping="Wrap" />
+    <Border Classes="well" Padding="14,10">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="label" Text="{l:Tr crash.contains}" />
+        <TextBlock Text="{l:Tr crash.containsList}" TextWrapping="Wrap" Classes="quiet" />
+        <SelectableTextBlock x:Name="FileText" TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0" />
+      </StackPanel>
+    </Border>
+    <CheckBox x:Name="WithData" Content="{l:Tr crash.withData}" />
+    <StackPanel Spacing="4">
+      <TextBlock Classes="label" Text="{l:Tr crash.mailTo}" />
+      <TextBox x:Name="MailBox" PlaceholderText="name@example.ch" />
+    </StackPanel>
+    <TextBlock x:Name="Status" Classes="quiet" TextWrapping="Wrap" IsVisible="False" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="{l:Tr crash.showFile}" Classes="subtle" Click="OnShowFile" />
+      <Button Content="{l:Tr crash.close}" Click="OnClose" />
+      <Button Content="{l:Tr crash.mail}" Classes="primary" Click="OnMail" IsDefault="True" />
+    </StackPanel>
+  </StackPanel>
+</Window>

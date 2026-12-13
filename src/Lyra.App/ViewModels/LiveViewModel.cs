@@ -1,0 +1,209 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Lyra.App.Presentation;
+using Lyra.App.Services;
+using Lyra.Core.Diagnostics;
+using Lyra.Core.Model;
+
+namespace Lyra.App.ViewModels;
+
+public sealed record AnchorButton(int Index, string Name, bool IsCurrent)
+{
+    public string Key => Index < 9 ? (Index + 1).ToString() : "";
+}
+
+/// <summary>The live zone: preview and control of the projector.</summary>
+public sealed partial class LiveViewModel : ObservableObject
+{
+    private readonly AppHost _host;
+
+    public LiveViewModel(AppHost host, ProjectorService projector)
+    {
+        _host = host;
+        Projector = projector;
+        State = host.Presentation;
+        State.PropertyChanged += OnStateChanged;
+        projector.StateChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(IsProjectorOpen));
+            OnPropertyChanged(nameof(ProjectorLabel));
+        };
+        host.SettingsChanged += (_, _) => OnPropertyChanged(nameof(IsDarkMode));
+        Loc.Instance.LanguageChanged += (_, _) => RefreshTexts();
+    }
+
+    public PresentationState State { get; }
+    public ProjectorService Projector { get; }
+    public ObservableCollection<AnchorButton> Anchors { get; } = [];
+
+    public bool IsLive => State.Song is not null;
+    public bool IsProjectorOpen => Projector.IsOpen;
+    public bool IsDarkMode => State.Mode == ColorMode.Dark;
+    public string ProjectorLabel =>
+        Projector.IsOpen
+            ? (Projector.IsWindowed ? Loc.T("live.projector.window") : Loc.T("live.projector.on"))
+            : Loc.T("live.projector.off");
+    public string Title => State.Song is { } s ? $"{s.Number} · {s.Title}" : "";
+    public string SourceLabel => State.Source is { Label.Length: > 0 } src ? src.Label : "";
+    public bool HasSource => SourceLabel.Length > 0;
+    public string NextLabel => State.Next is { } n ? $"{n.Number} {n.Title}" : "";
+    public string PreviousLabel => State.Previous is { } p ? $"{p.Number} {p.Title}" : "";
+    public bool HasNeighbors => State.Next is not null;
+    public string ShownSince =>
+        State.ShownSince is { } t ? Loc.F("live.since", t.ToString("HH:mm")) : "";
+    public string? ImagePath =>
+        State.Theme is { } t ? _host.Store.ImagePath(t.BackgroundImage) : null;
+
+    private void OnStateChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        switch (e.PropertyName)
+        {
+            case nameof(PresentationState.Offset):
+                UpdateCurrentAnchor();
+                return;
+            case nameof(PresentationState.TextOpacity):
+                return;
+        }
+        RefreshTexts();
+        if (
+            e.PropertyName
+            is nameof(PresentationState.Song)
+                or nameof(PresentationState.Layout)
+                or nameof(PresentationState.Theme)
+        )
+        {
+            RebuildAnchors();
+        }
+    }
+
+    private void RefreshTexts()
+    {
+        OnPropertyChanged(nameof(IsLive));
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(SourceLabel));
+        OnPropertyChanged(nameof(HasSource));
+        OnPropertyChanged(nameof(NextLabel));
+        OnPropertyChanged(nameof(PreviousLabel));
+        OnPropertyChanged(nameof(HasNeighbors));
+        OnPropertyChanged(nameof(ShownSince));
+        OnPropertyChanged(nameof(IsDarkMode));
+        OnPropertyChanged(nameof(ImagePath));
+        OnPropertyChanged(nameof(ProjectorLabel));
+    }
+
+    private int _currentAnchor = -2;
+
+    private void RebuildAnchors()
+    {
+        Anchors.Clear();
+        _currentAnchor = State.CurrentAnchorIndex;
+        if (State.Layout is { } layout)
+        {
+            for (var i = 0; i < layout.Anchors.Count; i++)
+            {
+                Anchors.Add(
+                    new AnchorButton(i, layout.Anchors[i].Anchor.Name, i == _currentAnchor)
+                );
+            }
+        }
+    }
+
+    private void UpdateCurrentAnchor()
+    {
+        var current = State.CurrentAnchorIndex;
+        if (current == _currentAnchor)
+        {
+            return;
+        }
+        _currentAnchor = current;
+        for (var i = 0; i < Anchors.Count; i++)
+        {
+            if (Anchors[i].IsCurrent != (i == current))
+            {
+                Anchors[i] = Anchors[i] with { IsCurrent = i == current };
+            }
+        }
+    }
+
+    private bool Splash => _host.Settings.ShowNumberSplash;
+
+    [RelayCommand]
+    private void NextSong()
+    {
+        ActionTrail.Add("Live: next song");
+        State.ShowNeighbor(+1, Splash, _host.Settings.NumberSplashSeconds);
+    }
+
+    [RelayCommand]
+    private void PreviousSong()
+    {
+        ActionTrail.Add("Live: previous song");
+        State.ShowNeighbor(-1, Splash, _host.Settings.NumberSplashSeconds);
+    }
+
+    [RelayCommand]
+    private void LineUp() => State.ScrollLines(-1);
+
+    [RelayCommand]
+    private void LineDown() => State.ScrollLines(+1);
+
+    [RelayCommand]
+    private void PageUp() => State.ScrollPage(-1);
+
+    [RelayCommand]
+    private void PageDown() => State.ScrollPage(+1);
+
+    [RelayCommand]
+    private void Top() => State.ScrollToTop();
+
+    [RelayCommand]
+    private void End() => State.ScrollToEnd();
+
+    [RelayCommand]
+    private void JumpTo(AnchorButton? anchor)
+    {
+        if (anchor is not null)
+        {
+            State.JumpToAnchor(anchor.Index);
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleBlank()
+    {
+        ActionTrail.Add("Live: blank");
+        State.ToggleBlank();
+    }
+
+    [RelayCommand]
+    private void ToggleMode()
+    {
+        var mode = State.Mode == ColorMode.Dark ? ColorMode.Light : ColorMode.Dark;
+        _host.UpdateSettings(s => s with { PresentationMode = mode });
+        ActionTrail.Add("Live: mode " + mode);
+        RefreshTexts();
+    }
+
+    [RelayCommand]
+    private void ToggleProjector()
+    {
+        if (Projector.IsOpen)
+        {
+            Projector.Close();
+        }
+        else
+        {
+            Projector.EnsureOpen();
+        }
+    }
+
+    [RelayCommand]
+    private void Stop()
+    {
+        ActionTrail.Add("Live: stop");
+        Projector.Close();
+        State.Clear();
+    }
+}

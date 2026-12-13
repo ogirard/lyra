@@ -1,0 +1,200 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  x:Class="Lyra.App.Views.SettingsView"
+  x:DataType="vm:SettingsViewModel"
+>
+  <UserControl.Styles>
+    <Style Selector="Grid.row">
+      <Setter Property="Margin" Value="0,6" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock.key">
+      <Setter Property="VerticalAlignment" Value="Center" /><Setter
+        Property="Foreground"
+        Value="{DynamicResource Lyra.TextStrong}"
+      />
+    </Style>
+  </UserControl.Styles>
+  <ScrollViewer>
+    <StackPanel Margin="32,24" Spacing="28" MaxWidth="820" HorizontalAlignment="Left">
+      <TextBlock Classes="h1" Text="{l:Tr settings.title}" />
+
+      <!-- Look -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h3" Text="{l:Tr settings.look}" Margin="0,0,0,6" />
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.language}" />
+          <ComboBox
+            Grid.Column="1"
+            ItemsSource="{Binding LanguageChoices}"
+            SelectedItem="{Binding Language}"
+          />
+        </Grid>
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.appTheme}" />
+          <ComboBox
+            Grid.Column="1"
+            ItemsSource="{Binding AppThemeChoices}"
+            SelectedItem="{Binding AppTheme}"
+          />
+        </Grid>
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.presentationMode}" />
+          <ComboBox
+            Grid.Column="1"
+            ItemsSource="{Binding PresentationModeChoices}"
+            SelectedItem="{Binding PresentationMode}"
+          />
+        </Grid>
+      </StackPanel>
+
+      <!-- Presentation -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h3" Text="{l:Tr settings.presentation}" Margin="0,0,0,6" />
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.screen}" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+            <ComboBox x:Name="ScreenBox" MinWidth="320" />
+            <Button
+              Content="{l:Tr settings.screen.refresh}"
+              Classes="subtle"
+              Click="OnRefreshScreens"
+            />
+          </StackPanel>
+        </Grid>
+        <CheckBox IsChecked="{Binding ReversePageKeys}" Content="{l:Tr settings.reversePageKeys}" />
+        <CheckBox IsChecked="{Binding ShowNumberSplash}" Content="{l:Tr settings.numberSplash}" />
+        <Grid Classes="row" ColumnDefinitions="260,200,60" IsVisible="{Binding ShowNumberSplash}">
+          <TextBlock Classes="key" Text="{l:Tr settings.numberSplashSeconds}" />
+          <Slider
+            Grid.Column="1"
+            Minimum="0.5"
+            Maximum="6"
+            TickFrequency="0.5"
+            IsSnapToTickEnabled="True"
+            Value="{Binding NumberSplashSeconds}"
+          />
+          <TextBlock
+            Grid.Column="2"
+            Text="{Binding NumberSplashSeconds, StringFormat={}{0:0.0} s}"
+            VerticalAlignment="Center"
+            Margin="8,0,0,0"
+          />
+        </Grid>
+      </StackPanel>
+
+      <!-- Data -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h3" Text="{l:Tr settings.data}" Margin="0,0,0,6" />
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.dataFolder}" />
+          <StackPanel Grid.Column="1" Spacing="4">
+            <SelectableTextBlock Text="{Binding DataFolder}" TextWrapping="Wrap" />
+            <TextBlock Classes="quiet" Text="{Binding SongCount}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{l:Tr settings.openFolder}" Click="OnOpenDataFolder" />
+              <Button
+                Content="{l:Tr settings.changeFolder}"
+                Classes="subtle"
+                Click="OnChangeDataFolder"
+              />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+
+      <!-- Backup -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h3" Text="{l:Tr settings.backup}" Margin="0,0,0,2" />
+        <TextBlock
+          Classes="quiet"
+          Text="{l:Tr settings.backup.intro}"
+          TextWrapping="Wrap"
+          Margin="0,0,0,6"
+        />
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.backupFolder}" />
+          <StackPanel Grid.Column="1" Spacing="6">
+            <SelectableTextBlock
+              Text="{Binding BackupFolder}"
+              TextWrapping="Wrap"
+              IsVisible="{Binding HasBackupFolder}"
+            />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{l:Tr settings.chooseBackupFolder}" Click="OnChooseBackupFolder" />
+              <Button
+                Classes="primary"
+                Content="{l:Tr settings.backupNow}"
+                Command="{Binding BackupNowCommand}"
+                IsVisible="{Binding HasBackupFolder}"
+              />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+        <Border Classes="well" Padding="6" Margin="0,8,0,0" IsVisible="{Binding HasBackupFolder}">
+          <Grid RowDefinitions="Auto,Auto">
+            <ListBox
+              ItemsSource="{Binding Backups}"
+              SelectedItem="{Binding SelectedBackup}"
+              MaxHeight="220"
+            >
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:BackupEntry">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel>
+                      <TextBlock
+                        Text="{Binding DisplayName}"
+                        Foreground="{DynamicResource Lyra.TextStrong}"
+                      />
+                      <TextBlock Classes="quiet" Text="{Binding Summary}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="6,8,6,4">
+              <Button Content="{l:Tr settings.restore}" Click="OnRestore" />
+              <Button
+                Content="{l:Tr settings.restoreFile}"
+                Classes="subtle"
+                Click="OnRestoreFile"
+              />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <!-- Updates and help -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h3" Text="{l:Tr settings.updates}" Margin="0,0,0,6" />
+        <CheckBox IsChecked="{Binding CheckForUpdates}" Content="{l:Tr settings.checkUpdates}" />
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.updateSource}" />
+          <StackPanel Grid.Column="1" Spacing="2">
+            <TextBox
+              Text="{Binding UpdateSource}"
+              PlaceholderText="{Binding EffectiveUpdateSource}"
+            />
+          </StackPanel>
+        </Grid>
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.crashMail}" />
+          <TextBox
+            Grid.Column="1"
+            Text="{Binding CrashMailAddress}"
+            PlaceholderText="name@example.ch"
+          />
+        </Grid>
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr settings.version}" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="{Binding Version}" VerticalAlignment="Center" />
+            <Button Content="{l:Tr settings.openLogs}" Classes="subtle" Click="OnOpenLogs" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

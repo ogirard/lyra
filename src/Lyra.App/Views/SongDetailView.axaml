@@ -1,0 +1,102 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:v="using:Lyra.App.Views"
+  x:Class="Lyra.App.Views.SongDetailView"
+  x:DataType="vm:MainViewModel"
+>
+  <Panel>
+    <Grid RowDefinitions="Auto,Auto,*" IsVisible="{Binding HasDetail}">
+      <Grid Margin="28,22,22,0" ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="number" Text="{Binding Detail.Number}" FontSize="15" />
+          <TextBlock Classes="h1" Text="{Binding Detail.Title}" />
+          <TextBlock Classes="quiet" Text="{Binding Detail.ThemeName}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+          <Button Classes="primary" Command="{Binding PresentSelectedCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock
+                Classes="icon"
+                Text="{StaticResource Icon.Play}"
+                FontSize="12"
+              /><TextBlock Text="{l:Tr detail.present}" />
+            </StackPanel>
+          </Button>
+          <Button Command="{Binding EditSelectedCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock
+                Classes="icon"
+                Text="{StaticResource Icon.Edit}"
+                FontSize="12"
+              /><TextBlock Text="{l:Tr detail.edit}" />
+            </StackPanel>
+          </Button>
+          <Button x:Name="MoreButton" Classes="icon" ToolTip.Tip="{l:Tr detail.more}">
+            <TextBlock Text="···" FontWeight="Bold" />
+            <Button.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedRight" />
+            </Button.Flyout>
+          </Button>
+        </StackPanel>
+      </Grid>
+      <ItemsControl
+        Grid.Row="1"
+        Margin="28,14,22,0"
+        ItemsSource="{Binding Detail.Anchors}"
+        IsVisible="{Binding Detail.HasAnchors}"
+      >
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="x:String">
+            <Border
+              Background="{DynamicResource Lyra.SurfaceSunken}"
+              CornerRadius="12"
+              Padding="10,3"
+              Margin="0,0,6,6"
+            >
+              <TextBlock
+                Text="{Binding}"
+                FontSize="12"
+                Foreground="{DynamicResource Lyra.TextNormal}"
+              />
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <ScrollViewer Grid.Row="2" Margin="0,8,0,0">
+        <StackPanel Margin="28,6,28,28" Spacing="16">
+          <v:SongText Document="{Binding Detail.Document}" />
+          <Border Classes="well" Padding="14,10" IsVisible="{Binding Detail.HasRemark}">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{l:Tr detail.remark}" />
+              <TextBlock Text="{Binding Detail.Remark}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+    <StackPanel
+      IsVisible="{Binding HasNoDetail}"
+      VerticalAlignment="Center"
+      HorizontalAlignment="Center"
+      Spacing="10"
+      MaxWidth="360"
+    >
+      <Image Source="avares://Lyra/Assets/lyra-mark.png" Width="56" Height="56" Opacity="0.5" />
+      <TextBlock Classes="h3" Text="{l:Tr detail.empty.title}" HorizontalAlignment="Center" />
+      <TextBlock
+        Classes="quiet"
+        Text="{l:Tr detail.empty.hint}"
+        TextWrapping="Wrap"
+        TextAlignment="Center"
+      />
+    </StackPanel>
+  </Panel>
+</UserControl>

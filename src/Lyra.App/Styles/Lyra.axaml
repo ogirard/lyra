@@ -1,0 +1,229 @@
+<Styles
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+  <Styles.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Lyra/Styles/Tokens.axaml" />
+        <ResourceInclude Source="avares://Lyra/Styles/Icons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <FontFamily x:Key="Lyra.UiFont">fonts:Inter#Inter, $Default</FontFamily>
+      <FontFamily x:Key="Lyra.MonoFont">Cascadia Mono, Consolas, Courier New, monospace</FontFamily>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Base -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceBase}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+    <Setter Property="FontFamily" Value="{StaticResource Lyra.UiFont}" />
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeMd}" />
+  </Style>
+  <Style Selector="TextBlock.icon">
+    <Setter Property="FontFamily" Value="{StaticResource Lyra.IconFont}" />
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXxl}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXl}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
+  <Style Selector="TextBlock.h3">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeLg}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXs}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
+    <Setter Property="LetterSpacing" Value="0.6" />
+  </Style>
+  <Style Selector="TextBlock.quiet">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeSm}" />
+  </Style>
+  <Style Selector="TextBlock.number">
+    <Setter Property="FontFeatures" Value="+tnum" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.WarmBase}" />
+  </Style>
+  <Style Selector="TextBlock.error">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeSm}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+
+  <!-- Panels -->
+  <Style Selector="Border.pane">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Lg}" />
+  </Style>
+  <Style Selector="Border.well">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceSunken}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+  </Style>
+  <Style Selector="Border.divider">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.LineSoft}" />
+  </Style>
+  <Style Selector="Border.kbd">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Sm}" />
+    <Setter Property="Padding" Value="5,0" />
+    <Setter Property="MinWidth" Value="18" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.kbd > TextBlock">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXs}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Buttons -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="Padding" Value="12,7" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeMd}" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentBase}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentBase}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentOn}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentStrong}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentStrong}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentOn}" />
+  </Style>
+  <Style Selector="Button.subtle">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+  <Style Selector="Button.danger">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.DangerSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />
+  </Style>
+  <Style Selector="Button.icon">
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="MinWidth" Value="34" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.chip">
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeSm}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="Button.chip.current">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentBase}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Opacity" Value="0.45" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+
+  <!-- Navigation -->
+  <Style Selector="ToggleButton.nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="12,7" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+  <Style Selector="ToggleButton.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
+  <Style Selector="ToggleButton.nav:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentStrong}" />
+  </Style>
+
+  <!-- Inputs -->
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+    <Setter Property="Padding" Value="10,7" />
+  </Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentBase}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+  </Style>
+  <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+  </Style>
+  <Style Selector="TextBox.search">
+    <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeLg}" />
+    <Setter Property="Padding" Value="40,9,12,9" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Lg}" />
+  </Style>
+  <Style Selector="TextBox.mono">
+    <Setter Property="FontFamily" Value="{StaticResource Lyra.MonoFont}" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="ComboBox">
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="MinWidth" Value="160" />
+  </Style>
+
+  <!-- Lists -->
+  <Style Selector="ListBox">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="ListBoxItem">
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="Margin" Value="4,1" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+  </Style>
+  <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceHover}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected:focus /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+  </Style>
+
+  <!-- Toggle switch and check box tint -->
+  <Style Selector="CheckBox">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+</Styles>

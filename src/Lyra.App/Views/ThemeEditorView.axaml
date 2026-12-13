@@ -1,0 +1,244 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:p="using:Lyra.App.Presentation"
+  xmlns:m="using:Lyra.Core.Model"
+  x:Class="Lyra.App.Views.ThemeEditorView"
+  x:DataType="vm:ThemesViewModel"
+>
+  <UserControl.DataTemplates>
+    <DataTemplate x:DataType="vm:ColorField">
+      <Grid ColumnDefinitions="*,Auto,96" Margin="0,2">
+        <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+        <Border
+          Grid.Column="1"
+          Width="22"
+          Height="22"
+          CornerRadius="11"
+          Background="{Binding Swatch}"
+          BorderBrush="{DynamicResource Lyra.LineStrong}"
+          BorderThickness="1"
+          Margin="8,0"
+        />
+        <TextBox
+          Grid.Column="2"
+          Text="{Binding Hex}"
+          FontFamily="{StaticResource Lyra.MonoFont}"
+          FontSize="13"
+          Padding="6,4"
+        />
+      </Grid>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <ScrollViewer>
+    <StackPanel Margin="24,20,24,24" Spacing="18">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBox Text="{Binding Name}" FontSize="20" FontWeight="SemiBold" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
+          <Border
+            Background="{DynamicResource Lyra.AccentSoft}"
+            CornerRadius="12"
+            Padding="10,4"
+            VerticalAlignment="Center"
+            IsVisible="{Binding IsDefault}"
+          >
+            <TextBlock
+              Text="{l:Tr themes.isDefault}"
+              FontSize="12"
+              Foreground="{DynamicResource Lyra.AccentStrong}"
+            />
+          </Border>
+          <Button
+            Content="{l:Tr themes.makeDefault}"
+            Command="{Binding MakeDefaultCommand}"
+            IsVisible="{Binding !IsDefault}"
+          />
+          <Button
+            Classes="subtle danger"
+            Content="{l:Tr themes.delete}"
+            Command="{Binding DeleteCommand}"
+            IsEnabled="{Binding CanDelete}"
+          />
+        </StackPanel>
+      </Grid>
+
+      <!-- Preview in both modes -->
+      <Grid ColumnDefinitions="*,16,*">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="label" Text="{l:Tr themes.dark}" />
+          <Border
+            CornerRadius="{StaticResource Lyra.Radius.Md}"
+            ClipToBounds="True"
+            BorderBrush="{DynamicResource Lyra.LineSoft}"
+            BorderThickness="1"
+          >
+            <Viewbox Stretch="Uniform">
+              <p:SongCanvas
+                Width="480"
+                Height="270"
+                Song="{Binding PreviewSong}"
+                SongTheme="{Binding PreviewTheme}"
+                Mode="Dark"
+                ImagePath="{Binding PreviewImagePath}"
+              />
+            </Viewbox>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6">
+          <TextBlock Classes="label" Text="{l:Tr themes.light}" />
+          <Border
+            CornerRadius="{StaticResource Lyra.Radius.Md}"
+            ClipToBounds="True"
+            BorderBrush="{DynamicResource Lyra.LineSoft}"
+            BorderThickness="1"
+          >
+            <Viewbox Stretch="Uniform">
+              <p:SongCanvas
+                Width="480"
+                Height="270"
+                Song="{Binding PreviewSong}"
+                SongTheme="{Binding PreviewTheme}"
+                Mode="Light"
+                ImagePath="{Binding PreviewImagePath}"
+              />
+            </Viewbox>
+          </Border>
+        </StackPanel>
+      </Grid>
+
+      <!-- Type -->
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h3" Text="{l:Tr themes.type}" />
+        <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+          <TextBlock Grid.Row="0" Text="{l:Tr themes.font}" VerticalAlignment="Center" />
+          <ComboBox
+            Grid.Row="0"
+            Grid.Column="1"
+            ItemsSource="{Binding Fonts}"
+            SelectedItem="{Binding FontFamily}"
+            HorizontalAlignment="Stretch"
+            Margin="0,3"
+          />
+          <TextBlock Grid.Row="1" Text="{l:Tr themes.fontSize}" VerticalAlignment="Center" />
+          <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,48" Margin="0,3">
+            <Slider
+              Minimum="28"
+              Maximum="120"
+              Value="{Binding FontSize}"
+              TickFrequency="2"
+              IsSnapToTickEnabled="True"
+            />
+            <TextBlock
+              Grid.Column="1"
+              Text="{Binding FontSize, StringFormat={}{0:0}}"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Right"
+            />
+          </Grid>
+          <TextBlock Grid.Row="2" Text="{l:Tr themes.lineHeight}" VerticalAlignment="Center" />
+          <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,48" Margin="0,3">
+            <Slider
+              Minimum="1"
+              Maximum="2"
+              Value="{Binding LineHeight}"
+              TickFrequency="0.05"
+              IsSnapToTickEnabled="True"
+            />
+            <TextBlock
+              Grid.Column="1"
+              Text="{Binding LineHeight, StringFormat={}{0:0.00}}"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Right"
+            />
+          </Grid>
+          <TextBlock Grid.Row="3" Text="{l:Tr themes.asideScale}" VerticalAlignment="Center" />
+          <Grid Grid.Row="3" Grid.Column="1" ColumnDefinitions="*,48" Margin="0,3">
+            <Slider
+              Minimum="0.5"
+              Maximum="1"
+              Value="{Binding AsideScale}"
+              TickFrequency="0.05"
+              IsSnapToTickEnabled="True"
+            />
+            <TextBlock
+              Grid.Column="1"
+              Text="{Binding AsideScale, StringFormat={}{0:P0}}"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Right"
+            />
+          </Grid>
+          <TextBlock Grid.Row="4" Text="{l:Tr themes.refrain}" VerticalAlignment="Center" />
+          <ComboBox
+            Grid.Row="4"
+            Grid.Column="1"
+            x:Name="RefrainBox"
+            ItemsSource="{Binding RefrainStyles}"
+            SelectedItem="{Binding RefrainStyle}"
+            Margin="0,3"
+          />
+          <TextBlock Grid.Row="5" Text="{l:Tr themes.titleMode}" VerticalAlignment="Center" />
+          <ComboBox
+            Grid.Row="5"
+            Grid.Column="1"
+            x:Name="TitleModeBox"
+            ItemsSource="{Binding TitleModes}"
+            SelectedItem="{Binding TitleMode}"
+            Margin="0,3"
+          />
+          <CheckBox
+            Grid.Row="6"
+            Grid.Column="1"
+            IsChecked="{Binding CenterText}"
+            Content="{l:Tr themes.center}"
+          />
+        </Grid>
+      </StackPanel>
+
+      <!-- Colours -->
+      <Grid ColumnDefinitions="*,24,*">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h3" Text="{l:Tr themes.colorsDark}" />
+          <ItemsControl ItemsSource="{Binding DarkColors}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="6">
+          <TextBlock Classes="h3" Text="{l:Tr themes.colorsLight}" />
+          <ItemsControl ItemsSource="{Binding LightColors}" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Background image -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="h3" Text="{l:Tr themes.image}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="{l:Tr themes.chooseImage}" Click="OnChooseImage" />
+          <Button
+            Classes="subtle"
+            Content="{l:Tr themes.removeImage}"
+            Command="{Binding RemoveImageCommand}"
+            IsVisible="{Binding HasImage}"
+          />
+          <TextBlock Classes="quiet" Text="{Binding BackgroundImage}" VerticalAlignment="Center" />
+        </StackPanel>
+        <Grid ColumnDefinitions="140,*,48" IsVisible="{Binding HasImage}">
+          <TextBlock Text="{l:Tr themes.imageOpacity}" VerticalAlignment="Center" />
+          <Slider
+            Grid.Column="1"
+            Minimum="0"
+            Maximum="1"
+            Value="{Binding ImageOpacity}"
+            TickFrequency="0.05"
+            IsSnapToTickEnabled="True"
+          />
+          <TextBlock
+            Grid.Column="2"
+            Text="{Binding ImageOpacity, StringFormat={}{0:P0}}"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Right"
+          />
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

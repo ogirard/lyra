@@ -1,0 +1,104 @@
+<!-- Generated from design/tokens.json by the Lyra.Tools command "tokens". Do not edit. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="Lyra.SurfaceBase.Color">#F7F4EE</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceBase" Color="#F7F4EE" />
+      <Color x:Key="Lyra.SurfaceRaised.Color">#FFFFFF</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceRaised" Color="#FFFFFF" />
+      <Color x:Key="Lyra.SurfaceSunken.Color">#EEE9DF</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceSunken" Color="#EEE9DF" />
+      <Color x:Key="Lyra.SurfaceHover.Color">#EFEAE0</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceHover" Color="#EFEAE0" />
+      <Color x:Key="Lyra.LineSoft.Color">#DDD6C8</Color>
+      <SolidColorBrush x:Key="Lyra.LineSoft" Color="#DDD6C8" />
+      <Color x:Key="Lyra.LineStrong.Color">#C5BCAA</Color>
+      <SolidColorBrush x:Key="Lyra.LineStrong" Color="#C5BCAA" />
+      <Color x:Key="Lyra.TextStrong.Color">#1E2A2E</Color>
+      <SolidColorBrush x:Key="Lyra.TextStrong" Color="#1E2A2E" />
+      <Color x:Key="Lyra.TextNormal.Color">#3D4B50</Color>
+      <SolidColorBrush x:Key="Lyra.TextNormal" Color="#3D4B50" />
+      <Color x:Key="Lyra.TextQuiet.Color">#5E6964</Color>
+      <SolidColorBrush x:Key="Lyra.TextQuiet" Color="#5E6964" />
+      <Color x:Key="Lyra.AccentBase.Color">#1F7A6C</Color>
+      <SolidColorBrush x:Key="Lyra.AccentBase" Color="#1F7A6C" />
+      <Color x:Key="Lyra.AccentStrong.Color">#17645A</Color>
+      <SolidColorBrush x:Key="Lyra.AccentStrong" Color="#17645A" />
+      <Color x:Key="Lyra.AccentSoft.Color">#DCEDE8</Color>
+      <SolidColorBrush x:Key="Lyra.AccentSoft" Color="#DCEDE8" />
+      <Color x:Key="Lyra.AccentOn.Color">#FFFFFF</Color>
+      <SolidColorBrush x:Key="Lyra.AccentOn" Color="#FFFFFF" />
+      <Color x:Key="Lyra.WarmBase.Color">#9A6F33</Color>
+      <SolidColorBrush x:Key="Lyra.WarmBase" Color="#9A6F33" />
+      <Color x:Key="Lyra.WarmSoft.Color">#F3E8D6</Color>
+      <SolidColorBrush x:Key="Lyra.WarmSoft" Color="#F3E8D6" />
+      <Color x:Key="Lyra.DangerBase.Color">#A9483A</Color>
+      <SolidColorBrush x:Key="Lyra.DangerBase" Color="#A9483A" />
+      <Color x:Key="Lyra.DangerSoft.Color">#F6E1DC</Color>
+      <SolidColorBrush x:Key="Lyra.DangerSoft" Color="#F6E1DC" />
+      <Color x:Key="Lyra.LiveBase.Color">#B5402F</Color>
+      <SolidColorBrush x:Key="Lyra.LiveBase" Color="#B5402F" />
+      <Color x:Key="SystemAccentColor">#1F7A6C</Color>
+      <Color x:Key="SystemAccentColorDark1">#1F7A6C</Color>
+      <Color x:Key="SystemAccentColorLight1">#1F7A6C</Color>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="Lyra.SurfaceBase.Color">#12191C</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceBase" Color="#12191C" />
+      <Color x:Key="Lyra.SurfaceRaised.Color">#1A2428</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceRaised" Color="#1A2428" />
+      <Color x:Key="Lyra.SurfaceSunken.Color">#0D1316</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceSunken" Color="#0D1316" />
+      <Color x:Key="Lyra.SurfaceHover.Color">#222F34</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceHover" Color="#222F34" />
+      <Color x:Key="Lyra.LineSoft.Color">#2A373C</Color>
+      <SolidColorBrush x:Key="Lyra.LineSoft" Color="#2A373C" />
+      <Color x:Key="Lyra.LineStrong.Color">#3A4A50</Color>
+      <SolidColorBrush x:Key="Lyra.LineStrong" Color="#3A4A50" />
+      <Color x:Key="Lyra.TextStrong.Color">#ECE7DC</Color>
+      <SolidColorBrush x:Key="Lyra.TextStrong" Color="#ECE7DC" />
+      <Color x:Key="Lyra.TextNormal.Color">#C3C9C6</Color>
+      <SolidColorBrush x:Key="Lyra.TextNormal" Color="#C3C9C6" />
+      <Color x:Key="Lyra.TextQuiet.Color">#8A9794</Color>
+      <SolidColorBrush x:Key="Lyra.TextQuiet" Color="#8A9794" />
+      <Color x:Key="Lyra.AccentBase.Color">#4DB8A4</Color>
+      <SolidColorBrush x:Key="Lyra.AccentBase" Color="#4DB8A4" />
+      <Color x:Key="Lyra.AccentStrong.Color">#6FCBB9</Color>
+      <SolidColorBrush x:Key="Lyra.AccentStrong" Color="#6FCBB9" />
+      <Color x:Key="Lyra.AccentSoft.Color">#1C3A36</Color>
+      <SolidColorBrush x:Key="Lyra.AccentSoft" Color="#1C3A36" />
+      <Color x:Key="Lyra.AccentOn.Color">#0D1A18</Color>
+      <SolidColorBrush x:Key="Lyra.AccentOn" Color="#0D1A18" />
+      <Color x:Key="Lyra.WarmBase.Color">#D6A965</Color>
+      <SolidColorBrush x:Key="Lyra.WarmBase" Color="#D6A965" />
+      <Color x:Key="Lyra.WarmSoft.Color">#3A2F1F</Color>
+      <SolidColorBrush x:Key="Lyra.WarmSoft" Color="#3A2F1F" />
+      <Color x:Key="Lyra.DangerBase.Color">#D9786A</Color>
+      <SolidColorBrush x:Key="Lyra.DangerBase" Color="#D9786A" />
+      <Color x:Key="Lyra.DangerSoft.Color">#3D2320</Color>
+      <SolidColorBrush x:Key="Lyra.DangerSoft" Color="#3D2320" />
+      <Color x:Key="Lyra.LiveBase.Color">#E07A66</Color>
+      <SolidColorBrush x:Key="Lyra.LiveBase" Color="#E07A66" />
+      <Color x:Key="SystemAccentColor">#4DB8A4</Color>
+      <Color x:Key="SystemAccentColorDark1">#4DB8A4</Color>
+      <Color x:Key="SystemAccentColorLight1">#4DB8A4</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+  <CornerRadius x:Key="Lyra.Radius.Sm">4</CornerRadius>
+  <CornerRadius x:Key="Lyra.Radius.Md">6</CornerRadius>
+  <CornerRadius x:Key="Lyra.Radius.Lg">10</CornerRadius>
+  <CornerRadius x:Key="Lyra.Radius.Xl">16</CornerRadius>
+  <x:Double x:Key="Lyra.Space.1">4</x:Double>
+  <x:Double x:Key="Lyra.Space.2">8</x:Double>
+  <x:Double x:Key="Lyra.Space.3">12</x:Double>
+  <x:Double x:Key="Lyra.Space.4">16</x:Double>
+  <x:Double x:Key="Lyra.Space.5">24</x:Double>
+  <x:Double x:Key="Lyra.Space.6">32</x:Double>
+  <x:Double x:Key="Lyra.Space.7">48</x:Double>
+  <x:Double x:Key="Lyra.Font.SizeXs">11</x:Double>
+  <x:Double x:Key="Lyra.Font.SizeSm">12.5</x:Double>
+  <x:Double x:Key="Lyra.Font.SizeMd">14</x:Double>
+  <x:Double x:Key="Lyra.Font.SizeLg">17</x:Double>
+  <x:Double x:Key="Lyra.Font.SizeXl">22</x:Double>
+  <x:Double x:Key="Lyra.Font.SizeXxl">30</x:Double>
+</ResourceDictionary>

@@ -1,0 +1,36 @@
+<ResourceDictionary
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+  <!-- Glyphs of the Windows icon font "Segoe Fluent Icons". -->
+  <FontFamily x:Key="Lyra.IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+  <x:String x:Key="Icon.Search">&#xE721;</x:String>
+  <x:String x:Key="Icon.Add">&#xE710;</x:String>
+  <x:String x:Key="Icon.Edit">&#xE70F;</x:String>
+  <x:String x:Key="Icon.Delete">&#xE74D;</x:String>
+  <x:String x:Key="Icon.Play">&#xE768;</x:String>
+  <x:String x:Key="Icon.Previous">&#xE76B;</x:String>
+  <x:String x:Key="Icon.Next">&#xE76C;</x:String>
+  <x:String x:Key="Icon.Up">&#xE70E;</x:String>
+  <x:String x:Key="Icon.Down">&#xE70D;</x:String>
+  <x:String x:Key="Icon.Top">&#xE898;</x:String>
+  <x:String x:Key="Icon.End">&#xE896;</x:String>
+  <x:String x:Key="Icon.Sun">&#xE706;</x:String>
+  <x:String x:Key="Icon.Moon">&#xE708;</x:String>
+  <x:String x:Key="Icon.Screen">&#xE7F4;</x:String>
+  <x:String x:Key="Icon.List">&#xE8FD;</x:String>
+  <x:String x:Key="Icon.Palette">&#xE790;</x:String>
+  <x:String x:Key="Icon.Settings">&#xE713;</x:String>
+  <x:String x:Key="Icon.Close">&#xE711;</x:String>
+  <x:String x:Key="Icon.Copy">&#xE8C8;</x:String>
+  <x:String x:Key="Icon.Stop">&#xE71A;</x:String>
+  <x:String x:Key="Icon.Blank">&#xE890;</x:String>
+  <x:String x:Key="Icon.Library">&#xE8F1;</x:String>
+  <x:String x:Key="Icon.Folder">&#xE838;</x:String>
+  <x:String x:Key="Icon.History">&#xE81C;</x:String>
+  <x:String x:Key="Icon.Image">&#xEB9F;</x:String>
+  <x:String x:Key="Icon.Star">&#xE734;</x:String>
+  <x:String x:Key="Icon.Save">&#xE74E;</x:String>
+  <x:String x:Key="Icon.Update">&#xE895;</x:String>
+  <x:String x:Key="Icon.Mail">&#xE715;</x:String>
+</ResourceDictionary>

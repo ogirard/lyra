@@ -1,8 +1,11 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Lyra.Core/Lyra.Core.csproj" />
+    <Project Path="src/Lyra.App/Lyra.App.csproj" />
+    <Project Path="src/Lyra.Tools/Lyra.Tools.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Lyra.Core.Tests/Lyra.Core.Tests.csproj" />
+    <Project Path="tests/Lyra.App.Tests/Lyra.App.Tests.csproj" />
   </Folder>
 </Solution>
