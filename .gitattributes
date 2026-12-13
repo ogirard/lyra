@@ -7,3 +7,4 @@
 *.avif binary
 *.ttf binary
 *.otf binary
+deploy/lyra text eol=lf

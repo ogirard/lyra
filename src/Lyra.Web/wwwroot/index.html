@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lyra · Liedtexte für den Gottesdienst</title>
+  <meta name="description" content="Lyra zeigt Liedtexte im Gottesdienst auf dem Beamer. Ruhig, schnell, mit Ankern, Themes und automatischen Updates.">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    (function () {
+      var s = localStorage;
+      var lang = s.getItem('lyra-lang') || ((navigator.language || 'de').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+      var theme = s.getItem('lyra-theme') || 'auto';
+      var d = document.documentElement;
+      d.dataset.lang = lang; d.lang = lang;
+      if (theme !== 'auto') d.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="img/lyra-mark.png" alt="" width="30" height="30">
+      <span>Lyra</span>
+    </a>
+    <nav class="tools">
+      <a href="#features"><span lang="de">Funktionen</span><span lang="en">Features</span></a>
+      <a href="#install"><span lang="de">Installation</span><span lang="en">Install</span></a>
+      <button class="chip" id="lang" type="button" aria-label="Sprache · Language"><span lang="de">EN</span><span lang="en">DE</span></button>
+      <button class="chip" id="theme" type="button" aria-label="Hell oder dunkel · Light or dark">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+        <span id="theme-label"></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow"><span lang="de">Für den Gottesdienst</span><span lang="en">For the church service</span></p>
+        <h1>
+          <span lang="de">Liedtexte ruhig an die Wand.</span>
+          <span lang="en">Song texts on the wall, calmly.</span>
+        </h1>
+        <p class="lead">
+          <span lang="de">Tippe die Liednummer und drücke Enter. Lyra zeigt den Text sofort auf dem Beamer. Mit den Tasten 1 bis 9 springst Du zu Strophe und Refrain. Der Beamer zeigt nur das Lied, nie ein Menü.</span>
+          <span lang="en">Type the song number and press Enter. Lyra shows the text on the projector at once. The keys 1 to 9 jump to verse and refrain. The projector shows only the song, never a menu.</span>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#install"><span lang="de">Lyra installieren</span><span lang="en">Install Lyra</span></a>
+          <span class="version" id="version"></span>
+        </div>
+      </div>
+      <figure class="shot hero-shot">
+        <img data-shot="live" alt="Lyra" width="1440" height="900">
+      </figure>
+    </section>
+
+    <section id="features" class="features">
+      <h2><span lang="de">Was Lyra kann</span><span lang="en">What Lyra does</span></h2>
+      <div class="grid">
+        <article>
+          <h3><span lang="de">Schnell gefunden</span><span lang="en">Found fast</span></h3>
+          <p><span lang="de">Suche nach Nummer, Titel oder einem Wort aus dem Text. Umlaute und Tippfehler bei «ae» und «ä» spielen keine Rolle.</span><span lang="en">Search by number, title or a word of the text. Umlauts and spellings such as “ae” and “ä” do not matter.</span></p>
+        </article>
+        <article>
+          <h3><span lang="de">Anker</span><span lang="en">Anchors</span></h3>
+          <p><span lang="de">Sprungmarken für Strophen und Refrain. Eine Taste genügt, und der Text gleitet ruhig an die richtige Stelle.</span><span lang="en">Jump marks for verses and refrain. One key is enough, and the text moves calmly to the right place.</span></p>
+        </article>
+        <article>
+          <h3><span lang="de">Hell oder dunkel</span><span lang="en">Light or dark</span></h3>
+          <p><span lang="de">Die App folgt Windows. Der Beamer hat seinen eigenen Modus: dunkel für den Abend, hell für den Tag. Ein Klick wechselt.</span><span lang="en">The app follows Windows. The projector has its own mode: dark for the evening, light for the day. One click changes it.</span></p>
+        </article>
+        <article>
+          <h3><span lang="de">Themes</span><span lang="en">Themes</span></h3>
+          <p><span lang="de">Schrift, Grösse, Farben und Hintergrundbild. Jedes Lied kann sein eigenes Theme haben.</span><span lang="en">Font, size, colours and background image. Each song can have its own theme.</span></p>
+        </article>
+        <article>
+          <h3><span lang="de">Listen und Verlauf</span><span lang="en">Lists and history</span></h3>
+          <p><span lang="de">Bereite den Gottesdienst als Liste vor. Was Du heute gezeigt hast, speicherst Du mit einem Klick als Liste.</span><span lang="en">Prepare the service as a list. Save what you showed today as a list with one click.</span></p>
+        </article>
+        <article>
+          <h3><span lang="de">Sicher und aktuell</span><span lang="en">Safe and current</span></h3>
+          <p><span lang="de">Sicherungen als ZIP, zum Beispiel in OneDrive. Lyra prüft beim Start auf Updates und fragt, bevor es etwas ändert.</span><span lang="en">Backups as ZIP files, for example in OneDrive. Lyra checks for updates at start and asks before it changes anything.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <h2><span lang="de">Drei Themes für den Beamer</span><span lang="en">Three themes for the projector</span></h2>
+      <p class="sub"><span lang="de">Nacht, Papier und See. Jedes in hell und dunkel. Die Lieder hier sind gemeinfreie Beispiele.</span><span lang="en">Night, Paper and Lake. Each in light and dark. The songs here are public domain samples.</span></p>
+      <div class="tiles">
+        <figure class="shot"><img data-projector="nacht" alt="Nacht" width="1280" height="720" loading="lazy"><figcaption>Nacht</figcaption></figure>
+        <figure class="shot"><img data-projector="papier" alt="Papier" width="1280" height="720" loading="lazy"><figcaption>Papier</figcaption></figure>
+        <figure class="shot"><img data-projector="see" alt="See" width="1280" height="720" loading="lazy"><figcaption>See</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure class="shot"><img data-shot="editor" alt="Editor" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Der Editor mit Vorschau</span><span lang="en">The editor with preview</span></figcaption></figure>
+        <figure class="shot"><img data-shot="themes" alt="Themes" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Themes für hell und dunkel</span><span lang="en">Themes for light and dark</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <h2><span lang="de">Installation in drei Schritten</span><span lang="en">Install in three steps</span></h2>
+      <ol class="steps">
+        <li>
+          <h3><span lang="de">PowerShell öffnen</span><span lang="en">Open PowerShell</span></h3>
+          <p><span lang="de">Drücke die Windows-Taste, tippe «PowerShell» und drücke Enter. Du brauchst keine Administratorrechte.</span><span lang="en">Press the Windows key, type “PowerShell” and press Enter. You do not need administrator rights.</span></p>
+        </li>
+        <li>
+          <h3><span lang="de">Diesen Befehl einfügen</span><span lang="en">Paste this command</span></h3>
+          <div class="command">
+            <code id="cmd">irm https://lyra.familiegirard.ch/install.ps1 | iex</code>
+            <button type="button" class="chip" id="copy"><span lang="de">Kopieren</span><span lang="en">Copy</span></button>
+          </div>
+          <p class="note"><span lang="de">Lyra kommt nach %LOCALAPPDATA%\Programs\Lyra, mit Verknüpfung im Startmenü und auf dem Desktop.</span><span lang="en">Lyra goes to %LOCALAPPDATA%\Programs\Lyra, with a shortcut in the Start menu and on the desktop.</span></p>
+        </li>
+        <li>
+          <h3><span lang="de">Beamer anschliessen und loslegen</span><span lang="en">Connect the projector and start</span></h3>
+          <p><span lang="de">Lyra findet den zweiten Bildschirm selbst. Beim ersten Start sind zwölf Beispiellieder da.</span><span lang="en">Lyra finds the second screen itself. At the first start, twelve sample songs are there.</span></p>
+        </li>
+      </ol>
+      <div class="aside">
+        <h3><span lang="de">Daten aus dem alten Lyra übernehmen</span><span lang="en">Take over the data of the old Lyra</span></h3>
+        <p><span lang="de">Für die IT: Gib den Ordner mit lyrasongs.xml an. Zuerst nur prüfen, dann importieren.</span><span lang="en">For IT: give the folder with lyrasongs.xml. Check first, then import.</span></p>
+        <pre><code>&amp; "$env:LOCALAPPDATA\Programs\Lyra\Lyra.exe" import-legacy "C:\Lyra\data" --dry-run
+&amp; "$env:LOCALAPPDATA\Programs\Lyra\Lyra.exe" import-legacy "C:\Lyra\data"</code></pre>
+        <p class="note"><a id="download" href="/download/Lyra.exe"><span lang="de">Oder Lyra.exe direkt herunterladen</span><span lang="en">Or download Lyra.exe directly</span></a></p>
+      </div>
+    </section>
+
+    <section class="keys">
+      <h2><span lang="de">Die Tasten im Gottesdienst</span><span lang="en">The keys in the service</span></h2>
+      <dl>
+        <div><dt>123 Enter</dt><dd><span lang="de">Lied zeigen</span><span lang="en">Show a song</span></dd></div>
+        <div><dt>1 – 9</dt><dd><span lang="de">zum Anker springen</span><span lang="en">jump to an anchor</span></dd></div>
+        <div><dt>↑ ↓</dt><dd><span lang="de">eine Zeile</span><span lang="en">one line</span></dd></div>
+        <div><dt>Space</dt><dd><span lang="de">eine Seite</span><span lang="en">one page</span></dd></div>
+        <div><dt>Tab</dt><dd><span lang="de">nächster Anker</span><span lang="en">next anchor</span></dd></div>
+        <div><dt>PgDn PgUp</dt><dd><span lang="de">nächstes, voriges Lied</span><span lang="en">next, previous song</span></dd></div>
+        <div><dt>B</dt><dd><span lang="de">Text ausblenden</span><span lang="en">hide the text</span></dd></div>
+        <div><dt>Esc</dt><dd><span lang="de">Präsentation beenden</span><span lang="en">stop the presentation</span></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <img src="img/lyra-mark.png" alt="" width="20" height="20">
+    <span>Lyra <span id="footer-version"></span></span>
+    <span class="dot">·</span>
+    <span lang="de">Windows 10 und 11</span><span lang="en">Windows 10 and 11</span>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

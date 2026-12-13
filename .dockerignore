@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+.git/
+.github/
+.vs/
+docs/
+tests/
+samples/
+private/
+current-data/
+*.md
+!dist/

@@ -16,6 +16,7 @@ dist/
 private/
 .claude/worktrees/
 .claude/settings.local.json
+.claude/launch.json
 *.local.json
 
 # Real song data never goes in the repo. Samples live in samples/.

@@ -1,0 +1,10 @@
+[Unit]
+Description=Update the Lyra web site every night
+
+[Timer]
+OnCalendar=*-*-* 03:30
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

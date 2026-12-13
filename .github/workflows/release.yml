@@ -1,0 +1,131 @@
+name: Release
+
+# A published GitHub release vX.Y.Z builds Lyra.exe on Windows, adds it to the release, and makes
+# the image ghcr.io/ogirard/lyra-web with the tags vX.Y.Z, X.Y and latest. The tag must equal
+# v$(cat VERSION), and its commit must be on main. A manual run on main makes the tag edge.
+# The Pi pulls the image with "lyra update" (deploy/lyra), at night or by hand.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+env:
+  IMAGE: ghcr.io/ogirard/lyra-web
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Stop when the tag and VERSION differ
+        if: github.event_name == 'release'
+        run: |
+          expected="v$(cat VERSION)"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but VERSION gives $expected."
+            exit 1
+          fi
+
+      - name: Stop when the tag is not on main
+        if: github.event_name == 'release'
+        run: |
+          if ! git merge-base --is-ancestor HEAD origin/main; then
+            echo "::error::The tag $GITHUB_REF_NAME is not on main."
+            exit 1
+          fi
+
+      - name: Stop when a manual run is not on main
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::An edge image comes from main only, not from $GITHUB_REF."
+            exit 1
+          fi
+
+  exe:
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test Lyra.slnx -c Release
+
+      - name: Publish Lyra.exe
+        run: dotnet publish src/Lyra.App -c Release -r win-x64 -o dist
+
+      - name: Show the file
+        shell: pwsh
+        run: |
+          $f = Get-Item dist/Lyra.exe
+          "{0} bytes, SHA-256 {1}" -f $f.Length, (Get-FileHash $f -Algorithm SHA256).Hash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lyra-exe
+          path: dist/Lyra.exe
+          if-no-files-found: error
+
+  publish:
+    needs: exe
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: lyra-exe
+          path: dist
+
+      - name: Choose the image tags
+        id: tags
+        run: |
+          version="$(cat VERSION)"
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = "release" ]; then
+            {
+              echo "list<<EOF"
+              echo "$IMAGE:v$version"
+              echo "$IMAGE:${version%.*}"
+              echo "$IMAGE:latest"
+              echo "EOF"
+            } >>"$GITHUB_OUTPUT"
+          else
+            echo "list=$IMAGE:edge" >>"$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.tags.outputs.list }}
+          build-args: VERSION=${{ steps.tags.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Add Lyra.exe to the GitHub release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" dist/Lyra.exe --clobber

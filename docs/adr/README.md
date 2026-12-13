@@ -19,4 +19,8 @@ Deciders: <names>
 
 | # | Title | Status |
 |---|---|---|
-| | No records yet. The proposals are in `docs/architecture.md`. | |
+| [0001](0001-avalonia-for-the-ui.md) | Avalonia for the UI | accepted |
+| [0002](0002-json-files-as-the-data-store.md) | JSON files as the data store | accepted |
+| [0003](0003-song-markup-version-2.md) | Song markup version 2 | accepted |
+| [0004](0004-backup-zip-with-a-manifest.md) | Backup ZIP with a manifest | accepted |
+| [0005](0005-update-from-our-own-server.md) | Update from our own server | accepted |

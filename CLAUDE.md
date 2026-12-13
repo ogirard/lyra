@@ -35,7 +35,7 @@ The sibling project `X:\home\blockwerk` is the pattern for release, update and w
 
 ## Commands
 
-The solution does not exist yet (milestone M1). After the scaffold, keep this list current:
+Keep this list current:
 
 ```
 dotnet build
@@ -44,7 +44,11 @@ dotnet csharpier check .
 dotnet run --project src/Lyra.App
 dotnet run --project src/Lyra.Tools -- tokens
 dotnet run --project src/Lyra.Tools -- screenshot
+dotnet run --project src/Lyra.Tools -- icon
+dotnet run --project src/Lyra.Tools -- release --dry-run
 ```
+
+The screenshot command needs the folder `C:\Users\Public\Documents\Lyra Demo` to be absent. Tests and screenshots set `LYRA_HOME`, so they never touch the real app home.
 
 ## Code conventions
 

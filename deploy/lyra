@@ -1,0 +1,34 @@
+#!/bin/sh
+# The host command for the Lyra web site on the Pi. Install: see docs/server-setup.md.
+#   lyra update    Pull the newest image and restart when it changed.
+#   lyra status    Show the container and the version.
+#   lyra logs      Follow the log.
+#   lyra restart   Restart the container.
+set -eu
+LYRA_DIR="${LYRA_DIR:-$HOME/lyra}"
+cd "$LYRA_DIR"
+compose() { docker compose -f "$LYRA_DIR/docker-compose.yml" "$@"; }
+
+case "${1:-status}" in
+  update)
+    before="$(docker image inspect --format '{{.Id}}' ghcr.io/ogirard/lyra-web:latest 2>/dev/null || true)"
+    compose pull --quiet
+    after="$(docker image inspect --format '{{.Id}}' ghcr.io/ogirard/lyra-web:latest)"
+    if [ "$before" != "$after" ] || [ -z "$(compose ps --quiet web)" ]; then
+      compose up -d --remove-orphans
+      docker image prune -f >/dev/null
+      echo "Lyra web: updated to $(curl -fsS http://127.0.0.1:8090/api/version || echo '?')."
+    else
+      echo "Lyra web: no new image."
+    fi
+    ;;
+  status)
+    compose ps
+    printf 'Version: '
+    curl -fsS http://127.0.0.1:8090/api/version || echo '?'
+    echo
+    ;;
+  logs) compose logs -f --tail 100 ;;
+  restart) compose restart ;;
+  *) echo "Usage: lyra update|status|logs|restart" >&2; exit 2 ;;
+esac

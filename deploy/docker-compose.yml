@@ -1,0 +1,12 @@
+# Lyra web site on the Raspberry Pi. Caddy forwards lyra.familiegirard.ch to port 8090.
+# Use the command "lyra" (deploy/lyra). See docs/server-setup.md.
+name: lyra
+services:
+  web:
+    image: ghcr.io/ogirard/lyra-web:${LYRA_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8080"
+    environment:
+      TZ: Europe/Zurich
+      LYRA_PUBLIC_URL: https://lyra.familiegirard.ch

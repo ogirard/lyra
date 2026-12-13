@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Lyra.Web</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Lyra.Core\Lyra.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content
+      Include="..\..\release-notes.json"
+      Link="release-notes.json"
+      CopyToOutputDirectory="PreserveNewest"
+      CopyToPublishDirectory="PreserveNewest"
+    />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Lyra.Web.Tests" />
+  </ItemGroup>
+</Project>

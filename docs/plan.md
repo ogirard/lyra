@@ -20,76 +20,76 @@ Related: [vision](vision.md), [architecture](architecture.md), [design](design.m
 - [x] Owner answers the open questions
 - [x] Push to `github.com/ogirard/lyra`
 - [x] Caddy site `lyra.familiegirard.ch` on the Pi, with a placeholder page until the container exists (port 8090)
-- [ ] DNS record for `lyra.familiegirard.ch` (owner)
+- [x] DNS record for `lyra.familiegirard.ch` (owner)
 
 ### M1 Core
 
-- [ ] Scaffold `Lyra.slnx`, projects, `Directory.Build.props`, `global.json`, CSharpier, `ci.yml`
-- [ ] Domain types and JSON storage with atomic write
-- [ ] Markup parser (version 2) with repair of bad input
-- [ ] Data folder, `dataVersion`, migration runner, backup ZIP
-- [ ] Legacy import of the three XML files, with a summary, as the command `Lyra.exe import-legacy <folder>`
-- [ ] Backup ZIP with a manifest, and restore
-- [ ] Search index and ranking
-- [ ] Sample songs (public domain) in German and English
+- [x] Scaffold `Lyra.slnx`, projects, `Directory.Build.props`, `global.json`, CSharpier, `ci.yml`
+- [x] Domain types and JSON storage with atomic write
+- [x] Markup parser (version 2) with repair of bad input
+- [x] Data folder, `dataVersion`, migration runner, backup ZIP
+- [x] Legacy import of the three XML files, with a summary, as the command `Lyra.exe import-legacy <folder>`
+- [x] Backup ZIP with a manifest, and restore
+- [x] Search index and ranking
+- [x] Sample songs (public domain) in German and English
 
 Done when: the tests pass, and the import command converts the real data with zero lost songs, anchors and lists.
 
 ### M2 Design system and app shell
 
-- [ ] `design/tokens.json` and the token generator
-- [ ] Avalonia app with light, dark and auto mode
-- [ ] German and English strings, live language change
-- [ ] Fonts and icon
-- [ ] Main window with the three zones, empty states
-- [ ] Headless screenshot command
+- [x] `design/tokens.json` and the token generator
+- [x] Avalonia app with light, dark and auto mode
+- [x] German and English strings, live language change
+- [x] Fonts and icon
+- [x] Main window with the three zones, empty states
+- [x] Headless screenshot command
 
 Done when: the owner approves the look from screenshots in both modes and both languages.
 
 ### M3 Library
 
-- [ ] Search field, result list, number + Enter
-- [ ] Song preview
-- [ ] Song editor with toolbar, anchors and live preview
-- [ ] New, duplicate, delete (with undo), number change
-- [ ] Lists: make, order, add, remove
-- [ ] Session history, save as list
-- [ ] Theme editor with light and dark colour sets
-- [ ] Settings page
-- [ ] Backup and restore in the UI (backup root folder, list of backups, restore with a safety backup first)
-- [ ] First-start flow (sample songs, hint to the import command)
+- [x] Search field, result list, number + Enter
+- [x] Song preview
+- [x] Song editor with toolbar, anchors and live preview
+- [x] New, duplicate, delete (with undo), number change
+- [x] Lists: make, order, add, remove
+- [x] Session history, save as list
+- [x] Theme editor with light and dark colour sets
+- [x] Settings page
+- [x] Backup and restore in the UI (backup root folder, list of backups, restore with a safety backup first)
+- [x] First-start flow (sample songs, hint to the import command)
 
 Done when: a person can do all data tasks of the old app that section 10 of the legacy analysis lists.
 
 ### M4 Presentation
 
-- [ ] Projector window, screen selection, one-screen fallback
-- [ ] Renderer for the document tree with themes
-- [ ] Animated scroll, anchors, free space after the last line
-- [ ] Live zone: preview, anchor buttons, next and previous song, source list
-- [ ] Key map
-- [ ] Blank screen, presentation mode light or dark
-- [ ] Optional number splash
-- [ ] Renderer as a stack of regions (base, right column, overlay, full screen), so that layers can come later
+- [x] Projector window, screen selection, one-screen fallback
+- [x] Renderer for the document tree with themes
+- [x] Animated scroll, anchors, free space after the last line
+- [x] Live zone: preview, anchor buttons, next and previous song, source list
+- [x] Key map
+- [x] Blank screen, presentation mode light or dark
+- [x] Optional number splash
+- [x] Layout in regions of a reference frame (title band, text area). The right column, the overlay and the full screen come with M8, see [layers.md](layers.md)
 
 Done when: the owner runs a full mock service with the real data on two screens.
 
 ### M5 Reliability
 
-- [ ] Log files
-- [ ] Global crash handlers and run marker
-- [ ] Crash ZIP and the crash dialog with mail
-- [ ] Single-instance rule
-- [ ] Tests for migration failure and for a damaged data file
+- [x] Log files
+- [x] Global crash handlers and run marker
+- [x] Crash ZIP and the crash dialog with mail
+- [x] Single-instance rule
+- [x] Tests for migration failure and for a damaged data file
 
 ### M6 Distribution
 
-- [ ] `Lyra.Web`: `/api/info`, `/download`, `/install.ps1`, `/healthz`
-- [ ] Homepage in the app style, German and English, light and dark, with screenshots
-- [ ] Dockerfile and `docker-compose.yml`
-- [ ] `release.yml` and the release command in `Lyra.Tools`
-- [ ] Update check and update flow in the app
-- [ ] Runbooks: `docs/release.md`, `docs/server-setup.md`
+- [x] `Lyra.Web`: `/api/info`, `/download`, `/install.ps1`, `/healthz`
+- [x] Homepage in the app style, German and English, light and dark, with screenshots
+- [x] Dockerfile and `docker-compose.yml`
+- [x] `release.yml` and the release command in `Lyra.Tools`
+- [x] Update check and update flow in the app
+- [x] Runbooks: `docs/release.md`, `docs/server-setup.md`
 - [ ] Setup on the Pi: `~/lyra/docker-compose.yml` on port 8090, `lyra update`, nightly timer
 
 Done when: an install from the homepage works on a clean PC, and version N updates itself to N + 1 with a data migration.
@@ -102,7 +102,7 @@ Done when: an install from the homepage works on a clean PC, and version N updat
 
 ### M8 Layers (proposal first)
 
-- [ ] Spec and mockups for layers (translation, picture, Bible verse; right column, overlay, full screen)
+- [x] Spec and sketches for layers: [layers.md](layers.md)
 - [ ] Owner decision, then build
 
 ## Decisions of the owner (2026-12-13)

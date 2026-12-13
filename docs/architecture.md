@@ -84,21 +84,25 @@ A later "layers" feature can show a translation in its own region (see section 5
 Default: `%LOCALAPPDATA%\Lyra\data`. The settings can point to another folder (for example a synchronised folder).
 
 ```
-data/
-  lyra.json            { "dataVersion": 1, "createdWith": "0.1.0" }
-  songs.json
-  themes.json
-  lists.json
-  settings.json
-  images/              theme background images
-  backups/             lyra-2026-12-13-0930.zip, one for each day with changes, newest 30 kept
+%LOCALAPPDATA%\Lyra\         the app home (LYRA_HOME overrides it for tests and screenshots)
+  settings.json        the settings, also the path of the data folder
+  source.txt           the update address, written by install.ps1
   logs/                lyra-2026-12-13.log, newest 14 kept
-  crash/               crash reports
+  crash/               crash reports (ZIP)
+  running/             run markers
+  update/              the downloaded new EXE and the helper script
+  data/                the data folder (default)
+    lyra.json          { "dataVersion": 1, "createdWith": "0.1.0", "lastWrittenWith": "0.1.0" }
+    songs.json
+    themes.json        { "defaultThemeId": "…", "themes": [ … ] }
+    lists.json
+    images/            theme background images
+    backups/           automatic daily backups before the first change of a day, newest 30 kept
 ```
 
 Rules:
 
-0. The settings can move the data folder. `settings.json` that holds this path stays in `%LOCALAPPDATA%\Lyra`.
+0. The settings can move the data folder. Settings, logs and crash reports stay in the app home, so that they never go into a synchronised folder.
 1. Each change saves at once. There is no "apply" step. The write is atomic (write a temp file, then replace).
 2. A second instance of the app does not start. It brings the first one to the front.
 3. The app refuses a folder with a higher `dataVersion` and tells the user to update.
@@ -179,9 +183,9 @@ Keys work in the main window while a song is on show. The focus never needs to g
 
 ### 5.1 Regions for later layers
 
-The renderer draws a stack of regions, not one text box: base (the song text), right column, overlay band, full screen.
-Version 1 uses the base region only. The right column and the overlay keep a default place and size in the theme.
-A later "layers" feature (translation, picture, Bible verse) then fills a region without a change to the renderer. See the [plan](plan.md), M8.
+The layout engine (`SongLayoutEngine`) places the song in named regions of a 1080 pixel reference frame: the title band and the text area.
+The canvas scales the frame to the screen. Version 1 has these two regions only.
+A later "layers" feature (translation, picture, Bible verse) adds the right column, the overlay band and the full screen region next to them. See [layers.md](layers.md).
 
 ## 6. Search
 
@@ -199,9 +203,11 @@ Same pattern as Blockwerk (ADR 0025 and 0061 there), reduced to what Lyra needs.
 
 - `VERSION` is the one source. `Directory.Build.props` reads it.
 - `ci.yml`: on push to `main` and on each pull request. Format check, build, test.
-- `release.yml`: on a published GitHub release. It checks that the tag is `v$(cat VERSION)` on `main`, then builds the image `ghcr.io/ogirard/lyra-web` for `linux/arm64` and `linux/amd64`.
-- The Dockerfile publishes `Lyra.exe` in a build stage (`dotnet publish -r win-x64`, self-contained, single file) and copies it into the web image.
+- `release.yml`: on a published GitHub release. It checks that the tag is `v$(cat VERSION)` on `main`.
+- A Windows runner tests and publishes `Lyra.exe` (`dotnet publish -r win-x64`, self-contained, single file, about 50 MB). The Windows SDK embeds the icon, which a Linux build cannot do.
+- A Linux runner puts `Lyra.exe` into `dist/` and builds the image `ghcr.io/ogirard/lyra-web` for `linux/arm64` and `linux/amd64`. No stage needs emulation.
 - The workflow also attaches `Lyra.exe` to the GitHub release.
+- The runbook is [release.md](release.md).
 
 ### 7.2 Web container on the Pi
 
@@ -219,8 +225,9 @@ Setup on the Pi (`rasparis`, arm64):
 
 - Public address `https://lyra.familiegirard.ch`. DNS: CNAME to `fam-girard-fuchur.asuscomm.com`, like Blockwerk.
 - Caddy (`/etc/caddy/Caddyfile`) terminates TLS and sends the site to `localhost:8090`. Until the container runs, Caddy shows a placeholder page.
-- `~/lyra/docker-compose.yml` runs `ghcr.io/ogirard/lyra-web` on port 8090.
-- Host command `lyra update`: `docker compose pull`, then `docker compose up -d`. A systemd timer runs it each night (optional).
+- `~/lyra/docker-compose.yml` runs `ghcr.io/ogirard/lyra-web` on `127.0.0.1:8090`. `LYRA_PUBLIC_URL` gives the address for the install script.
+- Host command `lyra update` (`deploy/lyra`): pull the image, restart when it changed. The timer `lyra-update.timer` runs it each night at 03:30.
+- The runbook is [server-setup.md](server-setup.md).
 
 ### 7.3 First install
 
@@ -247,8 +254,9 @@ The SHA-256 check is an addition to the Blockwerk pattern. Code signing is out o
 
 ## 8. Crash handling
 
-- Global handlers for the UI thread, tasks and the app domain write a crash report to `data/crash/`.
-- A run marker file shows that the last run did not end normally. The next start then offers the report too.
+- Global handlers for the UI thread, tasks and the app domain write a crash report to `%LOCALAPPDATA%\Lyra\crash\`.
+- An error on the UI thread does not stop the app, so that a running presentation stays on the projector. The dialog opens next to it.
+- A fatal error writes the report and a note. The next start shows the dialog for it. A run marker file shows that the last run did not end normally, and the log records it.
 - The report is one ZIP: exception with stack trace, app version, Windows version, screen setup, settings, the last log files, and what the user did last (screen and action names only).
 - Song data is not in the ZIP by default. A check box adds the data files.
 - The dialog shows what the ZIP holds, and offers **Send by mail**, **Show file** and **Close**.
@@ -257,7 +265,7 @@ The SHA-256 check is an addition to the Blockwerk pattern. Code signing is out o
 
 ## 9. Localization and themes
 
-- UI strings: `lang/de.json` and `lang/en.json` as embedded resources, flat keys with dots (`library.search.placeholder`). Code uses keys only. A test fails when a key is missing in one language.
+- UI strings: `src/Lyra.App/Lang/de.json` and `en.json` as embedded resources, flat keys with dots (`search.placeholder`). Code uses keys only. Tests fail when a key is missing in one language, when the code uses an unknown key, or when the placeholders differ.
 - German uses Swiss spelling (no ß) and the Du-form. The language changes without a restart.
 - App theme: light, dark, auto (follows Windows, changes live).
 - `design/tokens.json` is the one source for colours, type and spacing. `Lyra.Tools tokens` writes the Avalonia resources and the CSS variables for the homepage. A test fails when a generated file is old.

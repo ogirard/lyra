@@ -106,4 +106,18 @@ public class StoreTests
         File.WriteAllText(Path.Combine(dir.Path, "songs.json"), "{}");
         Assert.Throws<InvalidDataException>(() => LyraStore.Open(dir.Path, "1.0.0"));
     }
+
+    [Fact]
+    public void A_damaged_file_gives_a_clear_error_and_changes_nothing()
+    {
+        using var dir = new TempDir();
+        LyraStore.Open(dir.Path, "1.0.0", () => SeedData.Empty);
+        var songs = Path.Combine(dir.Path, "songs.json");
+        File.WriteAllText(songs, "{ \"songs\": [ { broken");
+
+        var ex = Assert.Throws<InvalidDataException>(() => LyraStore.Open(dir.Path, "1.0.0"));
+
+        Assert.Contains("songs.json", ex.Message);
+        Assert.Equal("{ \"songs\": [ { broken", File.ReadAllText(songs));
+    }
 }

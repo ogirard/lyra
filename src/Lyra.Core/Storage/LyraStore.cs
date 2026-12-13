@@ -144,8 +144,24 @@ public sealed class LyraStore
 
     private static LyraStore Load(DataFolder folder, string appVersion, Func<DateTimeOffset> clock)
     {
-        T Read<T>(string path, T fallback) =>
-            File.Exists(path) ? LyraJson.Deserialize<T>(File.ReadAllText(path)) : fallback;
+        T Read<T>(string path, T fallback)
+        {
+            if (!File.Exists(path))
+            {
+                return fallback;
+            }
+            try
+            {
+                return LyraJson.Deserialize<T>(File.ReadAllText(path));
+            }
+            catch (System.Text.Json.JsonException ex)
+            {
+                throw new InvalidDataException(
+                    $"The file {path} is damaged ({ex.Message}). Restore a backup from the folder 'backups'.",
+                    ex
+                );
+            }
+        }
 
         return new LyraStore(
             folder,
