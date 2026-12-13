@@ -29,12 +29,22 @@ public partial class MainWindow : Window
                     !e.KeyModifiers.HasFlag(KeyModifiers.Control)
                     && !e.KeyModifiers.HasFlag(KeyModifiers.Alt)
                     && HandleLiveKey(vm, e.Key, e.KeyModifiers.HasFlag(KeyModifiers.Shift));
+                Body.ColumnDefinitions[0].Width = new GridLength(vm.Host.Settings.LeftColumnWidth);
+                Body.ColumnDefinitions[4].Width = new GridLength(vm.Host.Settings.LiveColumnWidth);
             }
         };
         Opened += (_, _) => FocusSearch();
     }
 
     private MainViewModel? Vm => DataContext as MainViewModel;
+
+    /// <summary>Keeps the widths of the left column and the live zone for the next start.</summary>
+    private void OnSplitterMoved(object? sender, VectorEventArgs e)
+    {
+        var left = Math.Round(Body.ColumnDefinitions[0].ActualWidth);
+        var live = Math.Round(Body.ColumnDefinitions[4].ActualWidth);
+        Vm?.Host.UpdateSettings(s => s with { LeftColumnWidth = left, LiveColumnWidth = live });
+    }
 
     public void FocusSearch()
     {

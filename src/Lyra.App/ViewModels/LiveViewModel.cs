@@ -44,12 +44,7 @@ public sealed partial class LiveViewModel : ObservableObject
         Projector = projector;
         State = host.Presentation;
         State.PropertyChanged += OnStateChanged;
-        projector.StateChanged += (_, _) =>
-        {
-            OnPropertyChanged(nameof(IsProjectorOpen));
-            OnPropertyChanged(nameof(ProjectorLabel));
-            OnPropertyChanged(nameof(IsHere));
-        };
+        projector.StateChanged += (_, _) => RefreshOutput();
         host.SettingsChanged += (_, _) =>
         {
             OnPropertyChanged(nameof(IsDarkMode));
@@ -68,21 +63,28 @@ public sealed partial class LiveViewModel : ObservableObject
     public bool HasAnchors => Anchors.Count > 0;
     public bool HasSlides => Slides.Count > 1;
     public string SlidePosition => $"{State.SlideIndex + 1} / {Slides.Count}";
-    public bool IsProjectorOpen => Projector.IsOpen;
     public bool IsHere => Projector.IsHere;
+
+    /// <summary>The projector window shows the song (on a second screen, or as a window).</summary>
+    public bool IsWindow => Projector.IsOpen && !Projector.IsHere;
+    public bool IsOff => !Projector.IsOpen;
+
+    /// <summary>A song is live and a window shows it: the dot glows red.</summary>
+    public bool IsOnAir => IsLive && Projector.IsOpen;
+
+    /// <summary>A song is live, but no window shows it.</summary>
+    public bool IsLiveHidden => IsLive && !Projector.IsOpen;
+
+    /// <summary>"Beamer" when a second screen is there, "Fenster" when there is one screen only.</summary>
+    public string WindowLabel =>
+        Projector.Screens().Count > 1
+            ? Loc.T("live.output.projector")
+            : Loc.T("live.output.window");
 
     /// <summary>The key of the next song. A setting swaps PageDown and PageUp.</summary>
     public string NextKey => _host.Settings.ReversePageKeys ? "PgUp" : "PgDn";
     public string PreviousKey => _host.Settings.ReversePageKeys ? "PgDn" : "PgUp";
     public bool IsDarkMode => State.Mode == ColorMode.Dark;
-    public string ProjectorLabel =>
-        Projector.IsOpen
-            ? (
-                Projector.IsHere ? Loc.T("live.projector.here")
-                : Projector.IsWindowed ? Loc.T("live.projector.window")
-                : Loc.T("live.projector.on")
-            )
-            : Loc.T("live.projector.off");
     public string Title => State.Song is { } s ? $"{s.Number} · {s.Title}" : "";
     public string SourceLabel => State.Source is { Label.Length: > 0 } src ? src.Label : "";
     public bool HasSource => SourceLabel.Length > 0;
@@ -127,7 +129,17 @@ public sealed partial class LiveViewModel : ObservableObject
         OnPropertyChanged(nameof(HasNeighbors));
         OnPropertyChanged(nameof(ShownSince));
         OnPropertyChanged(nameof(IsDarkMode));
-        OnPropertyChanged(nameof(ProjectorLabel));
+        RefreshOutput();
+    }
+
+    private void RefreshOutput()
+    {
+        OnPropertyChanged(nameof(IsHere));
+        OnPropertyChanged(nameof(IsWindow));
+        OnPropertyChanged(nameof(IsOff));
+        OnPropertyChanged(nameof(IsOnAir));
+        OnPropertyChanged(nameof(IsLiveHidden));
+        OnPropertyChanged(nameof(WindowLabel));
     }
 
     private void RebuildAnchors()
@@ -250,16 +262,29 @@ public sealed partial class LiveViewModel : ObservableObject
         RefreshTexts();
     }
 
+    /// <summary>Shows the song in the projector window. Ends the full screen here first.</summary>
     [RelayCommand]
-    private void ToggleProjector()
+    private void ShowWindow()
     {
-        if (Projector.IsOpen)
+        ActionTrail.Add("Live: projector window");
+        Projector.LeaveHere();
+        Projector.EnsureOpen();
+    }
+
+    /// <summary>Closes each window. The presentation goes on in the live zone.</summary>
+    [RelayCommand]
+    private void ShowNowhere()
+    {
+        ActionTrail.Add("Live: projector off");
+        Projector.Close();
+    }
+
+    [RelayCommand]
+    private void ShowHere()
+    {
+        if (!Projector.IsHere)
         {
-            Projector.Close();
-        }
-        else
-        {
-            Projector.EnsureOpen();
+            ToggleHere();
         }
     }
 

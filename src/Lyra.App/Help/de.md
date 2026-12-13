@@ -6,6 +6,8 @@ Das Fenster hat drei Bereiche:
 - In der Mitte das gewählte Lied, zum Lesen und Bearbeiten.
 - Rechts der Live-Bereich: Er zeigt, was gerade auf dem Beamer ist.
 
+Ziehe die Lücke zwischen zwei Bereichen, um sie breiter oder schmaler zu machen. Lyra merkt sich die Breite.
+
 ## So startest Du
 - Tippe die Liednummer und drücke Enter. Lyra zeigt das Lied sofort.
 - Springe mit den Tasten 1 bis 9 zu Strophe und Refrain.
@@ -45,7 +47,10 @@ Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“.
 # Beamer und Vollbild {#projector}
 Lyra öffnet das Beamer-Fenster auf dem zweiten Bildschirm. In den Einstellungen wählst Du einen anderen Bildschirm.
 
-- „Beamer aus“ schliesst das Beamer-Fenster. Die Präsentation läuft im Live-Bereich weiter.
+Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
+- „Beamer“ (oder „Fenster“ ohne zweiten Bildschirm) zeigt das Lied im Beamer-Fenster.
+- „Aus“ schliesst das Fenster. Die Präsentation läuft im Live-Bereich weiter.
+- Der Punkt neben „Live“ leuchtet rot, solange ein Fenster das Lied zeigt. Ohne Lied ist er ein leerer Kreis.
 - „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Oben links steht leise die Liednummer.
 - Esc verlässt das Vollbild.
 

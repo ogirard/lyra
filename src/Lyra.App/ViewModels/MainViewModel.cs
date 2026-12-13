@@ -97,6 +97,9 @@ public sealed partial class MainViewModel : ObservableObject
     public bool IsThemes => Section == Section.Themes;
     public bool IsSettings => Section == Section.Settings;
     public bool IsHelp => Section == Section.Help;
+
+    /// <summary>Settings and help use the left and the middle column together.</summary>
+    public bool HasLeftColumn => !IsSettings && !IsHelp;
     public bool ShowSongPane => (IsLibrary || IsLists) && Editor is null;
     public bool IsEditing => Editor is not null && (IsLibrary || IsLists);
     public bool HasDetail => Detail is not null;
@@ -153,6 +156,7 @@ public sealed partial class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(IsThemes));
         OnPropertyChanged(nameof(IsSettings));
         OnPropertyChanged(nameof(IsHelp));
+        OnPropertyChanged(nameof(HasLeftColumn));
         OnPropertyChanged(nameof(ShowSongPane));
         OnPropertyChanged(nameof(IsEditing));
     }

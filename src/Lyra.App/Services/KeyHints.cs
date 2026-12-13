@@ -132,7 +132,7 @@ public sealed class KeyHints : INotifyPropertyChanged
             VerticalAlignment = VerticalAlignment.Top,
             Margin = new Thickness(0, -11, -8, 0),
             IsHitTestVisible = false,
-            Opacity = Instance.IsShown ? 1 : 0,
+            Opacity = ShowsOn(control) ? 1 : 0,
             Transitions =
             [
                 new DoubleTransition
@@ -142,12 +142,19 @@ public sealed class KeyHints : INotifyPropertyChanged
                 },
             ],
         };
-        PropertyChangedEventHandler update = (_, _) => caps.Opacity = Instance.IsShown ? 1 : 0;
+        PropertyChangedEventHandler update = (_, _) => caps.Opacity = ShowsOn(control) ? 1 : 0;
         Instance.PropertyChanged += update;
         caps.Tag = update;
         AdornerLayer.SetIsClipEnabled(caps, false);
         AdornerLayer.SetAdorner(control, caps);
     }
+
+    /// <summary>
+    /// An adorner draws even when a parent of its control is hidden. So a cap shows only on a
+    /// control that the user sees and can use.
+    /// </summary>
+    private static bool ShowsOn(Control control) =>
+        Instance.IsShown && control.IsEffectivelyVisible && control.IsEffectivelyEnabled;
 
     private static void Detach(Control control)
     {

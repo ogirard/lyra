@@ -43,4 +43,10 @@ public sealed record AppSettings
 
     /// <summary>Main window placement, "x,y,width,height,maximized".</summary>
     public string WindowPlacement { get; init; } = "";
+
+    /// <summary>The width of the left column (songs, lists, themes), set with the splitter.</summary>
+    public double LeftColumnWidth { get; init; } = 330;
+
+    /// <summary>The width of the live zone, set with the splitter.</summary>
+    public double LiveColumnWidth { get; init; } = 400;
 }

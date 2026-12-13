@@ -71,7 +71,7 @@
     >
       <ListBox.ItemTemplate>
         <DataTemplate x:DataType="vm:SongItem">
-          <Grid ColumnDefinitions="52,*">
+          <Grid ColumnDefinitions="66,*">
             <StackPanel Orientation="Horizontal" Spacing="6">
               <TextBlock Classes="songIcon" FontSize="11" Opacity="0.7" />
               <TextBlock Classes="number" Text="{Binding Number}" />

@@ -26,7 +26,7 @@
     >
       <ListBox.ItemTemplate>
         <DataTemplate x:DataType="vm:SongItem">
-          <Grid ColumnDefinitions="52,*">
+          <Grid ColumnDefinitions="66,*">
             <StackPanel
               Orientation="Horizontal"
               Spacing="6"

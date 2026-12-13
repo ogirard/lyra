@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-13 – Live switch, live dot, movable columns
+
+- The live header has the switch "Vollbild | Beamer | Aus" while a song is live. Without a second screen the middle choice is "Fenster". It replaces the buttons "Vollbild" and "Beamer aus".
+- The live dot is an empty ring without a song ("Wähle ein Lied zum Zeigen"), red while a song is live, and glows with a red "Live" while a window shows the song. The empty preview says "Keine Präsentation".
+- The user drags the gaps between the columns. The settings keep the widths (`leftColumnWidth`, `liveColumnWidth`).
+- Song numbers with four digits no longer cover the title in the song list and in the lists.
+- Alt shows no key caps on hidden or disabled buttons. An adorner drew them also when a parent was hidden.
+
 ## 2026-12-13 – About, shortcuts, built-in themes
 
 - The help topic "keys" is now "Tastenkürzel" / "Keyboard shortcuts". The live zone shows no Alt hint and no "All keys" button. F1 opens the help.

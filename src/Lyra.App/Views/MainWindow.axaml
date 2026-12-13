@@ -242,7 +242,15 @@
       </Border>
 
       <!-- Body: left, middle, live -->
-      <Grid Grid.Row="2" Margin="20,0,20,16" ColumnDefinitions="330,16,*,16,400">
+      <!-- The splitters move the borders of the middle column. The widths stay in the settings. -->
+      <Grid x:Name="Body" Grid.Row="2" Margin="20,0,20,16">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="330" MinWidth="240" MaxWidth="560" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="*" MinWidth="360" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="400" MinWidth="320" MaxWidth="720" />
+        </Grid.ColumnDefinitions>
         <!-- Left column -->
         <Border Grid.Column="0" Classes="pane" IsVisible="{Binding IsLibrary}">
           <v:LibraryPane />
@@ -270,6 +278,20 @@
         <Border Grid.Column="0" Grid.ColumnSpan="3" Classes="pane" IsVisible="{Binding IsHelp}">
           <v:HelpView DataContext="{Binding Help}" />
         </Border>
+
+        <GridSplitter
+          Grid.Column="1"
+          Classes="column"
+          ResizeDirection="Columns"
+          IsVisible="{Binding HasLeftColumn}"
+          DragCompleted="OnSplitterMoved"
+        />
+        <GridSplitter
+          Grid.Column="3"
+          Classes="column"
+          ResizeDirection="Columns"
+          DragCompleted="OnSplitterMoved"
+        />
 
         <!-- Live -->
         <Border Grid.Column="4" Classes="pane" x:Name="LivePane" Focusable="True">

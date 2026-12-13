@@ -106,6 +106,29 @@
 
   <!-- Panels -->
   <!-- Panes are frosted glass: the background picture shines through a little. -->
+  <!-- The splitter between two columns: the gap itself, a soft line on hover. -->
+  <Style Selector="GridSplitter.column">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}">
+          <Border
+            x:Name="PART_Line"
+            Width="2"
+            CornerRadius="1"
+            Margin="0,24"
+            HorizontalAlignment="Center"
+            Background="{DynamicResource Lyra.LineStrong}"
+            Opacity="0"
+          />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="GridSplitter.column:pointerover /template/ Border#PART_Line">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
   <Style Selector="Border.pane">
     <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceGlass}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
@@ -232,6 +255,57 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+  <!-- A segment of a switch with one choice (the output of the live zone). -->
+  <Style Selector="Button.seg">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
+    <Setter Property="Padding" Value="8,3" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="CornerRadius" Value="5" />
+  </Style>
+  <Style Selector="Button.seg.on">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.seg.on:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+  </Style>
+  <!-- The live dot: a ring when nothing is live, red when live, glowing while a window shows it. -->
+  <Style Selector="Border.liveDot">
+    <Setter Property="Width" Value="10" />
+    <Setter Property="Height" Value="10" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineStrong}" />
+  </Style>
+  <Style Selector="Border.liveDot.live">
+    <Setter Property="Background" Value="{DynamicResource Lyra.LiveBase}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LiveBase}" />
+  </Style>
+  <Style Selector="Border.liveGlow">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="CornerRadius" Value="9" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.LiveBase}" />
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="Border.liveGlow.onAir">
+    <Style.Animations>
+      <Animation Duration="0:0:1.6" IterationCount="Infinite" PlaybackDirection="Alternate">
+        <KeyFrame Cue="0%">
+          <Setter Property="Opacity" Value="0.15" />
+        </KeyFrame>
+        <KeyFrame Cue="100%">
+          <Setter Property="Opacity" Value="0.45" />
+        </KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+  <Style Selector="TextBlock.liveLabel.onAir">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.LiveBase}" />
   </Style>
   <Style Selector="Button.danger">
     <Setter Property="Foreground" Value="{DynamicResource Lyra.DangerBase}" />

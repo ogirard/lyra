@@ -10,56 +10,61 @@
 >
   <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16,14,16,14">
     <!-- Header -->
-    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-      <Border
-        Width="9"
-        Height="9"
-        CornerRadius="5"
-        VerticalAlignment="Center"
-        Margin="2,0,8,0"
-        Background="{DynamicResource Lyra.LineStrong}"
-      >
-        <Border.Styles>
-          <Style Selector="Border.on">
-            <Setter Property="Background" Value="{DynamicResource Lyra.LiveBase}" />
-          </Style>
-        </Border.Styles>
-        <Classes.on>
-          <Binding Path="IsLive" />
-        </Classes.on>
+    <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="30">
+      <Panel Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center">
+        <Border Classes="liveGlow" Classes.onAir="{Binding IsOnAir}" />
+        <Border
+          Classes="liveDot"
+          Classes.live="{Binding IsLive}"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+        />
+      </Panel>
+      <Panel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock
+          Classes="label liveLabel"
+          Classes.onAir="{Binding IsOnAir}"
+          Text="{l:Tr live.title}"
+          IsVisible="{Binding IsLive}"
+        />
+        <TextBlock Classes="quiet" Text="{l:Tr live.choose}" IsVisible="{Binding !IsLive}" />
+      </Panel>
+      <!-- Where the song shows: full screen here, the projector window, or nowhere. -->
+      <Border Grid.Column="2" Classes="well" Padding="2" IsVisible="{Binding IsLive}">
+        <StackPanel Orientation="Horizontal" Spacing="2">
+          <Button
+            Classes="seg"
+            Classes.on="{Binding IsHere}"
+            Command="{Binding ShowHereCommand}"
+            ToolTip.Tip="{l:Tr live.here.tip}"
+            l:KeyHints.Keys="F5"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <TextBlock Classes="icon" Text="{StaticResource Icon.FullScreen}" FontSize="12" />
+              <TextBlock Text="{l:Tr live.here}" />
+            </StackPanel>
+          </Button>
+          <Button
+            Classes="seg"
+            Classes.on="{Binding IsWindow}"
+            Command="{Binding ShowWindowCommand}"
+            ToolTip.Tip="{l:Tr live.output.windowTip}"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <TextBlock Classes="icon" Text="{StaticResource Icon.Screen}" FontSize="12" />
+              <TextBlock Text="{Binding WindowLabel}" />
+            </StackPanel>
+          </Button>
+          <Button
+            Classes="seg"
+            Classes.on="{Binding IsOff}"
+            Command="{Binding ShowNowhereCommand}"
+            ToolTip.Tip="{l:Tr live.output.offTip}"
+          >
+            <TextBlock Text="{l:Tr live.output.off}" />
+          </Button>
+        </StackPanel>
       </Border>
-      <TextBlock
-        Grid.Column="1"
-        Classes="label"
-        Text="{l:Tr live.title}"
-        VerticalAlignment="Center"
-      />
-      <Button
-        Grid.Column="2"
-        Classes="subtle"
-        Padding="8,4"
-        Command="{Binding ToggleHereCommand}"
-        IsEnabled="{Binding IsLive}"
-        ToolTip.Tip="{l:Tr live.here.tip}"
-        l:KeyHints.Keys="F5"
-      >
-        <StackPanel Orientation="Horizontal" Spacing="6">
-          <TextBlock Classes="icon" Text="{StaticResource Icon.FullScreen}" FontSize="13" />
-          <TextBlock Text="{l:Tr live.here}" FontSize="12" />
-        </StackPanel>
-      </Button>
-      <Button
-        Grid.Column="3"
-        Classes="subtle"
-        Padding="8,4"
-        Command="{Binding ToggleProjectorCommand}"
-        ToolTip.Tip="{l:Tr live.projector.toggle}"
-      >
-        <StackPanel Orientation="Horizontal" Spacing="6">
-          <TextBlock Classes="icon" Text="{StaticResource Icon.Screen}" FontSize="13" />
-          <TextBlock Text="{Binding ProjectorLabel}" FontSize="12" />
-        </StackPanel>
-      </Button>
     </Grid>
 
     <!-- Preview -->

@@ -6,6 +6,8 @@ The window has three areas:
 - In the middle, the selected song, to read and to edit.
 - At the right, the live zone: it shows what is on the projector now.
 
+Drag the gap between two areas to make them wider or narrower. Lyra keeps the width.
+
 ## How to start
 - Type the song number and press Enter. Lyra shows the song at once.
 - Jump to verse and refrain with the keys 1 to 9.
@@ -45,7 +47,10 @@ An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or
 # Projector and full screen {#projector}
 Lyra opens the projector window on the second screen. Select another screen in the settings.
 
-- "Projector off" closes the projector window. The presentation continues in the live zone.
+While a song is live, you choose at the top of the live zone where it shows:
+- "Projector" (or "Window" without a second screen) shows the song in the projector window.
+- "Off" closes the window. The presentation continues in the live zone.
+- The dot next to "Live" glows red while a window shows the song. Without a song, it is an empty ring.
 - "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The song number shows quietly at the top left.
 - Esc leaves the full screen.
 

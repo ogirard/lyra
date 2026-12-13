@@ -68,10 +68,12 @@ One window, three zones. No tabs for the main tasks.
 
 - The search field has the focus at start. Number + Enter shows a song. This path needs zero mouse moves.
 - The live zone is always visible while a song is on show. It shows exactly what the projector shows.
+- The live header has a dot and a switch "Vollbild | Beamer (Fenster) | Aus". The switch shows only while a song is live. The dot is an empty ring without a song, red while a song is live, and red with a soft pulse plus a red "Live" while a window shows the song.
+- The user drags the gaps between the three columns. The left column is 240 to 560 px, the live zone 320 to 720 px, the middle at least 360 px. The settings keep both widths.
 - Editor, themes and settings open in the middle zone or as a side sheet. No pile of dialogs.
 - Spacing on a 4 px grid, generous. Corners 6 px. Borders thin. Shadows almost none.
 - Motion: 150 to 250 ms, ease out. Scroll in the presentation is the only larger motion.
-- Each action has a key. The key caps on the buttons show only while the user holds Alt for 0.8 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. ADR 0007. The live zone shows no key hint. The help topic "keys" lists the keyboard shortcuts.
+- Each action has a key. The key caps on the buttons show only while the user holds Alt for 0.8 seconds (as in Blockwerk). They fade in over 120 ms and do not move the layout. A cap shows only on a control that is visible and enabled. ADR 0007. The live zone shows no key hint. The help topic "keys" lists the keyboard shortcuts.
 - F1 opens the help: a wiki-style page with topics at the left and a filter. The button "?" next to the settings opens it too. The list of all keys is the help topic "keys".
 - A switch with two or three fixed options (language, app mode, projector mode) is a segmented switch: all options are visible, the chosen one is filled. The homepage uses the same form.
 - A song has a mark: a note icon and the number on a warm ground. Lists show the note small in front of the number.
