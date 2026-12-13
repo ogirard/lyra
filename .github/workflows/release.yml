@@ -3,7 +3,8 @@ name: Release
 # A published GitHub release vX.Y.Z builds Lyra.exe on Windows, adds it to the release, and makes
 # the image ghcr.io/ogirard/lyra-web with the tags vX.Y.Z, X.Y and latest. The tag must equal
 # v$(cat VERSION), and its commit must be on main. A manual run on main makes the tag edge.
-# The Pi pulls the image with "lyra update" (deploy/lyra), at night or by hand.
+# The last step calls the deploy hook on the Pi, which runs "lyra update" (deploy/lyra).
+# The nightly timer and a manual "lyra update" stay as a fallback.
 
 on:
   release:

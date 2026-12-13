@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## 2026-12-13 – Release text without the manual Pi step
+
+- The release command no longer says "run 'lyra update' on the Pi". The workflow updates the Pi through the deploy hook. Release 0.2.0 was the first release with this path, with no manual step.
+
 ## 2026-12-13 – Key caps on Alt, full screen here, log dialog (0.2.0)
 
 - Key caps show on the visible buttons only while Alt is held for 2 seconds (`KeyHints`, `KeyCaps`). Each key has a border, a "+" separates a combination. The always-visible legend in the live zone is now a line and a flyout with all keys. ADR 0007.

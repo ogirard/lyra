@@ -65,7 +65,7 @@ public static class ReleaseCommand
         if (code == 0)
         {
             Console.WriteLine(
-                "The workflow Release builds Lyra.exe and the image now. Then run 'lyra update' on the Pi."
+                "The workflow Release builds Lyra.exe and the image now, and then updates the Pi. Follow it with 'gh run watch'."
             );
         }
         return code;
