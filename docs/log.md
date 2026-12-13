@@ -2,6 +2,11 @@
 
 Newest entry first.
 
+## 2026-12-14 – Release 0.6.0
+
+- `VERSION` is 0.6.0. The release notes name slides and pictures, tag proposals, the live switch, movable columns, the theme editor and the update check.
+- The data format stays at version 1. The theme background moved into each mode without a migration, because there are no users yet (decision of the owner).
+
 ## 2026-12-13 – Theme edit mode, colour picker, picture per mode, window controls
 
 - The colour circles show their colour also in the view mode, at full strength and without a click. The colour is the content of the swatch button, so the disabled style does not hide it. The screenshots include `themes-view-*`.

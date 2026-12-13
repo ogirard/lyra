@@ -1,4 +1,8 @@
 {
+  "0.6.0": {
+    "de": "Lieder können Seiten und Bilder haben. Der Editor schlägt die Zeichen nach «<» vor. Im Live-Bereich wählst Du «Vollbild | Beamer | Aus», und ein roter Punkt zeigt, dass ein Fenster das Lied zeigt. Die Spalten lassen sich breiter und schmaler ziehen. Themes haben einen Bearbeiten-Modus, einen Farbwähler und ein Hintergrundbild pro Modus. «Nacht», «Papier» und «See» sind immer da. «Über Lyra» zeigt die Version und sucht auf Knopfdruck nach Updates.",
+    "en": "Songs can have slides and pictures. The editor proposes the marks after “<”. In the live zone you choose “Full screen | Projector | Off”, and a red dot shows that a window shows the song. You can drag the columns wider and narrower. Themes have an edit mode, a colour picker and a background picture for each mode. “Nacht”, “Papier” and “See” are always there. “About Lyra” shows the version and checks for updates with a button."
+  },
   "0.5.0": {
     "de": "Neue Hilfe: F1 oder das Fragezeichen oben öffnet sie, mit allen Tasten und einer Suche. Lyra ist jetzt Open Source (MIT), mit Links zum Quellcode auf GitHub.",
     "en": "New help: F1 or the question mark at the top opens it, with all keys and a search. Lyra is now open source (MIT), with links to the source code on GitHub."
