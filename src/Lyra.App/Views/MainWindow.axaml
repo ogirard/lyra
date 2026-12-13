@@ -23,7 +23,8 @@
     <Border Background="{DynamicResource Lyra.Backdrop}" />
     <Border Background="{DynamicResource Lyra.SurfaceVeil}" />
     <Grid RowDefinitions="Auto,Auto,*,Auto">
-      <!-- Title bar: the app draws it. An empty place drags the window, a double click maximizes. -->
+      <!-- Title bar: the app draws it. An empty place drags the window, a double click maximizes.
+           The role "User" gives the search and the navigation their own clicks. -->
       <Grid
         Grid.Row="0"
         ColumnDefinitions="Auto,*,Auto,Auto"
@@ -48,6 +49,7 @@
           MaxWidth="640"
           HorizontalAlignment="Stretch"
           VerticalAlignment="Center"
+          chrome:WindowDecorationProperties.ElementRole="User"
         >
           <TextBox
             x:Name="SearchBox"
@@ -80,7 +82,13 @@
             </Button>
           </StackPanel>
         </Panel>
-        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+        <StackPanel
+          Grid.Column="2"
+          Orientation="Horizontal"
+          Spacing="2"
+          VerticalAlignment="Center"
+          chrome:WindowDecorationProperties.ElementRole="User"
+        >
           <ToggleButton
             Classes="nav"
             IsChecked="{Binding IsLibrary, Mode=OneWay}"

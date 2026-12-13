@@ -35,6 +35,7 @@ public partial class SongEditorView : UserControl
             }
         };
         TextEditor.TextArea.DoubleTapped += OnDoubleTapped;
+        TextEditor.TextArea.TextEntered += (_, _) => ShowCompletion();
         TextEditor.TextArea.Caret.PositionChanged += (_, _) => ShowCaretSlide();
         ActualThemeVariantChanged += (_, _) => ApplyTheme();
         DataContextChanged += (_, _) =>
@@ -62,7 +63,12 @@ public partial class SongEditorView : UserControl
             {
                 return;
             }
-            if (e.Key == Key.S && e.KeyModifiers.HasFlag(KeyModifiers.Control))
+            if (e.Key == Key.Space && e.KeyModifiers.HasFlag(KeyModifiers.Control))
+            {
+                ShowCompletion(always: true);
+                e.Handled = true;
+            }
+            else if (e.Key == Key.S && e.KeyModifiers.HasFlag(KeyModifiers.Control))
             {
                 vm.SaveCommand.Execute(null);
                 e.Handled = true;
@@ -176,9 +182,38 @@ public partial class SongEditorView : UserControl
         Preview.Slide = Math.Max(0, before - leading);
     }
 
+    // After "<" the editor proposes the tags. In an image tag it proposes align and width values.
+    // Ctrl+Space proposes the tags at any place.
+    private void ShowCompletion(bool always = false)
+    {
+        var text = TextEditor.Text ?? "";
+        var caret = TextEditor.CaretOffset;
+        var (start, items) = MarkupCompletion.At(text, caret);
+        if (items.Count == 0 && always)
+        {
+            (start, items) = MarkupCompletion.At(text[..caret] + "<", caret + 1);
+            start = caret;
+        }
+        if (items.Count == 0)
+        {
+            return;
+        }
+        var window = new AvaloniaEdit.CodeCompletion.CompletionWindow(TextEditor.TextArea)
+        {
+            StartOffset = start,
+        };
+        foreach (var item in items)
+        {
+            window.CompletionList.CompletionData.Add(new CompletionData(item, () => PickImage()));
+        }
+        window.Show();
+    }
+
     private void OnSlide(object? sender, RoutedEventArgs e) => Insert("<slide />\n");
 
-    private async void OnImage(object? sender, RoutedEventArgs e)
+    private void OnImage(object? sender, RoutedEventArgs e) => PickImage();
+
+    private async void PickImage()
     {
         if (TopLevel.GetTopLevel(this) is not { } top || DataContext is not SongEditorViewModel vm)
         {

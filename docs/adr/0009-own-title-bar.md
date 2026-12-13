@@ -17,4 +17,5 @@ The Windows title bar was a separate grey strip above the app. The owner wants o
 
 - The window buttons follow the Lyra tokens in light and dark mode.
 - The resize border stays with Windows.
+- The title bar has the role "TitleBar", so Windows takes its clicks. The search and the navigation have the role "User": they get their own clicks and hover.
 - A test in the headless platform cannot check the drag and the snap layouts. Check them by hand after a change.

@@ -232,5 +232,7 @@
   "editor.tool.image": "Image",
   "editor.tool.imageTip": "Insert a picture. Lyra copies it into the data folder.",
   "image.preview": "Picture",
-  "image.missing": "The picture is not in the data folder."
+  "image.missing": "The picture is not in the data folder.",
+  "editor.align": "Alignment of the picture",
+  "editor.width": "Width: a percent of the text width, or pixels (480px)"
 }

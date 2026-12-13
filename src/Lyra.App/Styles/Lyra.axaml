@@ -175,6 +175,20 @@
     <Setter Property="Background" Value="{DynamicResource Lyra.DangerBase}" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentOn}" />
   </Style>
+  <!-- Previous and next song: tall buttons at both sides of the controls of the song on show. -->
+  <Style Selector="Button.songStep">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Button.overlay.songStep">
+    <Setter Property="Width" Value="52" />
+  </Style>
+  <Style Selector="Button.songStep > TextBlock.icon">
+    <Setter Property="FontSize" Value="18" />
+  </Style>
   <Style Selector="Button.overlay">
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Padding" Value="12,9" />

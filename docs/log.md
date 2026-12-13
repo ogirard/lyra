@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-13 – Live controls, title bar clicks, tag proposals
+
+- The search and the navigation in the title bar take clicks and show hover again. They have the window role "User" (ADR 0009).
+- Live zone and full screen bar: the previous and the next song stand at both sides. The group in the middle moves in the song on show: slides, scroll, anchors. The songs use skip icons, the slides arrows and a page icon.
+- A click on an anchor or a slide acted only at the second try during a scroll. The app replaced the buttons to mark the current anchor. It now changes the mark in place. In the full screen bar a button acts on the press.
+- The editor proposes the marks after "<", with a short explanation, and the values after align=" and width=" in a picture line. Ctrl+Space opens the proposals at any place. The rules are in `MarkupCompletion` in `Lyra.Core`.
+- The README shows current screenshots and no link to the site.
+
 ## 2026-12-13 – Slides and pictures
 
 - A song can have more slides: `<slide name="…" />` starts a new slide, which covers the slide before it. → and ← change the slide. The live zone shows a slide row above the anchors, and the full screen bar has arrow buttons. The next song starts on slide 1. ADR 0010, [spec](specs/slides-and-pictures.md).

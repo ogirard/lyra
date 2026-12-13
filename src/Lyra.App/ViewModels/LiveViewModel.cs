@@ -9,13 +9,26 @@ using Lyra.Core.Model;
 
 namespace Lyra.App.ViewModels;
 
-public sealed record AnchorButton(int Index, string Name, bool IsCurrent)
+/// <summary>
+/// A button of the live zone that marks the current place. The app changes <see cref="IsCurrent"/>
+/// in place and never replaces a button while it shows, so that a click always reaches it.
+/// </summary>
+public abstract partial class PlaceButton(int index, string name) : ObservableObject
+{
+    public int Index { get; } = index;
+    public string Name { get; } = name;
+
+    [ObservableProperty]
+    public partial bool IsCurrent { get; set; }
+}
+
+public sealed class AnchorButton(int index, string name) : PlaceButton(index, name)
 {
     public string Key => Index < 9 ? (Index + 1).ToString() : "";
 }
 
 /// <summary>A slide in the slide row. A slide without a name shows its number.</summary>
-public sealed record SlideButton(int Index, string Name, bool IsCurrent)
+public sealed class SlideButton(int index, string name) : PlaceButton(index, name)
 {
     public string Label => Name.Length > 0 ? Name : (Index + 1).ToString();
 }
@@ -117,49 +130,49 @@ public sealed partial class LiveViewModel : ObservableObject
         OnPropertyChanged(nameof(ProjectorLabel));
     }
 
-    private int _currentAnchor = -2;
-
     private void RebuildAnchors()
     {
-        Anchors.Clear();
-        _currentAnchor = State.CurrentAnchorIndex;
-        if (State.Layout is { } layout)
-        {
-            for (var i = 0; i < layout.Anchors.Count; i++)
-            {
-                Anchors.Add(
-                    new AnchorButton(i, layout.Anchors[i].Anchor.Name, i == _currentAnchor)
-                );
-            }
-        }
+        var names = State.Layout?.Anchors.Select(a => a.Anchor.Name).ToList() ?? [];
+        Replace(Anchors, names, (i, name) => new AnchorButton(i, name));
+        MarkCurrent(Anchors, State.CurrentAnchorIndex);
         OnPropertyChanged(nameof(HasAnchors));
     }
 
     private void RebuildSlides()
     {
-        Slides.Clear();
-        for (var i = 0; i < State.SlideNames.Count; i++)
-        {
-            Slides.Add(new SlideButton(i, State.SlideNames[i], i == State.SlideIndex));
-        }
+        Replace(Slides, State.SlideNames, (i, name) => new SlideButton(i, name));
+        MarkCurrent(Slides, State.SlideIndex);
         OnPropertyChanged(nameof(HasSlides));
         OnPropertyChanged(nameof(SlidePosition));
     }
 
-    private void UpdateCurrentAnchor()
+    private void UpdateCurrentAnchor() => MarkCurrent(Anchors, State.CurrentAnchorIndex);
+
+    // Keeps the buttons when the names stay the same.
+    private static void Replace<T>(
+        ObservableCollection<T> buttons,
+        IReadOnlyList<string> names,
+        Func<int, string, T> create
+    )
+        where T : PlaceButton
     {
-        var current = State.CurrentAnchorIndex;
-        if (current == _currentAnchor)
+        if (buttons.Select(b => b.Name).SequenceEqual(names))
         {
             return;
         }
-        _currentAnchor = current;
-        for (var i = 0; i < Anchors.Count; i++)
+        buttons.Clear();
+        for (var i = 0; i < names.Count; i++)
         {
-            if (Anchors[i].IsCurrent != (i == current))
-            {
-                Anchors[i] = Anchors[i] with { IsCurrent = i == current };
-            }
+            buttons.Add(create(i, names[i]));
+        }
+    }
+
+    private static void MarkCurrent<T>(IEnumerable<T> buttons, int current)
+        where T : PlaceButton
+    {
+        foreach (var button in buttons)
+        {
+            button.IsCurrent = button.Index == current;
         }
     }
 

@@ -11,6 +11,9 @@
   <x:String x:Key="Icon.Play">&#xE768;</x:String>
   <x:String x:Key="Icon.Previous">&#xE76B;</x:String>
   <x:String x:Key="Icon.Next">&#xE76C;</x:String>
+  <x:String x:Key="Icon.SongPrevious">&#xE892;</x:String>
+  <x:String x:Key="Icon.SongNext">&#xE893;</x:String>
+  <x:String x:Key="Icon.Slide">&#xE7C3;</x:String>
   <x:String x:Key="Icon.SlidePrevious">&#xE72B;</x:String>
   <x:String x:Key="Icon.SlideNext">&#xE72A;</x:String>
   <x:String x:Key="Icon.Up">&#xE70E;</x:String>

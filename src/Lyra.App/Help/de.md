@@ -66,6 +66,8 @@ Eine Liste hält die Lieder für einen Gottesdienst in ihrer Reihenfolge.
 # Lieder bearbeiten {#edit}
 „Bearbeiten“ öffnet den Editor. Ctrl+N erstellt ein neues Lied. Der Text ist einfacher Text mit wenigen Zeichen für die Form. Die Knöpfe über dem Text setzen diese Zeichen für Dich.
 
+Tippe „<“: Lyra schlägt alle Zeichen vor, mit einer kurzen Erklärung. In einer Bild-Zeile schlägt Lyra nach align=" und width=" die Werte vor. Ctrl+Space öffnet die Vorschläge an jeder Stelle.
+
 ## Refrain
 Markiere die Zeilen und klicke „Refrain“:
 
@@ -88,6 +90,7 @@ Ein Hinweis ist Text, der nicht gesungen wird, zum Beispiel „2×“ oder eine 
 „Live testen“ zeigt den aktuellen Stand auf dem Beamer, ohne zu speichern. Die Bemerkung unten ist nur für Dich. Der Beamer zeigt sie nie.
 
 [keys] Ctrl+N :: Neues Lied
+[keys] Ctrl+Space :: Vorschläge für Zeichen
 [topic] slides :: Seiten und Bilder
 
 # Seiten und Bilder {#slides}

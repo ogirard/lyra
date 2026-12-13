@@ -3,10 +3,19 @@
 Lyra shows song texts on a projector during a church service.
 One volunteer finds a song by number or text and moves through it while the congregation sings.
 
-This repo is a full rebuild of the old WinForms app with .NET 11 and Avalonia.
-State: version 0.1.0, ready for a pilot. Site: https://lyra.familiegirard.ch
+This repo is a full rebuild of the old WinForms app with .NET 11 and Avalonia. Windows 11, one EXE, all data in one local folder.
 
-![Lyra in the live zone](docs/screenshots/live-en-light.png)
+![Lyra: a song on the projector, with its slides and anchors in the live zone](docs/screenshots/live-en-dark.png)
+
+## What Lyra does
+
+- Find a song by number or text. Enter shows the first hit.
+- Show it on the projector. The live zone moves through the song: anchors, scroll, slides, previous and next song.
+- Lists for a service, themes with a light and a dark colour set, and a full screen mode on the screen of the app.
+- Edit a song as text with a few marks: refrain, aside, anchor, slide, picture. The editor proposes the marks after "<".
+- A backup each day, and a restore. An update comes from our own server and never interrupts a presentation.
+
+![Full screen on the screen of the app, with the controls](docs/screenshots/here-en-dark.png)
 
 ## Commands
 

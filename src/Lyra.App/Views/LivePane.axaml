@@ -181,80 +181,114 @@
       Margin="0,4,0,0"
       IsVisible="{Binding IsLive}"
     >
-      <Grid ColumnDefinitions="*,*,*,*">
+      <!-- The previous and the next song stand outside. The group in the middle moves in the song on show. -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
         <Button
-          Grid.Column="0"
-          Classes="icon"
-          HorizontalAlignment="Stretch"
-          Margin="0,0,4,0"
-          Command="{Binding TopCommand}"
-          l:KeyHints.Keys="Home"
-          ToolTip.Tip="{l:Tr live.top}"
+          Classes="songStep"
+          Command="{Binding PreviousSongCommand}"
+          IsEnabled="{Binding HasNeighbors}"
+          l:KeyHints.Keys="{Binding PreviousKey}"
+          ToolTip.Tip="{Binding PreviousLabel}"
         >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.Top}" />
+          <TextBlock Classes="icon" Text="{StaticResource Icon.SongPrevious}" />
         </Button>
-        <Button
-          Grid.Column="1"
-          Classes="icon"
-          HorizontalAlignment="Stretch"
-          Margin="2,0"
-          Command="{Binding PageUpCommand}"
-          l:KeyHints.Keys="Shift+Space"
-          ToolTip.Tip="{l:Tr live.pageUp}"
-        >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.Up}" />
-        </Button>
+        <Border Grid.Column="1" Classes="well" Padding="6">
+          <StackPanel Spacing="6">
+            <Grid ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding HasSlides}">
+              <Button
+                Classes="icon"
+                Command="{Binding PreviousSlideCommand}"
+                l:KeyHints.Keys="Left"
+                ToolTip.Tip="{l:Tr live.previousSlide}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.SlidePrevious}" />
+              </Button>
+              <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal"
+                Spacing="6"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Slide}" FontSize="12" />
+                <TextBlock Text="{Binding SlidePosition}" />
+              </StackPanel>
+              <Button
+                Grid.Column="2"
+                Classes="icon"
+                Command="{Binding NextSlideCommand}"
+                l:KeyHints.Keys="Right"
+                ToolTip.Tip="{l:Tr live.nextSlide}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.SlideNext}" />
+              </Button>
+            </Grid>
+            <UniformGrid Columns="4" ColumnSpacing="4">
+              <Button
+                Classes="icon"
+                HorizontalAlignment="Stretch"
+                Command="{Binding TopCommand}"
+                l:KeyHints.Keys="Home"
+                ToolTip.Tip="{l:Tr live.top}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Top}" />
+              </Button>
+              <Button
+                Classes="icon"
+                HorizontalAlignment="Stretch"
+                Command="{Binding PageUpCommand}"
+                l:KeyHints.Keys="Shift+Space"
+                ToolTip.Tip="{l:Tr live.pageUp}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Up}" />
+              </Button>
+              <Button
+                Classes="icon"
+                HorizontalAlignment="Stretch"
+                Command="{Binding PageDownCommand}"
+                l:KeyHints.Keys="Space"
+                ToolTip.Tip="{l:Tr live.pageDown}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Down}" />
+              </Button>
+              <Button
+                Classes="icon"
+                HorizontalAlignment="Stretch"
+                Command="{Binding EndCommand}"
+                l:KeyHints.Keys="End"
+                ToolTip.Tip="{l:Tr live.end}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.End}" />
+              </Button>
+            </UniformGrid>
+          </StackPanel>
+        </Border>
         <Button
           Grid.Column="2"
-          Classes="icon"
-          HorizontalAlignment="Stretch"
-          Margin="2,0"
-          Command="{Binding PageDownCommand}"
-          l:KeyHints.Keys="Space"
-          ToolTip.Tip="{l:Tr live.pageDown}"
+          Classes="songStep"
+          Command="{Binding NextSongCommand}"
+          IsEnabled="{Binding HasNeighbors}"
+          l:KeyHints.Keys="{Binding NextKey}"
+          ToolTip.Tip="{Binding NextLabel}"
         >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.Down}" />
-        </Button>
-        <Button
-          Grid.Column="3"
-          Classes="icon"
-          HorizontalAlignment="Stretch"
-          Margin="4,0,0,0"
-          Command="{Binding EndCommand}"
-          l:KeyHints.Keys="End"
-          ToolTip.Tip="{l:Tr live.end}"
-        >
-          <TextBlock Classes="icon" Text="{StaticResource Icon.End}" />
+          <TextBlock Classes="icon" Text="{StaticResource Icon.SongNext}" />
         </Button>
       </Grid>
-      <Grid ColumnDefinitions="*,8,*" IsVisible="{Binding HasNeighbors}">
-        <Button
-          HorizontalAlignment="Stretch"
-          HorizontalContentAlignment="Left"
-          Command="{Binding PreviousSongCommand}"
-          l:KeyHints.Keys="{Binding PreviousKey}"
-        >
-          <StackPanel Spacing="1">
-            <TextBlock Classes="label" Text="{l:Tr live.previous}" />
-            <TextBlock
-              Text="{Binding PreviousLabel}"
-              TextTrimming="CharacterEllipsis"
-              FontSize="13"
-            />
-          </StackPanel>
-        </Button>
-        <Button
+      <Grid ColumnDefinitions="*,12,*" IsVisible="{Binding HasNeighbors}">
+        <TextBlock Classes="quiet" FontSize="12" TextTrimming="CharacterEllipsis">
+          <Run Text="{l:Tr live.previous}" FontWeight="SemiBold" />
+          <Run Text="{Binding PreviousLabel}" />
+        </TextBlock>
+        <TextBlock
           Grid.Column="2"
-          HorizontalAlignment="Stretch"
-          HorizontalContentAlignment="Left"
-          Command="{Binding NextSongCommand}"
-          l:KeyHints.Keys="{Binding NextKey}"
+          Classes="quiet"
+          FontSize="12"
+          TextAlignment="Right"
+          TextTrimming="CharacterEllipsis"
         >
-          <StackPanel Spacing="1">
-            <TextBlock Classes="label" Text="{l:Tr live.next}" />
-            <TextBlock Text="{Binding NextLabel}" TextTrimming="CharacterEllipsis" FontSize="13" />
-          </StackPanel>
-        </Button>
+          <Run Text="{Binding NextLabel}" />
+          <Run Text="{l:Tr live.next}" FontWeight="SemiBold" />
+        </TextBlock>
       </Grid>
       <Grid ColumnDefinitions="*,*,*">
         <Button

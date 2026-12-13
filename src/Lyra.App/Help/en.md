@@ -66,6 +66,8 @@ A list holds the songs for one service, in their order.
 # Edit songs {#edit}
 "Edit" opens the editor. Ctrl+N makes a new song. The text is plain text with a few marks for the form. The buttons above the text set these marks for you.
 
+Type "<": Lyra proposes all marks, with a short explanation. In a picture line, Lyra proposes the values after align=" and width=". Ctrl+Space opens the proposals at any place.
+
 ## Refrain
 Select the lines and click "Refrain":
 
@@ -88,6 +90,7 @@ An aside is text that is not sung, for example "2×" or a translation. The proje
 "Try live" shows the current text on the projector without saving it. The remark at the bottom is only for you. The projector never shows it.
 
 [keys] Ctrl+N :: New song
+[keys] Ctrl+Space :: Proposals for marks
 [topic] slides :: Slides and pictures
 
 # Slides and pictures {#slides}

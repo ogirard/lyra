@@ -232,5 +232,7 @@
   "editor.tool.image": "Bild",
   "editor.tool.imageTip": "Ein Bild einfügen. Lyra kopiert es in den Datenordner.",
   "image.preview": "Bild",
-  "image.missing": "Das Bild fehlt im Datenordner."
+  "image.missing": "Das Bild fehlt im Datenordner.",
+  "editor.align": "Ausrichtung des Bilds",
+  "editor.width": "Breite: Prozent der Textbreite oder Pixel (480px)"
 }

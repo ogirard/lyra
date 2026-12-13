@@ -167,7 +167,8 @@ Rules for compatibility:
 - The mouse wheel over the preview scrolls the presentation by two steps for each notch.
 - The renderer is one custom control. It draws the document tree with the theme, in the light or the dark colour set.
 - The text is continuous. Scroll moves are animated (about 250 ms) so that the congregation can follow.
-- The control panel in the main window shows a live preview of the projector picture, the anchors as buttons, the next and previous song, and the source list.
+- The control panel in the main window shows a live preview of the projector picture, the slides and anchors as buttons, and the source list.
+- The live zone and the full screen bar use one order: the previous song at the left, a group for the song on show (slides, scroll, anchors), the next song at the right. The buttons of slides and anchors stay in place while they show, so a click always reaches them. In the full screen bar a button acts on the press.
 - Presentation mode (light or dark) is a setting of its own. One click in the control panel changes it during a service.
 
 Keys work in the main window while a song is on show. The focus never needs to go to the projector window.
