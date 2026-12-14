@@ -23,6 +23,15 @@
     <EmbeddedResource Include="Lang\*.json" LogicalName="Lyra.Lang.%(Filename).json" />
     <EmbeddedResource Include="Help\*.md" LogicalName="Lyra.Help.%(Filename).md" />
     <EmbeddedResource Include="..\..\samples\songs.json" LogicalName="Lyra.Samples.songs.json" />
+    <EmbeddedResource Include="Remote\remote.html" LogicalName="Lyra.Remote.remote.html" />
+    <EmbeddedResource
+      Include="..\Lyra.Web\wwwroot\css\tokens.css"
+      LogicalName="Lyra.Remote.tokens.css"
+    />
+    <EmbeddedResource
+      Include="..\Lyra.Web\wwwroot\img\apple-touch-icon.png"
+      LogicalName="Lyra.Remote.icon.png"
+    />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" />
@@ -32,6 +41,11 @@
     <PackageReference Include="Avalonia.Controls.ColorPicker" />
     <PackageReference Include="Avalonia.AvaloniaEdit" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="QRCoder" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The web server of the phone remote (Kestrel). -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Lyra.Core\Lyra.Core.csproj" />

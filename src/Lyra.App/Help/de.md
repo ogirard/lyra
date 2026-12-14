@@ -63,6 +63,17 @@ Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
 [keys] F5 :: Vollbild auf diesem Bildschirm
 [keys] Esc :: Vollbild verlassen
 
+# Handy-Fernbedienung {#remote}
+Mit der Handy-Fernbedienung steuerst Du die Präsentation vom Handy aus. Das Handy zeigt die gleichen Knöpfe wie der Live-Bereich: Vorschau, Seiten, Anker, Scrollen, voriges und nächstes Lied, Theme, Leer, Hell oder Dunkel und Beenden. Du installierst keine App.
+
+- Schalte die Fernbedienung in den Einstellungen ein, oder klicke auf das Handy oben rechts im Live-Bereich.
+- Beim ersten Start fragt Windows, ob Lyra im Netzwerk erreichbar sein darf. Erlaube es nur für private Netzwerke.
+- Scanne den QR-Code mit der Kamera des Handys. Das Handy muss im gleichen Netzwerk sein wie der PC.
+- Der Code enthält einen geheimen Schlüssel. Ohne Schlüssel lehnt Lyra jedes Handy ab.
+- „Neuer Schlüssel“ sperrt alle Handys. Jedes Handy muss dann den neuen Code scannen.
+- Die Fernbedienung läuft nur, solange Lyra auf dem PC läuft. Mehrere Handys gehen gleichzeitig.
+- Manche Gäste-WLANs trennen die Geräte voneinander. Dann findet das Handy den PC nicht. Verwende ein anderes WLAN.
+
 # Listen {#lists}
 Oben stehen alle Listen. Das Symbol zeigt die Art der Liste. Das Feld darüber filtert die Listen nach ihrem Namen.
 

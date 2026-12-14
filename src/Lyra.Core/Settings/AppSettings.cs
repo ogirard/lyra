@@ -52,4 +52,15 @@ public sealed record AppSettings
 
     /// <summary>The width of the live zone, set with the splitter.</summary>
     public double LiveColumnWidth { get; init; } = 400;
+
+    /// <summary>The phone remote: a web page in the local network that controls the live zone.</summary>
+    public bool RemoteOn { get; init; }
+
+    /// <summary>The TCP port of the phone remote.</summary>
+    public int RemotePort { get; init; } = DefaultRemotePort;
+
+    /// <summary>The secret key of the phone remote. Empty: Lyra makes one when the remote starts.</summary>
+    public string RemoteKey { get; init; } = "";
+
+    public const int DefaultRemotePort = 5170;
 }

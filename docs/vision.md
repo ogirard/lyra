@@ -40,6 +40,7 @@ Lyra started more than 25 years ago as a hobby project of the owner. One church 
 | History | The songs shown in this session |
 | Presentation | The window on the projector |
 | Live zone | The part of the main window that controls the presentation |
+| Phone remote | A web page on a phone in the same network that controls the presentation like the live zone |
 | Presentation mode | Light or dark, for the presentation only |
 | App mode | Light, dark or auto, for the main window only |
 | Data folder | The folder with all user data |

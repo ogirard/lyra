@@ -422,6 +422,9 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.TextStrong}" />
   </Style>
+  <Style Selector="Button.remote.connected TextBlock.icon">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentBase}" />
+  </Style>
   <Style Selector="Button.icon">
     <Setter Property="Padding" Value="8" />
     <Setter Property="MinWidth" Value="34" />

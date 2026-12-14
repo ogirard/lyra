@@ -3,6 +3,7 @@
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:l="using:Lyra.App.Services"
   xmlns:vm="using:Lyra.App.ViewModels"
+  xmlns:v="using:Lyra.App.Views"
   x:Class="Lyra.App.Views.SettingsView"
   x:DataType="vm:SettingsViewModel"
 >
@@ -89,6 +90,27 @@
             Margin="8,0,0,0"
           />
         </Grid>
+      </StackPanel>
+
+      <!-- Phone remote -->
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h3" Text="{l:Tr remote.heading}" Margin="0,0,0,6" />
+        <CheckBox IsChecked="{Binding Remote.IsOn}" Content="{l:Tr remote.on}" />
+        <Grid Classes="row" ColumnDefinitions="260,*">
+          <TextBlock Classes="key" Text="{l:Tr remote.port}" />
+          <NumericUpDown
+            Grid.Column="1"
+            Value="{Binding Remote.Port}"
+            Minimum="1024"
+            Maximum="65535"
+            Increment="1"
+            FormatString="0"
+            Width="160"
+            HorizontalAlignment="Left"
+          />
+        </Grid>
+        <TextBlock Classes="quiet" Text="{l:Tr remote.firewall}" TextWrapping="Wrap" />
+        <v:RemotePanel DataContext="{Binding Remote}" Margin="0,8,0,0" IsVisible="{Binding IsOn}" />
       </StackPanel>
 
       <!-- Data -->

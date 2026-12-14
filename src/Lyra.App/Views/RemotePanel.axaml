@@ -1,0 +1,59 @@
+<UserControl
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:l="using:Lyra.App.Services"
+  xmlns:r="using:Lyra.App.Remote"
+  xmlns:c="using:Lyra.App.Controls"
+  x:Class="Lyra.App.Views.RemotePanel"
+  x:DataType="r:RemoteService"
+>
+  <!-- The phone remote: the QR code with the address and the key, or why it does not run.
+       The live zone shows it in a flyout, the settings show it below the switch. -->
+  <StackPanel Spacing="10" MaxWidth="300">
+    <TextBlock Classes="quiet" Text="{l:Tr remote.intro}" TextWrapping="Wrap" />
+    <StackPanel Spacing="8" IsVisible="{Binding !IsOn}">
+      <TextBlock Text="{l:Tr remote.off}" TextWrapping="Wrap" />
+      <Button Classes="primary" Command="{Binding TurnOnCommand}" Content="{l:Tr remote.on}" />
+    </StackPanel>
+    <TextBlock
+      Classes="error"
+      Text="{Binding Error}"
+      TextWrapping="Wrap"
+      IsVisible="{Binding HasError}"
+    />
+    <StackPanel Spacing="8" IsVisible="{Binding IsRunning}">
+      <Border
+        Background="{DynamicResource Lyra.QrPaper}"
+        CornerRadius="{StaticResource Lyra.Radius.Md}"
+        Padding="6"
+        HorizontalAlignment="Left"
+      >
+        <c:QrCode
+          x:Name="Code"
+          Text="{Binding Url}"
+          Width="196"
+          Height="196"
+          Foreground="{DynamicResource Lyra.QrInk}"
+          Background="{DynamicResource Lyra.QrPaper}"
+        />
+      </Border>
+      <TextBlock Text="{l:Tr remote.scan}" TextWrapping="Wrap" />
+      <SelectableTextBlock Classes="quiet" Text="{Binding Address}" />
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <TextBlock
+          Classes="icon"
+          Text="{StaticResource Icon.Phone}"
+          FontSize="12"
+          VerticalAlignment="Center"
+        />
+        <TextBlock Text="{Binding PhonesText}" VerticalAlignment="Center" />
+      </StackPanel>
+      <Button
+        Classes="subtle"
+        Command="{Binding NewKeyCommand}"
+        Content="{l:Tr remote.newKey}"
+        ToolTip.Tip="{l:Tr remote.newKey.tip}"
+      />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

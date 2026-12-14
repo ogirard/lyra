@@ -63,6 +63,17 @@ While a song is live, you choose at the top of the live zone where it shows:
 [keys] F5 :: Full screen on this screen
 [keys] Esc :: Leave full screen
 
+# Phone remote {#remote}
+With the phone remote, you control the presentation from a phone. The phone shows the same buttons as the live zone: preview, slides, anchors, scroll, previous and next song, theme, blank, light or dark, and stop. You do not install an app.
+
+- Switch on the remote in the settings, or click the phone at the top right of the live zone.
+- At the first start, Windows asks if Lyra can be reached in the network. Allow it for private networks only.
+- Scan the QR code with the camera of the phone. The phone must be in the same network as the PC.
+- The code holds a secret key. Without the key, Lyra refuses each phone.
+- "New key" locks out all phones. Each phone must then scan the new code.
+- The remote runs only while Lyra runs on the PC. More than one phone can connect at the same time.
+- Some guest Wi-Fi networks keep the devices apart. Then the phone cannot find the PC. Use another Wi-Fi network.
+
 # Lists {#lists}
 All lists are at the top. The icon shows the kind of the list. The field above them filters the lists by their name.
 

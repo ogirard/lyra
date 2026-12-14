@@ -44,6 +44,10 @@
       <SolidColorBrush x:Key="Lyra.DangerSoft" Color="#F6E1DC" />
       <Color x:Key="Lyra.LiveBase.Color">#B5402F</Color>
       <SolidColorBrush x:Key="Lyra.LiveBase" Color="#B5402F" />
+      <Color x:Key="Lyra.QrInk.Color">#000000</Color>
+      <SolidColorBrush x:Key="Lyra.QrInk" Color="#000000" />
+      <Color x:Key="Lyra.QrPaper.Color">#FFFFFF</Color>
+      <SolidColorBrush x:Key="Lyra.QrPaper" Color="#FFFFFF" />
       <Color x:Key="SystemAccentColor">#1F7A6C</Color>
       <Color x:Key="SystemAccentColorDark1">#1F7A6C</Color>
       <Color x:Key="SystemAccentColorLight1">#1F7A6C</Color>
@@ -91,6 +95,10 @@
       <SolidColorBrush x:Key="Lyra.DangerSoft" Color="#3D2320" />
       <Color x:Key="Lyra.LiveBase.Color">#E07A66</Color>
       <SolidColorBrush x:Key="Lyra.LiveBase" Color="#E07A66" />
+      <Color x:Key="Lyra.QrInk.Color">#000000</Color>
+      <SolidColorBrush x:Key="Lyra.QrInk" Color="#000000" />
+      <Color x:Key="Lyra.QrPaper.Color">#FFFFFF</Color>
+      <SolidColorBrush x:Key="Lyra.QrPaper" Color="#FFFFFF" />
       <Color x:Key="SystemAccentColor">#4DB8A4</Color>
       <Color x:Key="SystemAccentColorDark1">#4DB8A4</Color>
       <Color x:Key="SystemAccentColorLight1">#4DB8A4</Color>

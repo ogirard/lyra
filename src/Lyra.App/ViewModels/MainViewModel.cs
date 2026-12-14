@@ -3,6 +3,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Lyra.App.Presentation;
+using Lyra.App.Remote;
 using Lyra.App.Services;
 using Lyra.Core.Diagnostics;
 using Lyra.Core.Model;
@@ -24,6 +25,9 @@ public sealed partial class MainViewModel : ObservableObject
         Lists = new ListsViewModel(host, ShowToast);
         Themes = new ThemesViewModel(host, ShowToast);
         Settings = new SettingsViewModel(host, ShowToast);
+        Remote = new RemoteService(host, Live);
+        Live.Remote = Remote;
+        Settings.Remote = Remote;
         Update = new UpdateViewModel(updates);
         Help = new HelpViewModel(
             () =>
@@ -65,6 +69,9 @@ public sealed partial class MainViewModel : ObservableObject
     public ProjectorService Projector { get; }
     public ToastViewModel Toast { get; }
     public LiveViewModel Live { get; }
+
+    /// <summary>The phone remote. <see cref="RemoteService.Apply"/> starts it, by the settings.</summary>
+    public RemoteService Remote { get; }
     public ListsViewModel Lists { get; }
     public ThemesViewModel Themes { get; }
     public SettingsViewModel Settings { get; }

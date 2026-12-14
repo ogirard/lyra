@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-14 – Phone remote
+
+- A phone in the same network controls the presentation. The phone page shows the same controls as the live zone: preview, slides, anchors, scroll, previous and next song, theme, controls, blank, mode, stop, and where the song shows. ADR 0011.
+- Lyra holds a small web server (Kestrel). A setting switches it on (off by default). The live zone has a phone button with a flyout: the QR code, the address and the number of phones. The settings have the switch, the port and "New key".
+- The QR code holds the address and a secret key (128 bits) in the fragment. A wrong key closes the connection.
+- New colour tokens `qr-ink` and `qr-paper`. New help topic "remote". New screenshots `remote-*`.
+- Tests: `RemoteTests` (key, command), `RemoteServerTests` (key check, messages, page), and a main window test for the commands.
+
 ## 2026-12-14 – Release 1.1.0
 
 - VERSION 1.1.0 and the release notes.

@@ -35,6 +35,30 @@ public sealed class MainWindowTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void ThePhoneRemoteSeesTheSongAndControlsIt()
+    {
+        var host = AppHost.Start("0.0.0-test");
+        var (window, vm, _) = App.CreateMainWindow(host);
+        window.Show();
+        vm.Query = "4";
+        vm.PresentFirstCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Contains("\"live\":true", vm.Remote.Snapshot);
+        Assert.Contains(host.Presentation.Song!.Title, vm.Remote.Snapshot);
+
+        vm.Remote.Execute(new Lyra.Core.Remote.RemoteCommand("blank"));
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(host.Presentation.IsBlank);
+        Assert.Contains("\"blank\":true", vm.Remote.Snapshot);
+
+        vm.Remote.Execute(new Lyra.Core.Remote.RemoteCommand("stop"));
+        Dispatcher.UIThread.RunJobs();
+        Assert.Null(host.Presentation.Song);
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public void NumberAndEnterShowsTheSong()
     {
         var host = AppHost.Start("0.0.0-test");

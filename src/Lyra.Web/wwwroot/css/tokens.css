@@ -41,6 +41,8 @@
   --lyra-danger-base: #A9483A;
   --lyra-danger-soft: #F6E1DC;
   --lyra-live-base: #B5402F;
+  --lyra-qr-ink: #000000;
+  --lyra-qr-paper: #FFFFFF;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -65,6 +67,8 @@
   --lyra-danger-base: #D9786A;
   --lyra-danger-soft: #3D2320;
   --lyra-live-base: #E07A66;
+  --lyra-qr-ink: #000000;
+  --lyra-qr-paper: #FFFFFF;
 }
 }
 :root[data-theme="dark"] {
@@ -89,4 +93,6 @@
   --lyra-danger-base: #D9786A;
   --lyra-danger-soft: #3D2320;
   --lyra-live-base: #E07A66;
+  --lyra-qr-ink: #000000;
+  --lyra-qr-paper: #FFFFFF;
 }

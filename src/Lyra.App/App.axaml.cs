@@ -52,6 +52,8 @@ public partial class App : Application
         ThemeSwitcher.Apply(host.Settings.AppTheme);
 
         var (window, vm, updates) = CreateMainWindow(host);
+        vm.Remote.Apply();
+        window.Closed += (_, _) => vm.Remote.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(3));
         WindowPlacement.Restore(window, host.Settings.WindowPlacement);
         window.Closing += (_, _) =>
         {

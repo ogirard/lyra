@@ -4,6 +4,7 @@ using Avalonia.Headless;
 using Avalonia.Media.Imaging;
 using Avalonia.Styling;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Lyra.App;
 using Lyra.App.Presentation;
 using Lyra.App.Services;
@@ -157,6 +158,18 @@ public static class ScreenshotCommand
                 vm.Themes.CancelCommand.Execute(null);
                 Pump();
                 Save(window, $"themes-view-{lang}-{mode}");
+
+                // 4b. The phone remote: the flyout with the QR code in the live zone.
+                vm.Remote.ShowDemo("192.168.1.20");
+                var remoteButton = window
+                    .GetVisualDescendants()
+                    .OfType<Button>()
+                    .First(b => b.Classes.Contains("remote"));
+                remoteButton.Flyout!.ShowAt(remoteButton);
+                Wait(300);
+                Save(window, $"remote-{lang}-{mode}");
+                remoteButton.Flyout.Hide();
+                Pump();
 
                 // 5. Settings.
                 vm.Section = Section.Settings;

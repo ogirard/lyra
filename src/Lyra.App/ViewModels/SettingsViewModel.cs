@@ -37,6 +37,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     public ObservableCollection<Choice<ColorMode>> PresentationModeChoices { get; } = [];
     public ObservableCollection<BackupEntry> Backups { get; } = [];
 
+    /// <summary>The phone remote. Set by the main view model.</summary>
+    public Remote.RemoteService? Remote { get; set; }
+
     [ObservableProperty]
     public partial Choice<string>? Language { get; set; }
 

@@ -42,6 +42,7 @@
   <x:String x:Key="Icon.Blank">&#xE890;</x:String>
   <!-- Sliders: the controls of full screen on or off. Not the eye of "blank". -->
   <x:String x:Key="Icon.Controls">&#xE9E9;</x:String>
+  <x:String x:Key="Icon.Phone">&#xE8EA;</x:String>
   <x:String x:Key="Icon.Library">&#xE8F1;</x:String>
   <x:String x:Key="Icon.Folder">&#xE838;</x:String>
   <x:String x:Key="Icon.History">&#xE81C;</x:String>

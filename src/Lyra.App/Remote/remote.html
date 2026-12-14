@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<!-- The phone remote of Lyra. Lyra serves this page in the local network. The texts come from
+     Lyra (lang/de.json, lang/en.json), the colours from design/tokens.json (tokens.css). -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="referrer" content="no-referrer">
+<title>Lyra</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--lyra-font-family-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: var(--lyra-font-size-md);
+    background: var(--lyra-surface-base);
+    color: var(--lyra-text-normal);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: max(var(--lyra-space-3), env(safe-area-inset-top)) var(--lyra-space-4)
+      max(var(--lyra-space-5), env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: var(--lyra-space-3);
+  }
+  svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .small svg, svg.small { width: 15px; height: 15px; }
+  button, select {
+    font: inherit;
+    color: var(--lyra-text-strong);
+    background: var(--lyra-surface-raised);
+    border: 1px solid var(--lyra-line-soft);
+    border-radius: var(--lyra-radius-md);
+    min-height: 44px;
+    padding: 0 var(--lyra-space-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--lyra-space-2);
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  button:active { background: var(--lyra-surface-hover); }
+  button:disabled { opacity: 0.4; }
+  .hidden { display: none !important; }
+  .quiet { color: var(--lyra-text-quiet); font-size: var(--lyra-font-size-sm); }
+
+  header { display: flex; align-items: center; gap: var(--lyra-space-2); min-height: 44px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lyra-line-strong); flex: none; }
+  .dot.live { background: var(--lyra-live-base); box-shadow: 0 0 0 4px var(--lyra-danger-soft); }
+  .label { flex: 1; min-width: 0; font-weight: 600; color: var(--lyra-text-strong); }
+  .well {
+    background: var(--lyra-surface-sunken);
+    border: 1px solid var(--lyra-line-soft);
+    border-radius: var(--lyra-radius-lg);
+    padding: 3px;
+  }
+  .seg { display: flex; gap: 2px; }
+  .seg button { min-height: 36px; border-color: transparent; background: transparent;
+    padding: 0 var(--lyra-space-2); font-size: var(--lyra-font-size-sm); }
+  .seg button.on { background: var(--lyra-surface-raised); border-color: var(--lyra-line-soft); }
+
+  .preview {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--lyra-radius-md);
+    border: 1px solid var(--lyra-line-soft);
+    overflow: hidden;
+    background: var(--lyra-surface-sunken);
+  }
+  .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .preview .note { position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; color: var(--lyra-text-quiet); padding: var(--lyra-space-4); text-align: center; }
+  .badge { position: absolute; top: var(--lyra-space-2); right: var(--lyra-space-2);
+    background: var(--lyra-surface-glass); color: var(--lyra-text-strong);
+    border-radius: var(--lyra-radius-md); padding: 2px var(--lyra-space-2); font-size: var(--lyra-font-size-sm); }
+
+  .title { font-size: var(--lyra-font-size-lg); font-weight: 600; color: var(--lyra-text-strong);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta { display: flex; gap: var(--lyra-space-3); }
+  .meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .jumps { display: flex; flex-direction: column; gap: var(--lyra-space-2);
+    background: var(--lyra-surface-raised); border: 1px solid var(--lyra-line-soft);
+    border-radius: var(--lyra-radius-lg); padding: var(--lyra-space-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--lyra-space-1); }
+  .chips button { min-height: 36px; border-radius: var(--lyra-radius-xl); max-width: 100%; }
+  .anchors { display: flex; flex-direction: column; gap: 2px; }
+  .anchors button { justify-content: flex-start; border-color: transparent; background: transparent; }
+  .chips button span, .anchors button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .current { background: var(--lyra-accent-soft) !important; border-color: var(--lyra-accent-base) !important;
+    color: var(--lyra-accent-strong) !important; font-weight: 600; }
+
+  .move { display: grid; grid-template-columns: 52px 1fr 52px; gap: var(--lyra-space-2); }
+  .songStep { height: 100%; padding: 0; }
+  .inner { display: flex; flex-direction: column; gap: var(--lyra-space-1); padding: var(--lyra-space-1); }
+  .slideNav { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; }
+  .slideNav span { text-align: center; }
+  .scroll { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lyra-space-1); }
+  .scroll button { min-height: 52px; }
+  .scroll .big { min-height: 68px; }
+  .neighbors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--lyra-space-3); }
+  .neighbors span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .neighbors span + span { text-align: right; }
+
+  .themeRow { display: flex; gap: var(--lyra-space-2); align-items: center; }
+  .themeRow select { flex: 1; min-width: 0; }
+  select.override { border-color: var(--lyra-warm-base); }
+  button.toggle.on { background: var(--lyra-accent-soft); border-color: var(--lyra-accent-base); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--lyra-space-2); }
+  .danger { color: var(--lyra-danger-base); }
+
+  .status { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: var(--lyra-space-5); background: var(--lyra-surface-veil);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .status div { background: var(--lyra-surface-raised); border: 1px solid var(--lyra-line-soft);
+    border-radius: var(--lyra-radius-lg); padding: var(--lyra-space-5); max-width: 360px;
+    text-align: center; color: var(--lyra-text-strong); display: flex; flex-direction: column;
+    gap: var(--lyra-space-3); align-items: center; }
+  .status img { width: 56px; height: 56px; border-radius: var(--lyra-radius-lg); }
+</style>
+</head>
+<body>
+<svg class="hidden">
+  <symbol id="i-prevSong" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z"/><path d="M5 19V5"/></symbol>
+  <symbol id="i-nextSong" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-top" viewBox="0 0 24 24"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></symbol>
+  <symbol id="i-end" viewBox="0 0 24 24"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></symbol>
+  <symbol id="i-blank" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+</svg>
+
+<main id="app">
+  <header>
+    <span id="dot" class="dot"></span>
+    <span id="label" class="label"></span>
+    <div id="output" class="well seg hidden">
+      <button data-cmd="here" data-out="here"><svg class="small"><use href="#i-full"/></svg><span data-t="live.here"></span></button>
+      <button data-cmd="window" data-out="window"><svg class="small"><use href="#i-screen"/></svg><span id="windowLabel"></span></button>
+      <button data-cmd="off" data-out="off"><span data-t="live.output.off"></span></button>
+    </div>
+  </header>
+
+  <div class="preview">
+    <img id="preview" alt="">
+    <div id="nothing" class="note" data-t="remote.choose"></div>
+    <span id="blanked" class="badge hidden" data-t="live.blanked"></span>
+  </div>
+
+  <section id="song" class="hidden">
+    <div id="title" class="title"></div>
+    <div class="meta quiet"><span id="source"></span><span id="since"></span></div>
+  </section>
+
+  <section id="jumps" class="jumps hidden">
+    <div id="slides" class="chips"></div>
+    <div id="anchors" class="anchors"></div>
+  </section>
+
+  <section id="controls" class="hidden" style="display:flex;flex-direction:column;gap:var(--lyra-space-3)">
+    <div class="move">
+      <button id="prevSong" class="songStep" data-cmd="previousSong"><svg><use href="#i-prevSong"/></svg></button>
+      <div class="well inner">
+        <div id="slideNav" class="slideNav">
+          <button data-cmd="previousSlide"><svg><use href="#i-left"/></svg></button>
+          <span class="small"><svg class="small"><use href="#i-slide"/></svg> <span id="slidePosition"></span></span>
+          <button data-cmd="nextSlide"><svg><use href="#i-right"/></svg></button>
+        </div>
+        <div class="scroll">
+          <button data-cmd="top"><svg><use href="#i-top"/></svg><span class="quiet" data-t="live.top"></span></button>
+          <button data-cmd="end"><svg><use href="#i-end"/></svg><span class="quiet" data-t="live.end"></span></button>
+          <button class="big" data-cmd="pageUp"><svg><use href="#i-up"/></svg></button>
+          <button class="big" data-cmd="pageDown"><svg><use href="#i-down"/></svg></button>
+        </div>
+      </div>
+      <button id="nextSong" class="songStep" data-cmd="nextSong"><svg><use href="#i-nextSong"/></svg></button>
+    </div>
+    <div id="neighbors" class="neighbors quiet"><span id="previous"></span><span id="next"></span></div>
+
+    <div class="themeRow">
+      <svg class="small quiet"><use href="#i-palette"/></svg>
+      <select id="theme"></select>
+      <button id="resetTheme" data-cmd="resetTheme" class="hidden"><span data-t="live.theme.reset"></span></button>
+      <button id="controlsOn" class="toggle" data-cmd="controls"><svg class="small"><use href="#i-controls"/></svg><span data-t="live.controls"></span></button>
+    </div>
+
+    <div class="actions">
+      <button data-cmd="blank"><svg class="small"><use href="#i-blank"/></svg><span data-t="live.blank"></span></button>
+      <button data-cmd="mode"><svg class="small"><use id="modeIcon" href="#i-sun"/></svg><span id="modeLabel"></span></button>
+      <button data-cmd="stop" class="danger"><svg class="small"><use href="#i-stop"/></svg><span data-t="live.stop"></span></button>
+    </div>
+  </section>
+</main>
+
+<div id="status" class="status">
+  <div><img src="/icon.png" alt=""><span id="statusText"></span></div>
+</div>
+
+<script>
+"use strict";
+const KEY = "lyra.remote.key";
+const $ = (id) => document.getElementById(id);
+// Lyra puts the texts here when it serves the page, so the page can talk before it connects.
+const boot = /*HELLO*/null;
+let texts = boot?.texts ?? {};
+let state = null;
+let socket = null;
+let picture = null;
+let denied = false;
+
+// The QR code gives the key in the fragment. Keep it, and take it out of the address bar.
+const match = location.hash.match(/k=([A-Za-z0-9_-]+)/);
+if (match) {
+  localStorage.setItem(KEY, match[1]);
+  history.replaceState(null, "", location.pathname);
+}
+const key = localStorage.getItem(KEY);
+
+const t = (k) => texts[k] ?? "";
+
+function status(textKey) {
+  $("status").classList.toggle("hidden", !textKey);
+  $("statusText").textContent = textKey ? t(textKey) || textKey : "";
+}
+
+function applyTexts() {
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
+  document.title = t("remote.title") || "Lyra";
+}
+
+function send(cmd, extra) {
+  if (socket && socket.readyState === WebSocket.OPEN) {
+    socket.send(JSON.stringify({ cmd, ...extra }));
+    navigator.vibrate?.(10);
+  }
+}
+
+function button(label, current, onClick) {
+  const b = document.createElement("button");
+  const s = document.createElement("span");
+  s.textContent = label;
+  b.append(s);
+  b.classList.toggle("current", current);
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+function render() {
+  const s = state;
+  if (!s) return;
+  const live = s.live;
+  $("dot").classList.toggle("live", live);
+  $("label").textContent = t("live.title");
+  $("output").classList.toggle("hidden", !live);
+  for (const b of document.querySelectorAll("[data-out]")) b.classList.toggle("on", b.dataset.out === s.output);
+  $("windowLabel").textContent = s.windowLabel;
+  $("nothing").classList.toggle("hidden", live);
+  $("preview").classList.toggle("hidden", !live);
+  $("blanked").classList.toggle("hidden", !s.blank);
+
+  $("song").classList.toggle("hidden", !live);
+  $("title").textContent = s.title;
+  $("source").textContent = s.source;
+  $("since").textContent = s.since;
+
+  const hasSlides = s.slides.length > 1;
+  $("jumps").classList.toggle("hidden", !(live && (hasSlides || s.anchors.length > 0)));
+  $("slides").classList.toggle("hidden", !hasSlides);
+  $("slides").replaceChildren(...(hasSlides ? s.slides : []).map((x, i) =>
+    button(x.label, x.current, () => send("slide", { index: i }))));
+  $("anchors").replaceChildren(...s.anchors.map((x, i) =>
+    button(x.name, x.current, () => send("anchor", { index: i }))));
+
+  $("controls").classList.toggle("hidden", !live);
+  $("slideNav").classList.toggle("hidden", !hasSlides);
+  $("slidePosition").textContent = s.slidePosition;
+  $("prevSong").disabled = !s.hasNeighbors;
+  $("nextSong").disabled = !s.hasNeighbors;
+  $("neighbors").classList.toggle("hidden", !s.hasNeighbors);
+  $("previous").textContent = s.previous;
+  $("next").textContent = s.next;
+
+  const select = $("theme");
+  select.replaceChildren(...s.themes.map((x) => {
+    const o = document.createElement("option");
+    o.value = x.id;
+    o.textContent = x.name;
+    return o;
+  }));
+  select.value = s.themeId ?? "";
+  select.classList.toggle("override", s.themeOverride);
+  $("resetTheme").classList.toggle("hidden", !s.themeOverride);
+  $("controlsOn").classList.toggle("on", s.controlsOn);
+  $("modeIcon").setAttribute("href", s.dark ? "#i-sun" : "#i-moon");
+  $("modeLabel").textContent = s.dark ? t("live.toLight") : t("live.toDark");
+}
+
+function connect() {
+  if (!key) {
+    status("remote.noKey");
+    return;
+  }
+  socket = new WebSocket(`ws://${location.host}/ws`);
+  socket.binaryType = "blob";
+  socket.onopen = () => socket.send(JSON.stringify({ key }));
+  socket.onmessage = (e) => {
+    if (e.data instanceof Blob) {
+      const old = picture;
+      picture = URL.createObjectURL(e.data);
+      $("preview").src = picture;
+      if (old) URL.revokeObjectURL(old);
+      return;
+    }
+    const message = JSON.parse(e.data);
+    if (message.type === "hello") {
+      texts = message.texts;
+      document.documentElement.lang = message.lang;
+      applyTexts();
+      status(null);
+    } else if (message.type === "state") {
+      state = message;
+      render();
+    }
+  };
+  socket.onclose = (e) => {
+    socket = null;
+    if (e.code === 1008) {
+      denied = true;
+      status("remote.denied");
+      return;
+    }
+    status("remote.offline");
+    setTimeout(connect, 2000);
+  };
+}
+
+for (const b of document.querySelectorAll("[data-cmd]")) {
+  b.addEventListener("click", () => send(b.dataset.cmd));
+}
+$("theme").addEventListener("change", (e) => send("theme", { id: e.target.value }));
+// A phone wakes up: connect again at once.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && !socket && !denied) connect();
+});
+
+if (boot) document.documentElement.lang = boot.lang;
+applyTexts();
+status("remote.connecting");
+connect();
+</script>
+</body>
+</html>

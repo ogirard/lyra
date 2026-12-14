@@ -29,3 +29,4 @@ Deciders: <names>
 | [0008](0008-avaloniaedit-for-the-song-editor.md) | AvaloniaEdit for the song editor | accepted |
 | [0009](0009-own-title-bar.md) | The main window draws its own title bar | accepted |
 | [0010](0010-slides-and-pictures-in-the-song-markup.md) | Slides and pictures in the song markup | accepted |
+| [0011](0011-phone-remote-in-the-local-network.md) | Phone remote in the local network | accepted |

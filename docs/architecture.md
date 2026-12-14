@@ -190,7 +190,11 @@ Keys work in the main window while a song is on show. The focus never needs to g
 | Ctrl+F or `/` | Focus the search field |
 | digits + Enter in the search field | Show the song with that number |
 
-### 5.1 Layout
+### 5.1 Phone remote
+
+A phone in the same network controls the live zone through a web page. `RemoteServer` (Kestrel, in the app) gives the page and one WebSocket for each phone. `RemoteService` starts the server by the settings (`RemoteOn`, `RemotePort`, `RemoteKey`), sends the state as JSON and a PNG preview, and does the commands of the phone on the UI thread. A phone must send the secret key from the QR code first. `RemoteKey` and `RemoteCommand` in `Lyra.Core` hold the rules that a test checks. ADR 0011.
+
+### 5.2 Layout
 
 The layout engine (`SongLayoutEngine`) places one slide of a song in the regions of a 1080 pixel reference frame: the title band and the text area.
 The canvas scales the frame to the screen. `Pictures` loads the pictures of the data folder once and keeps them in a cache.
@@ -213,7 +217,7 @@ Same pattern as Blockwerk (ADR 0025 and 0061 there), reduced to what Lyra needs.
 - `VERSION` is the one source. `Directory.Build.props` reads it.
 - `ci.yml`: on push to `main` and on each pull request. Format check, build, test.
 - `release.yml`: on a published GitHub release. It checks that the tag is `v$(cat VERSION)` on `main`.
-- A Windows runner tests and publishes `Lyra.exe` (`dotnet publish -r win-x64`, self-contained, single file, about 50 MB). The Windows SDK embeds the icon, which a Linux build cannot do.
+- A Windows runner tests and publishes `Lyra.exe` (`dotnet publish -r win-x64`, self-contained, single file, about 65 MB with the web server of the phone remote). The Windows SDK embeds the icon, which a Linux build cannot do.
 - A Linux runner puts `Lyra.exe` into `dist/` and builds the image `ghcr.io/ogirard/lyra-web` for `linux/arm64` and `linux/amd64`. No stage needs emulation.
 - The workflow also attaches `Lyra.exe` to the GitHub release.
 - The runbook is [release.md](release.md).

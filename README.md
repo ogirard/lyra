@@ -11,6 +11,7 @@ This repo is a full rebuild of the old WinForms app with .NET 11 and Avalonia. W
 
 - Find a song by number or text. Enter shows the first hit.
 - Show it on the projector. The live zone moves through the song: anchors, scroll, slides, previous and next song.
+- A phone remote: scan the QR code, and the phone controls the presentation like the live zone. No app install.
 - Lists for a service, themes with a light and a dark colour set, and a full screen mode on the screen of the app.
 - Edit a song as text with a few marks: refrain, aside, anchor, slide, picture. The editor proposes the marks after "<".
 - A backup each day, and a restore. An update comes from our own server and never interrupts a presentation.

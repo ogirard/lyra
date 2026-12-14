@@ -107,6 +107,9 @@ public sealed partial class LiveViewModel : ObservableObject
     }
 
     public PresentationState State { get; }
+
+    /// <summary>The phone remote. Set by the main view model.</summary>
+    public Remote.RemoteService? Remote { get; set; }
     public ProjectorService Projector { get; }
     public ObservableCollection<AnchorButton> Anchors { get; } = [];
     public ObservableCollection<SlideButton> Slides { get; } = [];

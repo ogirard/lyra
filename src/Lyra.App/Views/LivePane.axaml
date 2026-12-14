@@ -5,12 +5,13 @@
   xmlns:vm="using:Lyra.App.ViewModels"
   xmlns:p="using:Lyra.App.Presentation"
   xmlns:c="using:Lyra.App.Controls"
+  xmlns:v="using:Lyra.App.Views"
   x:Class="Lyra.App.Views.LivePane"
   x:DataType="vm:LiveViewModel"
 >
   <Grid x:Name="Root" RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16,14,16,14">
     <!-- Header -->
-    <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="30">
+    <Grid ColumnDefinitions="Auto,*,Auto,Auto" MinHeight="30">
       <Panel Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center">
         <Border Classes="liveGlow" Classes.onAir="{Binding IsOnAir}" />
         <Border
@@ -65,6 +66,24 @@
           </Button>
         </StackPanel>
       </Border>
+      <!-- The phone remote: a flyout with the QR code. The icon glows when a phone is connected. -->
+      <Button
+        Grid.Column="3"
+        Classes="icon remote"
+        Classes.connected="{Binding Remote.HasPhones}"
+        Margin="6,0,0,0"
+        ToolTip.Tip="{l:Tr remote.heading}"
+      >
+        <TextBlock Classes="icon" Text="{StaticResource Icon.Phone}" />
+        <Button.Flyout>
+          <Flyout Placement="BottomEdgeAlignedRight">
+            <StackPanel Spacing="10" Margin="6">
+              <TextBlock Classes="h3" Text="{l:Tr remote.heading}" />
+              <v:RemotePanel DataContext="{Binding Remote}" />
+            </StackPanel>
+          </Flyout>
+        </Button.Flyout>
+      </Button>
     </Grid>
 
     <!-- Preview -->
