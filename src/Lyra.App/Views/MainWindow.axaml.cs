@@ -244,6 +244,9 @@ public partial class MainWindow : Window
             case Key.B:
                 live.ToggleBlankCommand.Execute(null);
                 break;
+            case Key.C:
+                live.ToggleControlsCommand.Execute(null);
+                break;
             default:
                 if (DigitOf(key) is { } digit and > 0)
                 {

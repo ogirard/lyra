@@ -142,7 +142,7 @@
       Margin="0,14,0,14"
       IsVisible="{Binding HasJumps}"
     >
-      <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <ScrollViewer x:Name="JumpScroll" VerticalScrollBarVisibility="Auto">
         <StackPanel Spacing="10" Margin="6">
           <ItemsControl ItemsSource="{Binding Slides}" IsVisible="{Binding HasSlides}">
             <ItemsControl.ItemsPanel>
@@ -309,8 +309,9 @@
           Text="{Binding NextLabel}"
         />
       </Grid>
-      <!-- A theme for this song, for this session only. "Reset" loads the saved theme again. -->
-      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+      <!-- A theme for this song, for this session only. "Reset" loads the saved theme again.
+           At the right: the controls of "full screen here" on or off. -->
+      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,0">
         <TextBlock
           Classes="icon"
           Text="{StaticResource Icon.Palette}"
@@ -336,6 +337,18 @@
           IsVisible="{Binding HasThemeOverride}"
           ToolTip.Tip="{l:Tr live.theme.resetTip}"
         />
+        <ToggleButton
+          Grid.Column="3"
+          Classes="compact"
+          IsChecked="{Binding State.ControlsOn}"
+          ToolTip.Tip="{l:Tr live.controls.tip}"
+          l:KeyHints.Keys="C"
+        >
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" FontSize="12" />
+            <TextBlock Text="{l:Tr live.controls}" />
+          </StackPanel>
+        </ToggleButton>
       </Grid>
       <Grid ColumnDefinitions="*,*,*">
         <Button

@@ -32,7 +32,7 @@
 
           <Border Classes="well" Padding="12,10">
             <StackPanel Spacing="8">
-              <Grid ColumnDefinitions="*,Auto">
+              <Grid ColumnDefinitions="*,Auto,Auto">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                   <TextBlock Classes="songIcon" FontSize="14" />
                   <TextBlock
@@ -49,6 +49,20 @@
                   Margin="16,0,0,0"
                   VerticalAlignment="Center"
                 />
+                <Button
+                  Grid.Column="2"
+                  Classes="overlay small"
+                  Margin="10,-4,0,-4"
+                  Command="{Binding ToggleControlsCommand}"
+                  ToolTip.Tip="{l:Tr live.controls.hideTip}"
+                  l:KeyHints.Keys="C"
+                >
+                  <TextBlock
+                    Classes="icon"
+                    Text="{StaticResource Icon.HideControls}"
+                    FontSize="12"
+                  />
+                </Button>
               </Grid>
               <StackPanel Orientation="Horizontal" Spacing="6">
                 <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasSlides}">
@@ -112,7 +126,8 @@
                   Background="{DynamicResource Lyra.LineSoft}"
                   IsVisible="{Binding HasAnchors}"
                 />
-                <!-- Many anchors: the row scrolls sideways (with the bar or Shift and the wheel). -->
+                <!-- Many anchors: the row scrolls sideways (with the bar or Shift and the wheel).
+                     It follows the current anchor. The bottom margin keeps the chips off the bar. -->
                 <ScrollViewer
                   x:Name="AnchorScroll"
                   MaxWidth="440"
@@ -123,7 +138,7 @@
                   <ItemsControl
                     ItemsSource="{Binding Anchors}"
                     VerticalAlignment="Center"
-                    Margin="0,0,0,2"
+                    Margin="0,4,0,10"
                   >
                     <ItemsControl.ItemsPanel>
                       <ItemsPanelTemplate>

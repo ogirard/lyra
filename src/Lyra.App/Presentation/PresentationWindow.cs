@@ -22,6 +22,7 @@ public sealed class PresentationWindow : Window
     private readonly SongCanvas _canvas;
     private Control? _controls;
     private Panel? _overlay;
+    private Button? _showButton;
     private Func<KeyEventArgs, bool>? _keys;
     private DispatcherTimer? _hideTimer;
     private bool _windowed;
@@ -175,9 +176,58 @@ public sealed class PresentationWindow : Window
                     Duration = TimeSpan.FromMilliseconds(150),
                 },
             ],
-            Children = { mark, controls },
+            Children = { mark, controls, ShowControlsButton(controls) },
+        };
+        // Controls off: only the small button shows. The number and the title go with the bar.
+        void ApplyControls()
+        {
+            mark.IsVisible = _state.ControlsOn;
+            controls.IsVisible = _state.ControlsOn;
+        }
+        ApplyControls();
+        _state.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(PresentationState.ControlsOn))
+            {
+                ApplyControls();
+            }
         };
         Content = new Panel { Children = { _canvas, _overlay } };
+    }
+
+    // A small flat button at the bottom centre. It shows when the controls are off.
+    private Button ShowControlsButton(Control controls)
+    {
+        var button = new Button
+        {
+            Classes = { "showControls" },
+            Content = new StackPanel
+            {
+                Orientation = Avalonia.Layout.Orientation.Horizontal,
+                Spacing = 6,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Classes = { "icon" },
+                        FontSize = 11,
+                        Text = Application.Current?.FindResource("Icon.Controls") as string,
+                    },
+                    new TextBlock { Text = Loc.T("live.controls.show") },
+                },
+            },
+        };
+        button.Bind(
+            IsVisibleProperty,
+            new Binding(nameof(PresentationState.ControlsOn))
+            {
+                Source = _state,
+                Converter = Avalonia.Data.Converters.BoolConverters.Not,
+            }
+        );
+        button.Click += (_, _) => _state.ControlsOn = true;
+        _showButton = button;
+        return button;
     }
 
     /// <summary>Shows the controls and the number at once, without the fade. For the screenshot tool.</summary>
@@ -236,7 +286,12 @@ public sealed class PresentationWindow : Window
     private void HideControls()
     {
         _hideTimer?.Stop();
-        if (_overlay is null || _controls is null || _controls.IsPointerOver)
+        if (
+            _overlay is null
+            || _controls is null
+            || _controls.IsPointerOver
+            || _showButton?.IsPointerOver == true
+        )
         {
             // The pointer rests on the controls: keep them.
             _hideTimer?.Start();

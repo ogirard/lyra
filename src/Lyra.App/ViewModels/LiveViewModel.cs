@@ -310,6 +310,13 @@ public sealed partial class LiveViewModel : ObservableObject
     private void PreviousSlide() => State.NextSlide(-1);
 
     [RelayCommand]
+    private void ToggleControls()
+    {
+        ActionTrail.Add("Live: controls");
+        State.ControlsOn = !State.ControlsOn;
+    }
+
+    [RelayCommand]
     private void ToggleBlank()
     {
         ActionTrail.Add("Live: blank");

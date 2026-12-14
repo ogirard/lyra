@@ -38,14 +38,16 @@ Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“.
 - „Hell“ und „Dunkel“ wechseln den Modus des Beamers.
 - „Beenden“ beendet die Präsentation.
 - Das Mausrad über der Vorschau scrollt den Text auf dem Beamer.
-- Unter dem Titel wählst Du spontan ein anderes Theme für dieses Lied. Lyra speichert es nicht: Es gilt, bis Du Lyra schliesst. „Zurücksetzen“ lädt wieder das gespeicherte Theme.
-- Hat ein Lied viele Anker, scrollt ihre Liste. Im Vollbild scrollt die Reihe der Anker zur Seite.
+- Über den drei Knöpfen unten wählst Du spontan ein anderes Theme für dieses Lied. Lyra speichert es nicht: Es gilt, bis Du Lyra schliesst. „Zurücksetzen“ lädt wieder das gespeicherte Theme.
+- Hat ein Lied viele Anker, scrollt ihre Liste. Im Vollbild scrollt die Reihe der Anker zur Seite. Der aktuelle Anker bleibt immer sichtbar.
+- „Steuerung“ schaltet die Steuerung im Vollbild ein oder aus. Ist sie aus, zeigt eine Mausbewegung unten in der Mitte nur den Knopf „Steuerung zeigen“.
 
 [keys] 1–9 :: Zum Anker springen
 [keys] Tab / Shift+Tab :: Nächster, voriger Anker
 [keys] ↑ / ↓ :: Eine Zeile
 [keys] Space / Shift+Space :: Einen Bildschirm weiter, zurück
 [keys] B :: Text aus- und einblenden
+[keys] C :: Steuerung im Vollbild ein- und ausschalten
 [keys] Esc :: Präsentation beenden
 
 # Beamer und Vollbild {#projector}
@@ -166,6 +168,7 @@ Halte Alt gedrückt: Lyra zeigt die Tasten direkt an den Knöpfen.
 [keys] {next} :: Nächstes Lied
 [keys] {previous} :: Voriges Lied
 [keys] B :: Text aus- und einblenden
+[keys] C :: Steuerung im Vollbild ein- und ausschalten
 [keys] F5 :: Vollbild auf diesem Bildschirm
 [keys] Esc :: Präsentation beenden, Vollbild verlassen
 

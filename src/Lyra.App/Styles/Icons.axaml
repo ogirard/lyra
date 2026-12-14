@@ -40,6 +40,8 @@
   <x:String x:Key="Icon.Help">&#xE897;</x:String>
   <x:String x:Key="Icon.Song">&#xEC4F;</x:String>
   <x:String x:Key="Icon.Blank">&#xE890;</x:String>
+  <x:String x:Key="Icon.Controls">&#xE7C4;</x:String>
+  <x:String x:Key="Icon.HideControls">&#xED1A;</x:String>
   <x:String x:Key="Icon.Library">&#xE8F1;</x:String>
   <x:String x:Key="Icon.Folder">&#xE838;</x:String>
   <x:String x:Key="Icon.History">&#xE81C;</x:String>

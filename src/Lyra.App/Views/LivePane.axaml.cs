@@ -20,6 +20,19 @@ public partial class LivePane : UserControl
         Root.LayoutUpdated += (_, _) => FitJumpBox();
     }
 
+    private bool _following;
+
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+        // The list of slides and anchors scrolls to the current anchor.
+        if (!_following && DataContext is LiveViewModel live)
+        {
+            _following = true;
+            FollowCurrent.Attach(JumpScroll, live.State);
+        }
+    }
+
     // The box of slides and anchors takes the height that the other parts leave free, at least
     // 96 px. Inside it, the list scrolls.
     private void FitJumpBox()

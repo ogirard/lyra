@@ -271,6 +271,43 @@
     <Setter Property="MinWidth" Value="44" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
   </Style>
+  <Style Selector="Button.overlay.small">
+    <Setter Property="Padding" Value="7,4" />
+    <Setter Property="MinWidth" Value="0" />
+  </Style>
+  <!-- Controls off: a small flat button at the bottom centre of full screen. -->
+  <Style Selector="Button.showControls">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="ClickMode" Value="Press" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceAcrylic}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Xl}" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Margin" Value="0,0,0,14" />
+  </Style>
+  <!-- A switch button of the live zone (controls in full screen on or off). -->
+  <Style Selector="ToggleButton.compact">
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
+  </Style>
+  <Style Selector="ToggleButton.compact:checked /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.AccentBase}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
+  <Style Selector="ToggleButton.compact:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+  </Style>
   <Style Selector="Border.kbd > TextBlock">
     <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXs}" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />

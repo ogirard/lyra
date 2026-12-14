@@ -38,14 +38,16 @@ An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or
 - "Light" and "Dark" change the mode of the projector.
 - "Stop" ends the presentation.
 - The mouse wheel over the preview scrolls the text on the projector.
-- Below the title, you can choose another theme for this song on the spot. Lyra does not save it: it holds until you close Lyra. "Reset" loads the saved theme again.
-- When a song has many anchors, their list scrolls. In full screen, the row of anchors scrolls sideways.
+- Above the three buttons at the bottom, you can choose another theme for this song on the spot. Lyra does not save it: it holds until you close Lyra. "Reset" loads the saved theme again.
+- When a song has many anchors, their list scrolls. In full screen, the row of anchors scrolls sideways. The current anchor always stays in view.
+- "Controls" switches the controls in full screen on or off. When they are off, a mouse move shows only the button "Show controls" at the bottom centre.
 
 [keys] 1–9 :: Jump to an anchor
 [keys] Tab / Shift+Tab :: Next, previous anchor
 [keys] ↑ / ↓ :: One line
 [keys] Space / Shift+Space :: One screen on, back
 [keys] B :: Hide and show the text
+[keys] C :: Switch the controls in full screen on and off
 [keys] Esc :: End the presentation
 
 # Projector and full screen {#projector}
@@ -166,6 +168,7 @@ Hold Alt: Lyra shows the keys at the buttons.
 [keys] {next} :: Next song
 [keys] {previous} :: Previous song
 [keys] B :: Hide and show the text
+[keys] C :: Switch the controls in full screen on and off
 [keys] F5 :: Full screen on this screen
 [keys] Esc :: End the presentation, leave full screen
 

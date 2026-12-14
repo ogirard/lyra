@@ -122,6 +122,11 @@ public static class ScreenshotCommand
                     variant == ThemeVariant.Dark ? ColorMode.Dark : ColorMode.Light;
                 Wait(600);
                 Save(here, $"here-{lang}-{mode}");
+                // Controls off: only the small button at the bottom centre.
+                host.Presentation.ControlsOn = false;
+                Wait(300);
+                Save(here, $"here-off-{lang}-{mode}");
+                host.Presentation.ControlsOn = true;
                 here.Close();
                 host.Presentation.Mode = savedMode;
                 host.Presentation.ShowSlide(0);

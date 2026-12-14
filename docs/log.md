@@ -2,6 +2,13 @@
 
 Newest entry first.
 
+## 2026-12-14 – Controls switch, anchors follow
+
+- A new switch turns the controls of "full screen here" on or off: "Steuerung" in the live zone, a small button in the control bar, and the key C. It is part of the presentation state (`ControlsOn`) and holds for the session. When the controls are off, a mouse move shows only a small flat button "Steuerung zeigen" at the bottom centre. The song title at the top left goes with the controls.
+- The anchor row of the control bar and the list of the live zone scroll to the current anchor (`FollowCurrent`).
+- The anchor chips of the control bar have more space above the scroll bar.
+- New screenshots `here-off-*`.
+
 ## 2026-12-14 – Live theme, anchor box, editor layout
 
 - The live zone has a theme choice below the title. It holds for the song on show and for this session only (`PresentationState.OverrideTheme`). Lyra does not save it. "Reset" loads the saved theme. A test covers this (`ThemeOverrideTests`).

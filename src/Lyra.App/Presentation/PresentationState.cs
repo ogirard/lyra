@@ -58,6 +58,13 @@ public sealed partial class PresentationState : ObservableObject
     [ObservableProperty]
     public partial bool IsBlank { get; private set; }
 
+    /// <summary>
+    /// The controls of "full screen here" (the bar and the song title at the top left). Off: a mouse
+    /// move shows only a small button that switches them on again. For this session only.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool ControlsOn { get; set; } = true;
+
     [ObservableProperty]
     public partial int? SplashNumber { get; private set; }
 
