@@ -1,4 +1,8 @@
 {
+  "1.1.0": {
+    "de": "Im Live-Bereich wählst Du spontan ein anderes Theme für ein Lied. Lyra speichert es nicht, und «Zurücksetzen» lädt das gespeicherte Theme. Die Anker stehen in einer Box und scrollen bei vielen Ankern mit dem aktuellen Anker mit. Im Vollbild ist die Leiste aus Glas klarer, und oben links stehen Nummer und Titel. «Steuerung» (Taste C) schaltet die Steuerung im Vollbild aus. Neue Seiten und Anker bekommen im Editor einen Namen, und die Tags stehen unter dem Liedtext.",
+    "en": "In the live zone, you can choose another theme for a song on the spot. Lyra does not save it, and “Reset” loads the saved theme. The anchors stand in a box and, with many anchors, scroll with the current anchor. In full screen, the glass bar is clearer, and the number and title show at the top left. “Controls” (key C) switches the controls in full screen off. New slides and anchors get a name in the editor, and the tags stand below the song text."
+  },
   "1.0.0": {
     "de": "Lyra 1.0. Lieder haben jetzt Tags wie #advent. Die Suche findet sie mit #, und ein Klick auf ein Tag sucht es. Eine Suche kannst Du als Liste speichern: Sie zeigt immer die aktuellen Treffer. Die Listen haben ein Symbol für ihre Art und ein Feld zum Filtern. Im Vollbild erscheint die Liednummer mit den Knöpfen, auf einer Leiste aus Glas.",
     "en": "Lyra 1.0. Songs now have tags such as #advent. The search finds them with #, and a click on a tag searches it. You can save a search as a list: it always shows the current results. The lists have an icon for their kind and a field to filter them. In full screen, the song number shows with the buttons, on a bar of glass."

@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## 2026-12-14 – Release 1.1.0
+
+- VERSION 1.1.0 and the release notes.
+
 ## 2026-12-14 – Controls switch, anchors follow
 
 - A new switch turns the controls of "full screen here" on or off: "Steuerung" in the live zone, a small button right of "Leer" in the control bar, and the key C. It is part of the presentation state (`ControlsOn`) and holds for the session. When the controls are off, a mouse move shows only a small flat button "Steuerung zeigen" at the bottom centre. The song title at the top left goes with the controls.
