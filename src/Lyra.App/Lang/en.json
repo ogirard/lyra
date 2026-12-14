@@ -41,6 +41,7 @@
   "editor.tool.italic": "Italic",
   "editor.tool.indent": "Indent",
   "editor.anchorDefault": "Verse {0}",
+  "editor.slideDefault": "Slide {0}",
   "editor.help": "An anchor is a jump mark. In the live zone, the keys 1 to 9 jump to the anchors.",
   "editor.cancel": "Cancel",
   "editor.save": "Save",

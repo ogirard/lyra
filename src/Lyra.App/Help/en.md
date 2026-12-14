@@ -92,7 +92,7 @@ An aside is text that is not sung, for example "2×" or a translation. The proje
     <aside>2×</aside>
 
 ## Anchor
-"Anchor" puts a jump mark before the current line:
+"Anchor" puts a jump mark before the current line. Lyra proposes a name, for example "Verse 2". Change it as necessary:
 
     <anchor name="Verse 2" />
 
@@ -110,7 +110,7 @@ An aside is text that is not sung, for example "2×" or a translation. The proje
 A song can have more than one slide, for example for a Bible text. A new slide covers the slide before it completely. The text before the first mark is slide 1.
 
 ## Slide
-"Slide" puts a mark before the current line. The name is optional. Without a name, Lyra shows the number.
+"Slide" puts a mark before the current line. Lyra proposes a name, for example "Slide 2". Change it as necessary. The name is optional: without a name, Lyra shows the number.
 
     <slide name="Psalm 23" />
 

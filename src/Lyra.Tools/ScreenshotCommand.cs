@@ -106,14 +106,26 @@ public static class ScreenshotCommand
                 KeyHints.AlwaysShow = false;
 
                 // 2c. Full screen here, with the controls.
-                var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 640 };
+                var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 560 };
                 var controls = new PresentationControls { DataContext = vm.Live };
                 here.AddControls(controls);
                 here.ShowOverlayNow();
+                // The picture slide lies behind the glass bar, so the blur shows.
+                host.Presentation.ShowSlide(1);
+                // The mode changes while the window is open: the blur must follow it.
+                var savedMode = host.Presentation.Mode;
+                host.Presentation.Mode =
+                    variant == ThemeVariant.Dark ? ColorMode.Light : ColorMode.Dark;
                 here.Show();
                 Wait(300);
+                host.Presentation.Mode =
+                    variant == ThemeVariant.Dark ? ColorMode.Dark : ColorMode.Light;
+                Wait(600);
                 Save(here, $"here-{lang}-{mode}");
                 here.Close();
+                host.Presentation.Mode = savedMode;
+                host.Presentation.ShowSlide(0);
+                host.Presentation.JumpToAnchor(1);
 
                 // 3. Editor.
                 vm.EditSelectedCommand.Execute(null);

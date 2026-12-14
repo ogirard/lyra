@@ -248,12 +248,27 @@ public partial class SongEditorView : UserControl
         };
         foreach (var item in items)
         {
-            window.CompletionList.CompletionData.Add(new CompletionData(item, () => PickImage()));
+            window.CompletionList.CompletionData.Add(
+                new CompletionData(item, () => PickImage(), DefaultName(item.Label))
+            );
         }
         window.Show();
     }
 
-    private void OnSlide(object? sender, RoutedEventArgs e) => Insert("<slide />\n");
+    private void OnSlide(object? sender, RoutedEventArgs e) =>
+        Insert($"<slide name=\"{DefaultName("slide")}\" />\n");
+
+    /// <summary>The next free default name of an anchor ("Strophe 3") or a slide ("Seite 2").</summary>
+    private string? DefaultName(string tag)
+    {
+        var doc = SongDocument.Parse(TextEditor.Text ?? "");
+        return tag switch
+        {
+            "anchor" => Loc.F("editor.anchorDefault", doc.Anchors.Count + 1),
+            "slide" => Loc.F("editor.slideDefault", doc.Slides.Count + 1),
+            _ => null,
+        };
+    }
 
     private void OnImage(object? sender, RoutedEventArgs e) => PickImage();
 
@@ -295,7 +310,6 @@ public partial class SongEditorView : UserControl
 
     private void OnAnchor(object? sender, RoutedEventArgs e)
     {
-        var count = (DataContext as SongEditorViewModel)?.Anchors.Count ?? 0;
-        Insert($"<anchor name=\"{Loc.F("editor.anchorDefault", count + 1)}\" />\n");
+        Insert($"<anchor name=\"{DefaultName("anchor")}\" />\n");
     }
 }

@@ -17,7 +17,7 @@
   </UserControl.Styles>
   <Panel>
     <Panel HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="24,0,24,28">
-      <p:BackdropBlur CornerRadius="{StaticResource Lyra.Radius.Xl}" />
+      <p:BackdropBlur State="{Binding State}" CornerRadius="{StaticResource Lyra.Radius.Xl}" />
       <Border Classes="overlayBar">
         <StackPanel Orientation="Horizontal" Spacing="10">
           <Button

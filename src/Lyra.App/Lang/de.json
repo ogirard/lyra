@@ -41,6 +41,7 @@
   "editor.tool.italic": "Kursiv",
   "editor.tool.indent": "Einrücken",
   "editor.anchorDefault": "Strophe {0}",
+  "editor.slideDefault": "Seite {0}",
   "editor.help": "Ein Anker ist eine Sprungmarke. Im Live-Bereich springst Du mit den Tasten 1 bis 9 zu den Ankern.",
   "editor.cancel": "Abbrechen",
   "editor.save": "Speichern",

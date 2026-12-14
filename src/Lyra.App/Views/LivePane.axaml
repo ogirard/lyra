@@ -131,34 +131,6 @@
         />
         <TextBlock Text="{Binding ShownSince}" Classes="quiet" />
       </StackPanel>
-      <!-- A theme for this song, for this session only. "Reset" loads the saved theme again. -->
-      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
-        <TextBlock
-          Classes="icon"
-          Text="{StaticResource Icon.Palette}"
-          FontSize="13"
-          Opacity="0.7"
-          VerticalAlignment="Center"
-        />
-        <ComboBox
-          Grid.Column="1"
-          Classes="compact"
-          Classes.override="{Binding HasThemeOverride}"
-          ItemsSource="{Binding ThemeChoices}"
-          SelectedItem="{Binding LiveTheme}"
-          HorizontalAlignment="Stretch"
-          MinWidth="0"
-          ToolTip.Tip="{l:Tr live.theme.tip}"
-        />
-        <Button
-          Grid.Column="2"
-          Classes="subtle"
-          Content="{l:Tr live.theme.reset}"
-          Command="{Binding ResetThemeCommand}"
-          IsVisible="{Binding HasThemeOverride}"
-          ToolTip.Tip="{l:Tr live.theme.resetTip}"
-        />
-      </Grid>
     </StackPanel>
 
     <!-- Slides, then the anchors of the slide on show, in the order of the text -->
@@ -335,6 +307,34 @@
           TextAlignment="Right"
           TextTrimming="CharacterEllipsis"
           Text="{Binding NextLabel}"
+        />
+      </Grid>
+      <!-- A theme for this song, for this session only. "Reset" loads the saved theme again. -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+        <TextBlock
+          Classes="icon"
+          Text="{StaticResource Icon.Palette}"
+          FontSize="13"
+          Opacity="0.7"
+          VerticalAlignment="Center"
+        />
+        <ComboBox
+          Grid.Column="1"
+          Classes="compact"
+          Classes.override="{Binding HasThemeOverride}"
+          ItemsSource="{Binding ThemeChoices}"
+          SelectedItem="{Binding LiveTheme}"
+          HorizontalAlignment="Stretch"
+          MinWidth="0"
+          ToolTip.Tip="{l:Tr live.theme.tip}"
+        />
+        <Button
+          Grid.Column="2"
+          Classes="subtle"
+          Content="{l:Tr live.theme.reset}"
+          Command="{Binding ResetThemeCommand}"
+          IsVisible="{Binding HasThemeOverride}"
+          ToolTip.Tip="{l:Tr live.theme.resetTip}"
         />
       </Grid>
       <Grid ColumnDefinitions="*,*,*">

@@ -10,6 +10,14 @@ Newest entry first.
 - The control bar of full screen is more transparent: the new token `surface-acrylic` (55 %). The inner box is `surface-veil`.
 - The editor: the tag field looks like a text box. The tags are below the song text, above the remark. The theme choice is above the preview.
 
+## 2026-12-14 – Glass, song title in full screen, default slide names
+
+- The glass behind the controls of "full screen here" follows the song: after each draw of the song, `BackdropBlur` draws a copy of the same presentation state at a tenth of the size and shows it scaled up. It follows a scroll, a new slide and the presentation mode.
+- The buttons in the control bar are a veil (`surface-veil`), so the song shows through them too.
+- In full screen, the number and the title of the song stand at the top left on the same glass. They show and hide with the controls.
+- The live zone: the theme choice is now above the three buttons. The title and the anchors come first.
+- The editor gives a new slide a default name ("Seite 2"), like an anchor ("Strophe 3"). This also applies to a slide or an anchor from the completion. The name is selected, so typing replaces it.
+
 ## 2026-12-14 – Release 1.0.0
 
 - `VERSION` is 1.0.0, on the request of the owner. The release notes name song tags, search lists, the list filter and the full screen overlay.

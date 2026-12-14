@@ -1,5 +1,6 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Media;
 using Avalonia.Media.TextFormatting;
 using Lyra.Core.Model;
@@ -102,7 +103,23 @@ public sealed class SongCanvas : Control
         set => SetValue(SlideProperty, value);
     }
 
-    /// <summary>After each draw. The blur behind the controls of "full screen here" follows it.</summary>
+    /// <summary>A canvas that draws the presentation state: the song, theme, mode and position.</summary>
+    public static SongCanvas For(PresentationState state)
+    {
+        var canvas = new SongCanvas();
+        void Bind(AvaloniaProperty property, string path) =>
+            canvas.Bind(property, new Binding(path) { Source = state });
+        Bind(SongProperty, nameof(PresentationState.Song));
+        Bind(SongThemeProperty, nameof(PresentationState.Theme));
+        Bind(ModeProperty, nameof(PresentationState.Mode));
+        Bind(OffsetProperty, nameof(PresentationState.Offset));
+        Bind(TextOpacityProperty, nameof(PresentationState.TextOpacity));
+        Bind(SplashNumberProperty, nameof(PresentationState.SplashNumber));
+        Bind(SlideProperty, nameof(PresentationState.SlideIndex));
+        return canvas;
+    }
+
+    /// <summary>After each draw. The glass of "full screen here" draws its copy again after it.</summary>
     public event EventHandler? Drawn;
 
     public override void Render(DrawingContext context)

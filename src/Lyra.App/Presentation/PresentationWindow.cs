@@ -33,36 +33,8 @@ public sealed class PresentationWindow : Window
         ShowInTaskbar = false;
         CanResize = true;
         Background = Avalonia.Media.Brushes.Black;
-        var canvas = new SongCanvas();
+        var canvas = SongCanvas.For(state);
         _canvas = canvas;
-        canvas.Bind(
-            SongCanvas.SongProperty,
-            new Binding(nameof(PresentationState.Song)) { Source = state }
-        );
-        canvas.Bind(
-            SongCanvas.SongThemeProperty,
-            new Binding(nameof(PresentationState.Theme)) { Source = state }
-        );
-        canvas.Bind(
-            SongCanvas.ModeProperty,
-            new Binding(nameof(PresentationState.Mode)) { Source = state }
-        );
-        canvas.Bind(
-            SongCanvas.OffsetProperty,
-            new Binding(nameof(PresentationState.Offset)) { Source = state }
-        );
-        canvas.Bind(
-            SongCanvas.TextOpacityProperty,
-            new Binding(nameof(PresentationState.TextOpacity)) { Source = state }
-        );
-        canvas.Bind(
-            SongCanvas.SplashNumberProperty,
-            new Binding(nameof(PresentationState.SplashNumber)) { Source = state }
-        );
-        canvas.Bind(
-            SongCanvas.SlideProperty,
-            new Binding(nameof(PresentationState.SlideIndex)) { Source = state }
-        );
         Content = canvas;
     }
 
@@ -123,25 +95,54 @@ public sealed class PresentationWindow : Window
     public void AddControls(Control controls)
     {
         _controls = controls;
-        // The song number at the top left, with the controls.
-        var number = new TextBlock { Classes = { "number" }, FontSize = 20 };
+        // The song number and title at the top left, with the controls, on the same glass.
+        var number = new TextBlock { Classes = { "number" }, FontSize = 18 };
         number.Bind(
             TextBlock.TextProperty,
             new Binding("Song.Number") { Source = _state, StringFormat = "{0}" }
         );
-        var mark = new StackPanel
+        var title = new TextBlock
         {
-            Orientation = Avalonia.Layout.Orientation.Horizontal,
-            Spacing = 8,
-            Margin = new Thickness(28, 22),
+            FontSize = 18,
+            FontWeight = Avalonia.Media.FontWeight.SemiBold,
+            MaxWidth = 720,
+            TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+        };
+        title.Bind(TextBlock.TextProperty, new Binding("Song.Title") { Source = _state });
+        var mark = new Panel
+        {
+            Margin = new Thickness(24, 20),
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
-            Opacity = 0.7 * _state.TextOpacity,
+            Opacity = _state.TextOpacity,
             IsHitTestVisible = false,
             Children =
             {
-                new TextBlock { Classes = { "songIcon" }, FontSize = 16 },
-                number,
+                new BackdropBlur { State = _state, CornerRadius = new CornerRadius(14) },
+                new Border
+                {
+                    Classes = { "overlayBar" },
+                    CornerRadius = new CornerRadius(14),
+                    Padding = new Thickness(16, 9),
+                    Child = new StackPanel
+                    {
+                        Orientation = Avalonia.Layout.Orientation.Horizontal,
+                        Spacing = 8,
+                        Children =
+                        {
+                            new TextBlock { Classes = { "songIcon" }, FontSize = 15 },
+                            number,
+                            new TextBlock
+                            {
+                                Text = "·",
+                                FontSize = 18,
+                                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                            },
+                            title,
+                        },
+                    },
+                },
             },
         };
         // The controls and the number follow the presentation mode, not the app.
@@ -159,8 +160,8 @@ public sealed class PresentationWindow : Window
             }
             else if (e.PropertyName == nameof(PresentationState.TextOpacity))
             {
-                // The number hides with the text (blank).
-                mark.Opacity = 0.7 * _state.TextOpacity;
+                // The number and title hide with the text (blank).
+                mark.Opacity = _state.TextOpacity;
             }
         };
         _overlay = new Panel

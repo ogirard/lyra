@@ -92,7 +92,7 @@ Ein Hinweis ist Text, der nicht gesungen wird, zum Beispiel „2×“ oder eine 
     <aside>2×</aside>
 
 ## Anker
-„Anker“ setzt eine Sprungmarke vor die aktuelle Zeile:
+„Anker“ setzt eine Sprungmarke vor die aktuelle Zeile. Lyra schlägt einen Namen vor, zum Beispiel „Strophe 2“. Ändere ihn nach Bedarf:
 
     <anchor name="Strophe 2" />
 
@@ -110,7 +110,7 @@ Ein Hinweis ist Text, der nicht gesungen wird, zum Beispiel „2×“ oder eine 
 Ein Lied kann mehrere Seiten haben, zum Beispiel für einen Bibeltext. Eine neue Seite deckt die Seite davor ganz ab. Der Text vor der ersten Marke ist Seite 1.
 
 ## Seite
-„Seite“ setzt eine Marke vor die aktuelle Zeile. Der Name ist freiwillig. Ohne Namen zeigt Lyra die Nummer.
+„Seite“ setzt eine Marke vor die aktuelle Zeile. Lyra schlägt einen Namen vor, zum Beispiel „Seite 2“. Ändere ihn nach Bedarf. Der Name ist freiwillig: Ohne Namen zeigt Lyra die Nummer.
 
     <slide name="Psalm 23" />
 
