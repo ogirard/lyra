@@ -10,6 +10,8 @@
       <SolidColorBrush x:Key="Lyra.SurfaceSunken" Color="#EEE9DF" />
       <Color x:Key="Lyra.SurfaceGlass.Color">#D1FFFFFF</Color>
       <SolidColorBrush x:Key="Lyra.SurfaceGlass" Color="#D1FFFFFF" />
+      <Color x:Key="Lyra.SurfaceAcrylic.Color">#8CFFFFFF</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceAcrylic" Color="#8CFFFFFF" />
       <Color x:Key="Lyra.SurfaceVeil.Color">#66F7F4EE</Color>
       <SolidColorBrush x:Key="Lyra.SurfaceVeil" Color="#66F7F4EE" />
       <Color x:Key="Lyra.SurfaceHover.Color">#EFEAE0</Color>
@@ -55,6 +57,8 @@
       <SolidColorBrush x:Key="Lyra.SurfaceSunken" Color="#0D1316" />
       <Color x:Key="Lyra.SurfaceGlass.Color">#D11A2428</Color>
       <SolidColorBrush x:Key="Lyra.SurfaceGlass" Color="#D11A2428" />
+      <Color x:Key="Lyra.SurfaceAcrylic.Color">#8C1A2428</Color>
+      <SolidColorBrush x:Key="Lyra.SurfaceAcrylic" Color="#8C1A2428" />
       <Color x:Key="Lyra.SurfaceVeil.Color">#5912191C</Color>
       <SolidColorBrush x:Key="Lyra.SurfaceVeil" Color="#5912191C" />
       <Color x:Key="Lyra.SurfaceHover.Color">#222F34</Color>

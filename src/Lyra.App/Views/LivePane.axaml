@@ -8,7 +8,7 @@
   x:Class="Lyra.App.Views.LivePane"
   x:DataType="vm:LiveViewModel"
 >
-  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16,14,16,14">
+  <Grid x:Name="Root" RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16,14,16,14">
     <!-- Header -->
     <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="30">
       <Panel Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center">
@@ -131,55 +131,97 @@
         />
         <TextBlock Text="{Binding ShownSince}" Classes="quiet" />
       </StackPanel>
+      <!-- A theme for this song, for this session only. "Reset" loads the saved theme again. -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+        <TextBlock
+          Classes="icon"
+          Text="{StaticResource Icon.Palette}"
+          FontSize="13"
+          Opacity="0.7"
+          VerticalAlignment="Center"
+        />
+        <ComboBox
+          Grid.Column="1"
+          Classes="compact"
+          Classes.override="{Binding HasThemeOverride}"
+          ItemsSource="{Binding ThemeChoices}"
+          SelectedItem="{Binding LiveTheme}"
+          HorizontalAlignment="Stretch"
+          MinWidth="0"
+          ToolTip.Tip="{l:Tr live.theme.tip}"
+        />
+        <Button
+          Grid.Column="2"
+          Classes="subtle"
+          Content="{l:Tr live.theme.reset}"
+          Command="{Binding ResetThemeCommand}"
+          IsVisible="{Binding HasThemeOverride}"
+          ToolTip.Tip="{l:Tr live.theme.resetTip}"
+        />
+      </Grid>
     </StackPanel>
 
     <!-- Slides, then the anchors of the slide on show, in the order of the text -->
-    <ScrollViewer Grid.Row="3" Margin="0,12,0,0" MaxHeight="300" VerticalScrollBarVisibility="Auto">
-      <StackPanel Spacing="10">
-        <ItemsControl ItemsSource="{Binding Slides}" IsVisible="{Binding HasSlides}">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <WrapPanel ItemSpacing="4" LineSpacing="4" />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="vm:SlideButton">
-              <Button
-                Classes="chip"
-                Classes.current="{Binding IsCurrent}"
-                Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).ShowSlideCommand}"
-                CommandParameter="{Binding}"
-              >
-                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" MaxWidth="160" />
-              </Button>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-        <ItemsControl ItemsSource="{Binding Anchors}" IsVisible="{Binding HasAnchors}">
-          <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-              <StackPanel Spacing="2" />
-            </ItemsPanelTemplate>
-          </ItemsControl.ItemsPanel>
-          <ItemsControl.ItemTemplate>
-            <DataTemplate x:DataType="vm:AnchorButton">
-              <Button
-                Classes="anchorRow"
-                Classes.current="{Binding IsCurrent}"
-                l:KeyHints.Keys="{Binding Key}"
-                Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
-                CommandParameter="{Binding}"
-              >
-                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-              </Button>
-            </DataTemplate>
-          </ItemsControl.ItemTemplate>
-        </ItemsControl>
-      </StackPanel>
-    </ScrollViewer>
+    <!-- A light box. It is as high as its content, up to the free height of the pane, then it scrolls. -->
+    <Border
+      x:Name="JumpBox"
+      Grid.Row="3"
+      Classes="jumpBox"
+      Margin="0,14,0,14"
+      IsVisible="{Binding HasJumps}"
+    >
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="10" Margin="6">
+          <ItemsControl ItemsSource="{Binding Slides}" IsVisible="{Binding HasSlides}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel ItemSpacing="4" LineSpacing="4" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SlideButton">
+                <Button
+                  Classes="chip"
+                  Classes.current="{Binding IsCurrent}"
+                  Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).ShowSlideCommand}"
+                  CommandParameter="{Binding}"
+                >
+                  <TextBlock
+                    Text="{Binding Label}"
+                    TextTrimming="CharacterEllipsis"
+                    MaxWidth="160"
+                  />
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ItemsControl ItemsSource="{Binding Anchors}" IsVisible="{Binding HasAnchors}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="2" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:AnchorButton">
+                <Button
+                  Classes="anchorRow"
+                  Classes.current="{Binding IsCurrent}"
+                  l:KeyHints.Keys="{Binding Key}"
+                  Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
+                  CommandParameter="{Binding}"
+                >
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
 
     <!-- Controls -->
     <StackPanel
+      x:Name="ControlsPanel"
       Grid.Row="4"
       VerticalAlignment="Top"
       Spacing="10"

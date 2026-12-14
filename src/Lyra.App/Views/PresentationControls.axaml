@@ -112,25 +112,38 @@
                   Background="{DynamicResource Lyra.LineSoft}"
                   IsVisible="{Binding HasAnchors}"
                 />
-                <ItemsControl ItemsSource="{Binding Anchors}" VerticalAlignment="Center">
-                  <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                      <StackPanel Orientation="Horizontal" Spacing="6" />
-                    </ItemsPanelTemplate>
-                  </ItemsControl.ItemsPanel>
-                  <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="vm:AnchorButton">
-                      <Button
-                        Classes="chip"
-                        Classes.current="{Binding IsCurrent}"
-                        Content="{Binding Name}"
-                        Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
-                        CommandParameter="{Binding}"
-                        l:KeyHints.Keys="{Binding Key}"
-                      />
-                    </DataTemplate>
-                  </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <!-- Many anchors: the row scrolls sideways (with the bar or Shift and the wheel). -->
+                <ScrollViewer
+                  x:Name="AnchorScroll"
+                  MaxWidth="440"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Disabled"
+                  VerticalAlignment="Center"
+                >
+                  <ItemsControl
+                    ItemsSource="{Binding Anchors}"
+                    VerticalAlignment="Center"
+                    Margin="0,0,0,2"
+                  >
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="6" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:AnchorButton">
+                        <Button
+                          Classes="chip"
+                          Classes.current="{Binding IsCurrent}"
+                          Content="{Binding Name}"
+                          Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
+                          CommandParameter="{Binding}"
+                          l:KeyHints.Keys="{Binding Key}"
+                        />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </ScrollViewer>
               </StackPanel>
             </StackPanel>
           </Border>

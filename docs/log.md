@@ -2,6 +2,14 @@
 
 Newest entry first.
 
+## 2026-12-14 – Live theme, anchor box, editor layout
+
+- The live zone has a theme choice below the title. It holds for the song on show and for this session only (`PresentationState.OverrideTheme`). Lyra does not save it. "Reset" loads the saved theme. A test covers this (`ThemeOverrideTests`).
+- The slides and anchors of the live zone stand in a light box (`Border.jumpBox`). The box is as high as its content, up to the free height of the pane, then it scrolls.
+- In full screen, the row of anchors scrolls sideways when it is wider than 440 px.
+- The control bar of full screen is more transparent: the new token `surface-acrylic` (55 %). The inner box is `surface-veil`.
+- The editor: the tag field looks like a text box. The tags are below the song text, above the remark. The theme choice is above the preview.
+
 ## 2026-12-14 – Release 1.0.0
 
 - `VERSION` is 1.0.0, on the request of the owner. The release notes name song tags, search lists, the list filter and the full screen overlay.

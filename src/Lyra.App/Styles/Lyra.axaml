@@ -218,7 +218,7 @@
   <!-- The controls of "full screen here". -->
   <!-- The controls of "full screen here": glass over a blurred copy of the song (BackdropBlur). -->
   <Style Selector="Border.overlayBar">
-    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceGlass}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceAcrylic}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Xl}" />
@@ -257,6 +257,10 @@
   </Style>
   <Style Selector="Button.songStep > TextBlock.icon">
     <Setter Property="FontSize" Value="18" />
+  </Style>
+  <!-- Inside the glass bar, the inner box is a veil, so that the blur shows through. -->
+  <Style Selector="Border.overlayBar Border.well">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceVeil}" />
   </Style>
   <Style Selector="Button.overlay">
     <Setter Property="Focusable" Value="False" />
@@ -456,6 +460,32 @@
   </Style>
   <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+  </Style>
+  <!-- The tag field of the editor looks like a text box. -->
+  <!-- The box around the slides and anchors of the live zone. -->
+  <Style Selector="Border.jumpBox">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceVeil}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Lg}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="VerticalAlignment" Value="Top" />
+  </Style>
+  <Style Selector="ComboBox.compact">
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Padding" Value="10,4" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <!-- The live theme differs from the saved theme of the song. -->
+  <Style Selector="ComboBox.override">
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.WarmBase}" />
+  </Style>
+  <Style Selector="AutoCompleteBox">
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
+    <Setter Property="Padding" Value="10,7" />
   </Style>
   <Style Selector="TextBox.search">
     <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeLg}" />

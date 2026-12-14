@@ -38,6 +38,8 @@ An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or
 - "Light" and "Dark" change the mode of the projector.
 - "Stop" ends the presentation.
 - The mouse wheel over the preview scrolls the text on the projector.
+- Below the title, you can choose another theme for this song on the spot. Lyra does not save it: it holds until you close Lyra. "Reset" loads the saved theme again.
+- When a song has many anchors, their list scrolls. In full screen, the row of anchors scrolls sideways.
 
 [keys] 1–9 :: Jump to an anchor
 [keys] Tab / Shift+Tab :: Next, previous anchor

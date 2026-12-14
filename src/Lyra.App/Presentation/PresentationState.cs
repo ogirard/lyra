@@ -23,6 +23,10 @@ public sealed partial class PresentationState : ObservableObject
     private DateTime _fadeStart;
     private DispatcherTimer? _splashTimer;
 
+    // Themes that the user chose in the live zone, by song id. They are not saved and stay
+    // until the app closes.
+    private readonly Dictionary<Guid, Guid> _themeOverrides = [];
+
     public PresentationState()
     {
         _timer = new DispatcherTimer(
@@ -77,6 +81,45 @@ public sealed partial class PresentationState : ObservableObject
     /// <summary>Gives the theme of a song. Set by the app at start.</summary>
     public Func<Song?, Theme>? ThemeResolver { get; set; }
 
+    /// <summary>Finds a theme by its id. Set by the app at start.</summary>
+    public Func<Guid, Theme?>? ThemeById { get; set; }
+
+    /// <summary>The song on show has a theme from the live zone, not its saved theme.</summary>
+    public bool HasThemeOverride => Song is not null && _themeOverrides.ContainsKey(Song.Id);
+
+    /// <summary>Shows the song on show with another theme, for this session only.</summary>
+    public void OverrideTheme(Guid themeId)
+    {
+        if (Song is null)
+        {
+            return;
+        }
+        _themeOverrides[Song.Id] = themeId;
+        ApplyTheme();
+    }
+
+    /// <summary>Shows the song on show with its saved theme again.</summary>
+    public void ResetTheme()
+    {
+        if (Song is not null && _themeOverrides.Remove(Song.Id))
+        {
+            ApplyTheme();
+        }
+    }
+
+    private Theme ThemeOf(Song song) =>
+        _themeOverrides.TryGetValue(song.Id, out var id) && ThemeById?.Invoke(id) is { } chosen
+            ? chosen
+            : ThemeResolver?.Invoke(song) ?? BuiltInThemes.Night;
+
+    private void ApplyTheme()
+    {
+        Theme = Song is null ? Theme : ThemeOf(Song);
+        OnPropertyChanged(nameof(HasThemeOverride));
+        OnPropertyChanged(nameof(Layout));
+        ScrollTo(Math.Min(_targetOffset, Layout?.MaxOffset ?? 0), animate: false);
+    }
+
     public bool IsLive => Song is not null;
 
     public Song? Next => Neighbor(+1);
@@ -104,7 +147,8 @@ public sealed partial class PresentationState : ObservableObject
         Song = song;
         SlideNames = ReadSlideNames(song);
         SlideIndex = 0;
-        Theme = ThemeResolver?.Invoke(song) ?? BuiltInThemes.Night;
+        Theme = ThemeOf(song);
+        OnPropertyChanged(nameof(HasThemeOverride));
         ShownSince = DateTimeOffset.Now;
         _timer.Stop();
         Offset = 0;
@@ -148,7 +192,7 @@ public sealed partial class PresentationState : ObservableObject
             SlideNames = ReadSlideNames(changed);
             SlideIndex = Math.Min(SlideIndex, SlideNames.Count - 1);
         }
-        Theme = ThemeResolver?.Invoke(Song) ?? Theme;
+        Theme = ThemeOf(Song);
         OnPropertyChanged(nameof(Layout));
         ScrollTo(Math.Min(_targetOffset, Layout?.MaxOffset ?? 0), animate: false);
     }

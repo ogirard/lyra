@@ -106,7 +106,7 @@ public static class ScreenshotCommand
                 KeyHints.AlwaysShow = false;
 
                 // 2c. Full screen here, with the controls.
-                var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 810 };
+                var here = new PresentationWindow(host.Presentation) { Width = 1440, Height = 640 };
                 var controls = new PresentationControls { DataContext = vm.Live };
                 here.AddControls(controls);
                 here.ShowOverlayNow();

@@ -53,6 +53,57 @@ public sealed partial class LiveViewModel : ObservableObject
             OnPropertyChanged(nameof(PreviousKey));
         };
         Loc.Instance.LanguageChanged += (_, _) => RefreshTexts();
+        host.StoreChanged += (_, _) => RebuildThemes();
+        host.StoreReplaced += (_, _) => RebuildThemes();
+        RebuildThemes();
+    }
+
+    private bool _syncingTheme;
+
+    /// <summary>All themes, for the theme choice of the live zone.</summary>
+    public ObservableCollection<ThemeChoice> ThemeChoices { get; } = [];
+
+    /// <summary>The theme of the song on show. A choice here holds for this session only.</summary>
+    [ObservableProperty]
+    public partial ThemeChoice? LiveTheme { get; set; }
+
+    public bool HasThemeOverride => State.HasThemeOverride;
+
+    partial void OnLiveThemeChanged(ThemeChoice? value)
+    {
+        if (_syncingTheme || value?.Id is not { } id || id == State.Theme?.Id)
+        {
+            return;
+        }
+        ActionTrail.Add("Live: theme for this session");
+        State.OverrideTheme(id);
+    }
+
+    [RelayCommand]
+    private void ResetTheme()
+    {
+        ActionTrail.Add("Live: reset theme");
+        State.ResetTheme();
+    }
+
+    private void RebuildThemes()
+    {
+        _syncingTheme = true;
+        ThemeChoices.Clear();
+        foreach (var theme in _host.Store.Themes)
+        {
+            ThemeChoices.Add(new ThemeChoice(theme.Id, theme.Name));
+        }
+        _syncingTheme = false;
+        SyncTheme();
+    }
+
+    private void SyncTheme()
+    {
+        _syncingTheme = true;
+        LiveTheme = ThemeChoices.FirstOrDefault(c => c.Id == State.Theme?.Id);
+        _syncingTheme = false;
+        OnPropertyChanged(nameof(HasThemeOverride));
     }
 
     public PresentationState State { get; }
@@ -63,6 +114,7 @@ public sealed partial class LiveViewModel : ObservableObject
     public bool IsLive => State.Song is not null;
     public bool HasAnchors => Anchors.Count > 0;
     public bool HasSlides => Slides.Count > 1;
+    public bool HasJumps => HasAnchors || HasSlides;
     public string SlidePosition => $"{State.SlideIndex + 1} / {Slides.Count}";
     public bool IsHere => Projector.IsHere;
 
@@ -108,6 +160,14 @@ public sealed partial class LiveViewModel : ObservableObject
         RefreshTexts();
         if (
             e.PropertyName
+            is nameof(PresentationState.Theme)
+                or nameof(PresentationState.HasThemeOverride)
+        )
+        {
+            SyncTheme();
+        }
+        if (
+            e.PropertyName
             is nameof(PresentationState.Song)
                 or nameof(PresentationState.Layout)
                 or nameof(PresentationState.Theme)
@@ -149,6 +209,7 @@ public sealed partial class LiveViewModel : ObservableObject
         Replace(Anchors, names, (i, name) => new AnchorButton(i, name));
         MarkCurrent(Anchors, State.CurrentAnchorIndex);
         OnPropertyChanged(nameof(HasAnchors));
+        OnPropertyChanged(nameof(HasJumps));
     }
 
     private void RebuildSlides()
@@ -156,6 +217,7 @@ public sealed partial class LiveViewModel : ObservableObject
         Replace(Slides, State.SlideNames, (i, name) => new SlideButton(i, name));
         MarkCurrent(Slides, State.SlideIndex);
         OnPropertyChanged(nameof(HasSlides));
+        OnPropertyChanged(nameof(HasJumps));
         OnPropertyChanged(nameof(SlidePosition));
     }
 

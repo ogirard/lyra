@@ -29,6 +29,7 @@ public sealed class AppHost
             Mode = settings.PresentationMode,
             ThemeResolver = store.ThemeFor,
         };
+        Presentation.ThemeById = id => Store.Themes.FirstOrDefault(t => t.Id == id);
         Pictures.Resolve = store.ImagePath;
         Attach(store);
     }

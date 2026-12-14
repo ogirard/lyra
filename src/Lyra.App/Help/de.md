@@ -38,6 +38,8 @@ Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“.
 - „Hell“ und „Dunkel“ wechseln den Modus des Beamers.
 - „Beenden“ beendet die Präsentation.
 - Das Mausrad über der Vorschau scrollt den Text auf dem Beamer.
+- Unter dem Titel wählst Du spontan ein anderes Theme für dieses Lied. Lyra speichert es nicht: Es gilt, bis Du Lyra schliesst. „Zurücksetzen“ lädt wieder das gespeicherte Theme.
+- Hat ein Lied viele Anker, scrollt ihre Liste. Im Vollbild scrollt die Reihe der Anker zur Seite.
 
 [keys] 1–9 :: Zum Anker springen
 [keys] Tab / Shift+Tab :: Nächster, voriger Anker

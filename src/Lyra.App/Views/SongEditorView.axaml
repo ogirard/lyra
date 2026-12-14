@@ -9,71 +9,16 @@
   x:DataType="vm:SongEditorViewModel"
 >
   <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="24,20,24,18">
-    <StackPanel Spacing="10">
-      <Grid ColumnDefinitions="110,12,*,12,200">
-        <StackPanel Spacing="4">
-          <TextBlock Classes="label" Text="{l:Tr editor.number}" />
-          <TextBox Text="{Binding Number}" />
-        </StackPanel>
-        <StackPanel Grid.Column="2" Spacing="4">
-          <TextBlock Classes="label" Text="{l:Tr editor.title}" />
-          <TextBox x:Name="TitleBox" Text="{Binding Title}" />
-        </StackPanel>
-        <StackPanel Grid.Column="4" Spacing="4">
-          <TextBlock Classes="label" Text="{l:Tr editor.theme}" />
-          <ComboBox
-            ItemsSource="{Binding ThemeChoices}"
-            SelectedItem="{Binding SelectedTheme}"
-            HorizontalAlignment="Stretch"
-            MinWidth="0"
-          />
-        </StackPanel>
-      </Grid>
-      <!-- Tags: a badge with "x" for each tag, then a field. "#tag" and Enter adds a tag. -->
+    <Grid ColumnDefinitions="110,12,*">
       <StackPanel Spacing="4">
-        <TextBlock Classes="label" Text="{l:Tr tags.label}" />
-        <WrapPanel>
-          <ItemsControl ItemsSource="{Binding Tags}" VerticalAlignment="Center">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <WrapPanel />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="vm:TagItem">
-                <Border Classes="tagBadge">
-                  <StackPanel Orientation="Horizontal" Spacing="2">
-                    <TextBlock
-                      Text="{Binding Label}"
-                      FontSize="12"
-                      FontWeight="Medium"
-                      Foreground="{DynamicResource Lyra.AccentStrong}"
-                      VerticalAlignment="Center"
-                    />
-                    <Button
-                      Classes="tagRemove"
-                      Click="OnRemoveTag"
-                      ToolTip.Tip="{l:Tr tags.remove}"
-                    >
-                      <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="9" />
-                    </Button>
-                  </StackPanel>
-                </Border>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-          <AutoCompleteBox
-            x:Name="TagBox"
-            Width="180"
-            Margin="0,0,0,6"
-            MinimumPrefixLength="1"
-            FilterMode="Custom"
-            PlaceholderText="{l:Tr tags.placeholder}"
-            VerticalAlignment="Center"
-          />
-        </WrapPanel>
+        <TextBlock Classes="label" Text="{l:Tr editor.number}" />
+        <TextBox Text="{Binding Number}" />
       </StackPanel>
-    </StackPanel>
+      <StackPanel Grid.Column="2" Spacing="4">
+        <TextBlock Classes="label" Text="{l:Tr editor.title}" />
+        <TextBox x:Name="TitleBox" Text="{Binding Title}" />
+      </StackPanel>
+    </Grid>
 
     <!-- Toolbar -->
     <WrapPanel Grid.Row="1" Margin="0,14,0,6">
@@ -129,6 +74,49 @@
 
     <Grid Grid.Row="4" Margin="0,12,0,0" ColumnDefinitions="*,16,256">
       <StackPanel Spacing="8">
+        <!-- Tags: a badge with "x" for each tag, then a field. "#tag" and Enter adds a tag. -->
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="{l:Tr tags.label}" />
+          <WrapPanel>
+            <ItemsControl ItemsSource="{Binding Tags}" VerticalAlignment="Center">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TagItem">
+                  <Border Classes="tagBadge">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                      <TextBlock
+                        Text="{Binding Label}"
+                        FontSize="12"
+                        FontWeight="Medium"
+                        Foreground="{DynamicResource Lyra.AccentStrong}"
+                        VerticalAlignment="Center"
+                      />
+                      <Button
+                        Classes="tagRemove"
+                        Click="OnRemoveTag"
+                        ToolTip.Tip="{l:Tr tags.remove}"
+                      >
+                        <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="9" />
+                      </Button>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <AutoCompleteBox
+              x:Name="TagBox"
+              Width="180"
+              MinimumPrefixLength="1"
+              FilterMode="Custom"
+              PlaceholderText="{l:Tr tags.placeholder}"
+              VerticalAlignment="Center"
+            />
+          </WrapPanel>
+        </StackPanel>
         <StackPanel Spacing="4">
           <TextBlock Classes="label" Text="{l:Tr editor.remark}" />
           <TextBox
@@ -143,24 +131,34 @@
         </StackPanel>
         <TextBlock Classes="quiet" Text="{l:Tr editor.help}" TextWrapping="Wrap" />
       </StackPanel>
-      <Border
-        Grid.Column="2"
-        Width="256"
-        Height="144"
-        CornerRadius="{StaticResource Lyra.Radius.Md}"
-        ClipToBounds="True"
-        BorderBrush="{DynamicResource Lyra.LineSoft}"
-        BorderThickness="1"
-        VerticalAlignment="Top"
-      >
-        <p:SongCanvas
-          x:Name="Preview"
-          Song="{Binding PreviewSong}"
-          SongTheme="{Binding PreviewTheme}"
-          Mode="{Binding PreviewMode}"
-          ShowIndicator="True"
-        />
-      </Border>
+      <StackPanel Grid.Column="2" Spacing="8">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="label" Text="{l:Tr editor.theme}" />
+          <ComboBox
+            ItemsSource="{Binding ThemeChoices}"
+            SelectedItem="{Binding SelectedTheme}"
+            HorizontalAlignment="Stretch"
+            MinWidth="0"
+          />
+        </StackPanel>
+        <Border
+          Width="256"
+          Height="144"
+          CornerRadius="{StaticResource Lyra.Radius.Md}"
+          ClipToBounds="True"
+          BorderBrush="{DynamicResource Lyra.LineSoft}"
+          BorderThickness="1"
+          VerticalAlignment="Top"
+        >
+          <p:SongCanvas
+            x:Name="Preview"
+            Song="{Binding PreviewSong}"
+            SongTheme="{Binding PreviewTheme}"
+            Mode="{Binding PreviewMode}"
+            ShowIndicator="True"
+          />
+        </Border>
+      </StackPanel>
     </Grid>
 
     <Grid Grid.Row="5" Margin="0,14,0,0" ColumnDefinitions="*,Auto">
