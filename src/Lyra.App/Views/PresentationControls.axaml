@@ -32,7 +32,7 @@
 
           <Border Classes="well" Padding="12,10">
             <StackPanel Spacing="8">
-              <Grid ColumnDefinitions="*,Auto,Auto">
+              <Grid ColumnDefinitions="*,Auto">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                   <TextBlock Classes="songIcon" FontSize="14" />
                   <TextBlock
@@ -49,20 +49,6 @@
                   Margin="16,0,0,0"
                   VerticalAlignment="Center"
                 />
-                <Button
-                  Grid.Column="2"
-                  Classes="overlay small"
-                  Margin="10,-4,0,-4"
-                  Command="{Binding ToggleControlsCommand}"
-                  ToolTip.Tip="{l:Tr live.controls.hideTip}"
-                  l:KeyHints.Keys="C"
-                >
-                  <TextBlock
-                    Classes="icon"
-                    Text="{StaticResource Icon.HideControls}"
-                    FontSize="12"
-                  />
-                </Button>
               </Grid>
               <StackPanel Orientation="Horizontal" Spacing="6">
                 <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasSlides}">
@@ -175,18 +161,31 @@
 
           <Border Width="1" Margin="2,6" Background="{DynamicResource Lyra.LineSoft}" />
           <StackPanel Spacing="6" VerticalAlignment="Center">
-            <Button
-              Classes="overlay"
-              HorizontalAlignment="Stretch"
-              Command="{Binding ToggleBlankCommand}"
-              ToolTip.Tip="{l:Tr live.blankTip}"
-              l:KeyHints.Keys="B"
-            >
-              <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
-                <TextBlock Text="{l:Tr live.blank}" />
-              </StackPanel>
-            </Button>
+            <!-- Top right: blank, and the controls off. -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+              <Button
+                Classes="overlay"
+                HorizontalAlignment="Stretch"
+                Command="{Binding ToggleBlankCommand}"
+                ToolTip.Tip="{l:Tr live.blankTip}"
+                l:KeyHints.Keys="B"
+              >
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
+                  <TextBlock Text="{l:Tr live.blank}" />
+                </StackPanel>
+              </Button>
+              <Button
+                Grid.Column="1"
+                Classes="overlay"
+                VerticalAlignment="Stretch"
+                Command="{Binding ToggleControlsCommand}"
+                ToolTip.Tip="{l:Tr live.controls.hideTip}"
+                l:KeyHints.Keys="C"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.HideControls}" />
+              </Button>
+            </Grid>
             <!-- Full screen: leave it. In the normal window: switch to full screen. -->
             <Button
               Classes="overlay"
