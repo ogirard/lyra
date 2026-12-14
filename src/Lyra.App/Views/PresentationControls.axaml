@@ -76,6 +76,7 @@
                   <Border Width="1" Margin="4,4" Background="{DynamicResource Lyra.LineSoft}" />
                 </StackPanel>
                 <Button
+                  x:Name="TopButton"
                   Classes="overlay"
                   Command="{Binding TopCommand}"
                   ToolTip.Tip="{l:Tr live.top}"
@@ -114,9 +115,11 @@
                   IsVisible="{Binding HasAnchors}"
                 />
                 <!-- Many anchors: the row scrolls sideways (with the bar or Shift and the wheel).
-                     It follows the current anchor. The bottom margin keeps the chips off the bar. -->
+                     It follows the current anchor. The chips stand at the top, the scroll bar below them. -->
+                <!-- As high as a button, so that the bar keeps its height with anchors. -->
                 <ScrollViewer
                   x:Name="AnchorScroll"
+                  Height="{Binding #TopButton.Bounds.Height}"
                   MaxWidth="440"
                   HorizontalScrollBarVisibility="Auto"
                   VerticalScrollBarVisibility="Disabled"
@@ -124,8 +127,8 @@
                 >
                   <ItemsControl
                     ItemsSource="{Binding Anchors}"
-                    VerticalAlignment="Center"
-                    Margin="0,4,0,10"
+                    VerticalAlignment="Top"
+                    Margin="0,1,0,0"
                   >
                     <ItemsControl.ItemsPanel>
                       <ItemsPanelTemplate>
@@ -184,7 +187,7 @@
                 ToolTip.Tip="{l:Tr live.controls.hideTip}"
                 l:KeyHints.Keys="C"
               >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.HideControls}" />
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" />
               </Button>
             </Grid>
             <!-- Full screen: leave it. In the normal window: switch to full screen. -->
