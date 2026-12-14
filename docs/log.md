@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## 2026-12-14 – Release 1.2.0
+
+- VERSION 1.2.0 and the release notes.
+
 ## 2026-12-14 – Phone remote
 
 - A phone in the same network controls the presentation. The phone page shows the same controls as the live zone: preview, slides, anchors, scroll, previous and next song, theme, controls, blank, mode, stop, and where the song shows. ADR 0011.

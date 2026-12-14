@@ -1,4 +1,8 @@
 {
+  "1.2.0": {
+    "de": "Neu: die Handy-Fernbedienung. Schalte sie in den Einstellungen ein und scanne den QR-Code im Live-Bereich. Das Handy zeigt die gleichen Knöpfe wie der Live-Bereich, mit Vorschau. Es braucht keine App, nur das gleiche Netzwerk wie der PC. Ein geheimer Schlüssel im QR-Code schützt die Fernbedienung. Beim ersten Start fragt Windows, ob Lyra im Netzwerk erreichbar sein darf: Erlaube es für private Netzwerke.",
+    "en": "New: the phone remote. Switch it on in the settings and scan the QR code in the live zone. The phone shows the same buttons as the live zone, with a preview. It needs no app, only the same network as the PC. A secret key in the QR code protects the remote. At the first start, Windows asks if Lyra can be reached in the network: allow it for private networks."
+  },
   "1.1.0": {
     "de": "Im Live-Bereich wählst Du spontan ein anderes Theme für ein Lied. Lyra speichert es nicht, und «Zurücksetzen» lädt das gespeicherte Theme. Die Anker stehen in einer Box und scrollen bei vielen Ankern mit dem aktuellen Anker mit. Im Vollbild ist die Leiste aus Glas klarer, und oben links stehen Nummer und Titel. «Steuerung» (Taste C) schaltet die Steuerung im Vollbild aus. Neue Seiten und Anker bekommen im Editor einen Namen, und die Tags stehen unter dem Liedtext.",
     "en": "In the live zone, you can choose another theme for a song on the spot. Lyra does not save it, and “Reset” loads the saved theme. The anchors stand in a box and, with many anchors, scroll with the current anchor. In full screen, the glass bar is clearer, and the number and title show at the top left. “Controls” (key C) switches the controls in full screen off. New slides and anchors get a name in the editor, and the tags stand below the song text."
