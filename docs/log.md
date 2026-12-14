@@ -7,6 +7,7 @@ Newest entry first.
 - A new switch turns the controls of "full screen here" on or off: "Steuerung" in the live zone, a small button right of "Leer" in the control bar, and the key C. It is part of the presentation state (`ControlsOn`) and holds for the session. When the controls are off, a mouse move shows only a small flat button "Steuerung zeigen" at the bottom centre. The song title at the top left goes with the controls.
 - The anchor row of the control bar and the list of the live zone scroll to the current anchor (`FollowCurrent`).
 - The anchor chips of the control bar have more space above the scroll bar.
+- The inner area of the control bar has a minimum width of 660 px, so the bar keeps its width for most songs. Many slides or anchors make it wider.
 - New screenshots `here-off-*`.
 
 ## 2026-12-14 – Live theme, anchor box, editor layout

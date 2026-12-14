@@ -30,7 +30,8 @@
             <TextBlock Classes="icon" Text="{StaticResource Icon.SongPrevious}" />
           </Button>
 
-          <Border Classes="well" Padding="12,10">
+          <!-- A steady width for most songs. Many anchors or slides make it wider, up to the anchor row limit. -->
+          <Border Classes="well" Padding="12,10" MinWidth="660">
             <StackPanel Spacing="8">
               <Grid ColumnDefinitions="*,Auto">
                 <StackPanel Orientation="Horizontal" Spacing="8">
