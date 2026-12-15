@@ -220,7 +220,7 @@
       IsVisible="{Binding IsLive}"
     >
       <!-- The previous and the next song stand outside. The group in the middle moves in the song on show. -->
-      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
         <Button
           Classes="songStep"
           Command="{Binding PreviousSongCommand}"
@@ -230,8 +230,8 @@
         >
           <TextBlock Classes="icon" Text="{StaticResource Icon.SongPrevious}" />
         </Button>
-        <Border Grid.Column="1" Classes="well" Padding="6">
-          <StackPanel Spacing="6">
+        <Border Grid.Column="1" Classes="well" Padding="8">
+          <StackPanel Spacing="8">
             <Grid ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding HasSlides}">
               <Button
                 Classes="icon"
@@ -261,7 +261,7 @@
                 <TextBlock Classes="icon" Text="{StaticResource Icon.SlideNext}" />
               </Button>
             </Grid>
-            <UniformGrid Columns="4" ColumnSpacing="4">
+            <UniformGrid Columns="4" ColumnSpacing="8">
               <Button
                 Classes="icon"
                 HorizontalAlignment="Stretch"
@@ -369,10 +369,9 @@
           </StackPanel>
         </ToggleButton>
       </Grid>
-      <Grid ColumnDefinitions="*,*,*">
+      <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
         <Button
           HorizontalAlignment="Stretch"
-          Margin="0,0,4,0"
           Command="{Binding ToggleBlankCommand}"
           l:KeyHints.Keys="B"
           ToolTip.Tip="{l:Tr live.blankTip}"
@@ -388,7 +387,6 @@
         <Button
           Grid.Column="1"
           HorizontalAlignment="Stretch"
-          Margin="2,0"
           Command="{Binding ToggleModeCommand}"
           ToolTip.Tip="{l:Tr live.modeTip}"
         >
@@ -413,7 +411,6 @@
           Grid.Column="2"
           Classes="danger"
           HorizontalAlignment="Stretch"
-          Margin="4,0,0,0"
           Command="{Binding StopCommand}"
           l:KeyHints.Keys="Esc"
           ToolTip.Tip="{l:Tr live.stopTip}"

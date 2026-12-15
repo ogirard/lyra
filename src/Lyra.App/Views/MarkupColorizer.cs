@@ -8,7 +8,7 @@ using Lyra.Core.Markup;
 namespace Lyra.App.Views;
 
 /// <summary>
-/// Colours the song markup in the editor: tags quiet, anchors warm, slides and pictures in the
+/// Colours the song markup in the editor: tags quiet, anchors warm, slides, pictures, backgrounds and notes in the
 /// accent colour, and the styled text bold, italic or quiet as on the projector. The spans come from <see cref="MarkupHighlighter"/>.
 /// </summary>
 public sealed class MarkupColorizer : DocumentColorizingTransformer
@@ -57,7 +57,14 @@ public sealed class MarkupColorizer : DocumentColorizingTransformer
                         );
                         break;
                     case MarkupSpanKind.ImageTag:
+                    case MarkupSpanKind.BackgroundTag:
+                    case MarkupSpanKind.Note:
                         props.SetForegroundBrush(image);
+                        break;
+                    case MarkupSpanKind.Quote:
+                        props.SetTypeface(
+                            new Typeface(face.FontFamily, FontStyle.Italic, face.Weight)
+                        );
                         break;
                     case MarkupSpanKind.Bold:
                         props.SetTypeface(

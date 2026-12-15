@@ -87,6 +87,10 @@ public sealed partial class ThemesViewModel : ObservableObject
         !IsEditing && Selected is { } t && !IsDefault && !BuiltInThemes.Contains(t.Id);
     public bool IsViewing => !IsEditing;
 
+    /// <summary>A built-in theme that differs from the theme as Lyra ships it.</summary>
+    public bool CanReset =>
+        !IsEditing && Selected is { } t && BuiltInThemes.Original(t.Id) is { } o && o != t;
+
     /// <summary>A song with a title, a refrain and an aside, so the preview shows each style.</summary>
     private static Song SampleSong() =>
         Song.Create(1, Loc.T("themes.sample.title"), Loc.T("themes.sample.text"));
@@ -113,12 +117,14 @@ public sealed partial class ThemesViewModel : ObservableObject
         }
         OnPropertyChanged(nameof(IsDefault));
         OnPropertyChanged(nameof(CanDelete));
+        OnPropertyChanged(nameof(CanReset));
     }
 
     partial void OnIsEditingChanged(bool value)
     {
         OnPropertyChanged(nameof(IsViewing));
         OnPropertyChanged(nameof(CanDelete));
+        OnPropertyChanged(nameof(CanReset));
     }
 
     private void Load(Theme value)
@@ -219,6 +225,27 @@ public sealed partial class ThemesViewModel : ObservableObject
         var index = Themes.IndexOf(Themes.First(t => t.Id == theme.Id));
         Themes[index] = theme;
         Selected = theme;
+        _host.Presentation.Refresh();
+    }
+
+    /// <summary>Gives a built-in theme the look that Lyra ships. The toast can undo it.</summary>
+    [RelayCommand]
+    private void Reset()
+    {
+        if (!CanReset || Selected is not { } old || BuiltInThemes.Original(old.Id) is not { } fresh)
+        {
+            return;
+        }
+        Replace(fresh);
+        ActionTrail.Add("Themes: reset");
+        _toast(Loc.F("themes.wasReset", fresh.Name), () => Replace(old));
+    }
+
+    private void Replace(Theme theme)
+    {
+        _host.Store.SaveTheme(theme);
+        Reload();
+        Selected = Themes.FirstOrDefault(t => t.Id == theme.Id);
         _host.Presentation.Refresh();
     }
 

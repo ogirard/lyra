@@ -2,7 +2,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Media.TextFormatting;
+using Lyra.Core.Markup;
 using Lyra.Core.Model;
 
 namespace Lyra.App.Presentation;
@@ -132,8 +134,14 @@ public sealed class SongCanvas : Control
         }
         var theme = SongTheme ?? BuiltInThemes.Night;
         var colors = theme.Colors(Mode);
-        context.FillRectangle(SongLayoutEngine.Brush(colors.Background), bounds);
-        DrawBackground(context, bounds, colors);
+        var ground = Ground(colors);
+        context.FillRectangle(ground, bounds);
+        DrawCover(
+            context,
+            bounds,
+            Pictures.Get(colors.BackgroundImage),
+            colors.BackgroundImageOpacity
+        );
 
         var scale = bounds.Height / Lyra.Core.Model.Theme.ReferenceHeight;
         var aspect = bounds.Width / bounds.Height;
@@ -185,6 +193,20 @@ public sealed class SongCanvas : Control
         }
 
         var layout = SongLayoutEngine.Layout(song, Slide, theme, Mode, aspect);
+        // The background picture of the slide, under a veil of the theme background. It fades with
+        // the text, so "blank" shows the plain theme background.
+        if (layout.Background is { } slideGround && Pictures.Get(slideGround.Key) is { } cover)
+        {
+            using (context.PushOpacity(Math.Clamp(TextOpacity, 0, 1)))
+            {
+                DrawCover(context, bounds, cover, 1);
+                using (context.PushOpacity(slideGround.Dim / 100.0))
+                {
+                    context.FillRectangle(ground, bounds);
+                }
+            }
+        }
+
         using (context.PushTransform(Matrix.CreateScale(scale, scale)))
         using (context.PushOpacity(Math.Clamp(TextOpacity, 0, 1)))
         {
@@ -194,6 +216,14 @@ public sealed class SongCanvas : Control
                     SongLayoutEngine.Brush(colors.TitleBackground),
                     layout.TitleBand
                 );
+                // A thin line in the accent colour closes the band.
+                using (context.PushOpacity(0.7))
+                {
+                    context.FillRectangle(
+                        SongLayoutEngine.Brush(colors.Accent),
+                        new Rect(0, layout.TitleBand.Height - 3, layout.Width, 3)
+                    );
+                }
                 var x = layout.TextArea.X;
                 if (layout.Number is { } n)
                 {
@@ -206,33 +236,87 @@ public sealed class SongCanvas : Control
                 );
             }
 
-            using (
-                context.PushClip(
-                    new Rect(0, layout.TextArea.Y - 8, layout.Width, layout.TextArea.Height + 16)
-                )
-            )
+            // The text fades out at the top and the bottom edge of the text area.
+            var window = new Rect(
+                0,
+                layout.TextArea.Y - FadeTop,
+                layout.Width,
+                layout.TextArea.Height + FadeTop + FadeBottom
+            );
+            using (context.PushClip(window))
+            using (context.PushOpacityMask(EdgeFade(window.Height), window))
             {
                 var top = layout.TextArea.Y - Offset;
                 var accent = SongLayoutEngine.Brush(colors.Accent);
                 var bar = theme.RefrainStyle is RefrainStyle.AccentBar or RefrainStyle.BoldAndBar;
-                foreach (var line in layout.Lines)
+                var barWidth = theme.FontSize * 0.09;
+                foreach (var block in layout.Blocks)
                 {
-                    var y = top + line.Top;
-                    if (y > layout.TextArea.Bottom + 8 || y + line.Height < layout.TextArea.Y - 8)
+                    var y = top + block.Top;
+                    if (y > window.Bottom || y + block.Height < window.Y)
                     {
                         continue;
                     }
-                    if (line.Refrain && bar)
+                    var area = new Rect(layout.TextArea.X, y, layout.TextArea.Width, block.Height);
+                    var radius = theme.FontSize * 0.22;
+                    switch (block.Kind)
                     {
-                        context.FillRectangle(
-                            accent,
-                            new Rect(
-                                layout.TextArea.X,
-                                y + line.Height * 0.12,
-                                theme.FontSize * 0.09,
-                                line.Height * 0.76
-                            )
-                        );
+                        case RunStyle.Refrain when bar:
+                            var inset = theme.FontSize * theme.LineHeight * 0.14;
+                            context.DrawRectangle(
+                                accent,
+                                null,
+                                new RoundedRect(
+                                    new Rect(area.X, y + inset, barWidth, block.Height - 2 * inset),
+                                    barWidth / 2
+                                )
+                            );
+                            break;
+                        case RunStyle.Note:
+                            // A soft fill and a thin frame in the accent colour.
+                            using (context.PushOpacity(0.16))
+                            {
+                                context.DrawRectangle(accent, null, new RoundedRect(area, radius));
+                            }
+                            using (context.PushOpacity(0.45))
+                            {
+                                context.DrawRectangle(
+                                    null,
+                                    new Pen(accent, 2),
+                                    new RoundedRect(area.Deflate(1), radius)
+                                );
+                            }
+                            break;
+                        case RunStyle.Quote:
+                            // A soft fill in the text colour and a strong bar at the left.
+                            using (context.PushOpacity(0.07))
+                            {
+                                context.DrawRectangle(
+                                    SongLayoutEngine.Brush(colors.Text),
+                                    null,
+                                    new RoundedRect(area, radius)
+                                );
+                            }
+                            context.DrawRectangle(
+                                accent,
+                                null,
+                                new RoundedRect(
+                                    new Rect(area.X, y, barWidth * 1.6, block.Height),
+                                    radius,
+                                    0,
+                                    0,
+                                    radius
+                                )
+                            );
+                            break;
+                    }
+                }
+                foreach (var line in layout.Lines)
+                {
+                    var y = top + line.Top;
+                    if (y > window.Bottom || y + line.Height < window.Y)
+                    {
+                        continue;
                     }
                     if (line.Picture is { } picture)
                     {
@@ -265,9 +349,51 @@ public sealed class SongCanvas : Control
         }
     }
 
-    private static void DrawBackground(DrawingContext context, Rect bounds, ThemeColors colors)
+    // The text is fully visible in the text area. It fades over these reference pixels outside it.
+    private const double FadeTop = 40;
+    private const double FadeBottom = 30;
+
+    private static IBrush EdgeFade(double height) =>
+        new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
+            GradientStops =
+            {
+                new GradientStop(Colors.Transparent, 0),
+                new GradientStop(Colors.Black, FadeTop / height),
+                new GradientStop(Colors.Black, 1 - (FadeBottom + 10) / height),
+                new GradientStop(Colors.Transparent, 1),
+            },
+        };
+
+    // The background of a theme: one colour, or a soft gradient from the top to the bottom.
+    private static IBrush Ground(ThemeColors colors)
     {
-        if (Pictures.Get(colors.BackgroundImage) is not { } image)
+        if (
+            !Color.TryParse(colors.Background, out var from)
+            || !Color.TryParse(colors.BackgroundEnd, out var to)
+        )
+        {
+            return SongLayoutEngine.Brush(colors.Background);
+        }
+        return new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
+            GradientStops = { new GradientStop(from, 0), new GradientStop(to, 1) },
+        };
+    }
+
+    // Draws a picture so that it covers the bounds.
+    private static void DrawCover(
+        DrawingContext context,
+        Rect bounds,
+        Bitmap? image,
+        double opacity
+    )
+    {
+        if (image is null)
         {
             return;
         }
@@ -275,7 +401,8 @@ public sealed class SongCanvas : Control
         var fill = Math.Max(bounds.Width / size.Width, bounds.Height / size.Height);
         var w = size.Width * fill;
         var h = size.Height * fill;
-        using (context.PushOpacity(Math.Clamp(colors.BackgroundImageOpacity, 0, 1)))
+        using (context.PushClip(bounds))
+        using (context.PushOpacity(Math.Clamp(opacity, 0, 1)))
         {
             context.DrawImage(
                 image,

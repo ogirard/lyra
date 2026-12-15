@@ -59,6 +59,20 @@ public sealed partial class SongEditorViewModel : ObservableObject
         }
     }
 
+    /// <summary>Copies a picture into the data folder and returns the tag of a slide background, or null after an error.</summary>
+    public string? ImportBackground(string path)
+    {
+        try
+        {
+            return new SlideBackground(_host.Store.ImportImage(path)).Tag;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Error = Loc.F("image.error", ex.Message);
+            return null;
+        }
+    }
+
     public event EventHandler<Song?>? Closed;
 
     public ObservableCollection<ThemeChoice> ThemeChoices { get; }

@@ -24,6 +24,7 @@ public static partial class MarkupParser
         private List<DocLine> _lines = [];
         private List<Run> _runs = [];
         private string _slideName = "";
+        private SlideBackground? _background;
         private Styles _styles = new();
         private int _pos;
         private bool _afterBlock;
@@ -101,6 +102,14 @@ public static partial class MarkupParser
                     Flush();
                     _styles.Aside = Step(_styles.Aside, closing);
                     return true;
+                case "note":
+                    Flush();
+                    _styles.Note = Step(_styles.Note, closing);
+                    return true;
+                case "quote":
+                    Flush();
+                    _styles.Quote = Step(_styles.Quote, closing);
+                    return true;
                 case "indent":
                     Flush();
                     Indent(closing, ReadInt(attrs, "n"));
@@ -134,6 +143,20 @@ public static partial class MarkupParser
                     {
                         StartBlock();
                         _lines.Add(DocLine.Picture(image));
+                        EndBlock();
+                    }
+                    return true;
+                case "background":
+                    if (!closing)
+                    {
+                        StartBlock();
+                        if (Attribute(attrs, "key")?.Trim() is { Length: > 0 } key)
+                        {
+                            var dim = int.TryParse(Attribute(attrs, "dim")?.Trim(), out var d)
+                                ? Math.Clamp(d, 0, 100)
+                                : SlideBackground.DefaultDim;
+                            _background = new SlideBackground(key, dim);
+                        }
                         EndBlock();
                     }
                     return true;
@@ -180,11 +203,17 @@ public static partial class MarkupParser
         private void EndSlide()
         {
             // An empty first slide means the text starts with a slide tag: that slide is the first.
-            if (_lines.Count > 0 || _slides.Count > 0 || _slideName.Length > 0)
+            if (
+                _lines.Count > 0
+                || _slides.Count > 0
+                || _slideName.Length > 0
+                || _background is not null
+            )
             {
-                _slides.Add(new Slide(_slideName, _lines));
+                _slides.Add(new Slide(_slideName, _lines, _background));
             }
             _lines = [];
+            _background = null;
         }
 
         private void EndBlock()
@@ -212,13 +241,17 @@ public static partial class MarkupParser
         public int Italic;
         public int Refrain;
         public int Aside;
+        public int Note;
+        public int Quote;
         public readonly Stack<int> Indents = new();
 
         public RunStyle Style =>
             (Bold > 0 ? RunStyle.Bold : RunStyle.None)
             | (Italic > 0 ? RunStyle.Italic : RunStyle.None)
             | (Refrain > 0 ? RunStyle.Refrain : RunStyle.None)
-            | (Aside > 0 ? RunStyle.Aside : RunStyle.None);
+            | (Aside > 0 ? RunStyle.Aside : RunStyle.None)
+            | (Note > 0 ? RunStyle.Note : RunStyle.None)
+            | (Quote > 0 ? RunStyle.Quote : RunStyle.None);
 
         public int Indent => Indents.Count > 0 ? Indents.Peek() : 0;
     }

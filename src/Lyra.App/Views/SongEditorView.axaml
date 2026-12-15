@@ -20,40 +20,99 @@
       </StackPanel>
     </Grid>
 
-    <!-- Toolbar -->
-    <WrapPanel Grid.Row="1" Margin="0,14,0,6">
-      <WrapPanel.Styles>
-        <!-- Narrow tool buttons (B, I, →) get the same width, so that each glyph is visible. -->
-        <Style Selector="Button.subtle">
-          <Setter Property="MinWidth" Value="36" />
-          <Setter Property="HorizontalContentAlignment" Value="Center" />
-        </Style>
-      </WrapPanel.Styles>
-      <Button Classes="subtle" Click="OnRefrain" ToolTip.Tip="{l:Tr editor.tool.refrainTip}">
-        <TextBlock Text="{l:Tr editor.tool.refrain}" FontWeight="SemiBold" />
-      </Button>
-      <Button Classes="subtle" Click="OnAside" ToolTip.Tip="{l:Tr editor.tool.asideTip}">
-        <TextBlock Text="{l:Tr editor.tool.aside}" FontStyle="Italic" />
-      </Button>
-      <Button Classes="subtle" Click="OnAnchor" ToolTip.Tip="{l:Tr editor.tool.anchorTip}">
-        <TextBlock Text="{l:Tr editor.tool.anchor}" />
-      </Button>
-      <Button Classes="subtle" Click="OnSlide" ToolTip.Tip="{l:Tr editor.tool.slideTip}">
-        <TextBlock Text="{l:Tr editor.tool.slide}" />
-      </Button>
-      <Button Classes="subtle" Click="OnImage" ToolTip.Tip="{l:Tr editor.tool.imageTip}">
-        <TextBlock Text="{l:Tr editor.tool.image}" />
-      </Button>
-      <Border Width="1" Margin="6,6" Background="{DynamicResource Lyra.LineSoft}" />
-      <Button Classes="subtle" Click="OnBold" ToolTip.Tip="{l:Tr editor.tool.bold}">
-        <TextBlock Classes="icon" Text="{StaticResource Icon.Bold}" FontSize="15" />
-      </Button>
-      <Button Classes="subtle" Click="OnItalic" ToolTip.Tip="{l:Tr editor.tool.italic}">
-        <TextBlock Classes="icon" Text="{StaticResource Icon.Italic}" FontSize="15" />
-      </Button>
-      <Button Classes="subtle" Click="OnIndent" ToolTip.Tip="{l:Tr editor.tool.indent}">
-        <TextBlock Text="→" />
-      </Button>
+    <!-- Toolbar: three groups. Format changes the selected text. Navigation adds a jump target.
+         Insert adds an object: a picture, a background, a note or a quote panel. -->
+    <WrapPanel Grid.Row="1" Margin="0,14,0,0">
+      <StackPanel Spacing="4" Margin="0,0,12,8">
+        <TextBlock Classes="label" Text="{l:Tr editor.group.format}" />
+        <Border Classes="toolGroup">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Classes="tool" Click="OnRefrain" ToolTip.Tip="{l:Tr editor.tool.refrainTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Refrain}" />
+                <TextBlock Text="{l:Tr editor.tool.refrain}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tool" Click="OnAside" ToolTip.Tip="{l:Tr editor.tool.asideTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Aside}" />
+                <TextBlock Text="{l:Tr editor.tool.aside}" />
+              </StackPanel>
+            </Button>
+            <Border Classes="toolSep" />
+            <Button Classes="tool" Click="OnBold" ToolTip.Tip="{l:Tr editor.tool.bold}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Bold}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tool" Click="OnItalic" ToolTip.Tip="{l:Tr editor.tool.italic}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Italic}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tool" Click="OnIndent" ToolTip.Tip="{l:Tr editor.tool.indent}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Indent}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Spacing="4" Margin="0,0,12,8">
+        <TextBlock Classes="label" Text="{l:Tr editor.group.navigation}" />
+        <Border Classes="toolGroup">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Classes="tool" Click="OnSlide" ToolTip.Tip="{l:Tr editor.tool.slideTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Slide}" />
+                <TextBlock Text="{l:Tr editor.tool.slide}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tool" Click="OnAnchor" ToolTip.Tip="{l:Tr editor.tool.anchorTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Anchor}" />
+                <TextBlock Text="{l:Tr editor.tool.anchor}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+      <StackPanel Spacing="4" Margin="0,0,12,8">
+        <TextBlock Classes="label" Text="{l:Tr editor.group.insert}" />
+        <Border Classes="toolGroup">
+          <StackPanel Orientation="Horizontal" Spacing="2">
+            <Button Classes="tool" Click="OnImage" ToolTip.Tip="{l:Tr editor.tool.imageTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Image}" />
+                <TextBlock Text="{l:Tr editor.tool.image}" />
+              </StackPanel>
+            </Button>
+            <Button
+              Classes="tool"
+              Click="OnBackground"
+              ToolTip.Tip="{l:Tr editor.tool.backgroundTip}"
+            >
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Background}" />
+                <TextBlock Text="{l:Tr editor.tool.background}" />
+              </StackPanel>
+            </Button>
+            <Border Classes="toolSep" />
+            <Button Classes="tool" Click="OnNote" ToolTip.Tip="{l:Tr editor.tool.noteTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Note}" />
+                <TextBlock Text="{l:Tr editor.tool.note}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="tool" Click="OnQuote" ToolTip.Tip="{l:Tr editor.tool.quoteTip}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Quote}" />
+                <TextBlock Text="{l:Tr editor.tool.quote}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+        </Border>
+      </StackPanel>
     </WrapPanel>
 
     <TextBlock Grid.Row="2" Classes="label" Text="{l:Tr editor.text}" Margin="0,0,0,4" />

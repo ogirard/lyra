@@ -88,7 +88,7 @@ All lists are at the top. The icon shows the kind of the list. The field above t
 [keys] Del :: Remove a song from the song list
 
 # Edit songs {#edit}
-"Edit" opens the editor. Ctrl+N makes a new song. The text is plain text with a few marks for the form. The buttons above the text set these marks for you.
+"Edit" opens the editor. Ctrl+N makes a new song. The text is plain text with a few marks for the form. The buttons above the text set these marks for you. They are in three groups: "Format" (refrain, aside, bold, italic, indent), "Navigation" (slide, anchor) and "Insert" (image, background, note, quote).
 
 Tags sort a song, for example "#advent" or "#kids". Type a tag and press Enter. Lyra proposes the tags that exist. The "x" on a tag removes it.
 
@@ -112,6 +112,12 @@ An aside is text that is not sung, for example "2×" or a translation. The proje
 ## Bold, italic, indent
 
     <b>bold</b>  <i>italic</i>
+
+## Note and quote
+A note is a box in the accent colour, for example for an announcement. A quote is a calm box with a bar at the left and italic text, for example for a Bible verse. Select the lines and click "Note" or "Quote":
+
+    <note>Please stand.</note>
+    <quote>The Lord is my shepherd.</quote>
 
 "Try live" shows the current text on the projector without saving it. The remark at the bottom is only for you. The projector never shows it.
 
@@ -140,6 +146,15 @@ The live zone shows a row with the slides above the anchors. The anchors are tho
 - A PNG with a transparent background fits every theme, light and dark.
 - A double click on the line shows the picture.
 
+## Background
+"Background" puts a picture behind the full slide that has the cursor. Each slide has its own background:
+
+    <background key="img-7f3a9c2d41e0b866.jpg" dim="60" />
+
+- dim: this percent of the theme colour lies over the picture (0 to 100). The dark mode makes the picture darker, the light mode makes it lighter. A higher value makes the text easier to read.
+- "Background" replaces the background that the slide has.
+- A double click on the line shows the picture.
+
 Lyra deletes the pictures that no song and no theme needs. The backup holds all pictures.
 
 [keys] → / ← :: Next, previous slide
@@ -149,7 +164,8 @@ A theme sets how a song looks on the projector: font, size, colours, title line 
 
 - "Edit" opens the fields. The preview shows each change at once with a sample song. "Save" keeps the changes, "Cancel" drops them.
 - Type a colour as a hex value, for example #1F7A6C. Or click the colour circle: the colour picker sets the hex value with "Apply".
-- "Nacht", "Papier" and "See" are always there. You can change them, but you cannot delete them.
+- "Gradient to the bottom" is optional: with a second colour, the background runs from the top to the bottom into this colour.
+- "Nacht", "Papier" and "See" are always there. You can change them, but you cannot delete them. "Reset" restores the state that Lyra ships. This gives you the new look after an update.
 
 - One theme is the "Default". Songs without their own theme use it.
 - In the editor, you can select another theme for a song.

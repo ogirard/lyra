@@ -199,4 +199,12 @@ public class StoreTests
         Assert.True(File.Exists(store.ImagePath(inTheme)));
         Assert.False(File.Exists(store.ImagePath(unused)));
     }
+
+    [Fact]
+    public void A_built_in_theme_has_an_original_and_an_own_theme_has_none()
+    {
+        Assert.Equal(BuiltInThemes.Paper, BuiltInThemes.Original(BuiltInThemes.PaperId));
+        Assert.Null(BuiltInThemes.Original(Guid.NewGuid()));
+        Assert.Equal("", BuiltInThemes.Night.Dark.Inverted().BackgroundEnd);
+    }
 }

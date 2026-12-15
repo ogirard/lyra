@@ -179,6 +179,8 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Lg}" />
+    <!-- A very soft lift from the background picture. -->
+    <Setter Property="BoxShadow" Value="0 1 2 0 #0A000000, 0 14 36 -12 #24000000" />
   </Style>
   <Style Selector="Border.well">
     <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceSunken}" />
@@ -222,7 +224,9 @@
     <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Xl}" />
-    <Setter Property="Padding" Value="18,14" />
+    <Setter Property="Padding" Value="16" />
+    <!-- The bar floats over the song. -->
+    <Setter Property="BoxShadow" Value="0 2 6 0 #1F000000, 0 24 56 -16 #73000000" />
   </Style>
   <!-- No focus: Space and B must reach the presentation, not a focused button. -->
   <!-- The window buttons in the title bar, as in Windows 11: 46 x 36, no frame. -->
@@ -345,6 +349,39 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+  <!-- A group of tool buttons in the song editor: one soft box for each kind of tool. -->
+  <Style Selector="Border.toolGroup">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceSunken}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Md}" />
+    <Setter Property="Padding" Value="2" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Border.toolSep">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Margin" Value="3,6" />
+    <Setter Property="Background" Value="{DynamicResource Lyra.LineStrong}" />
+  </Style>
+  <Style Selector="Button.tool">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+    <Setter Property="CornerRadius" Value="{StaticResource Lyra.Radius.Sm}" />
+    <Setter Property="Padding" Value="9,5" />
+    <Setter Property="MinWidth" Value="34" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.tool TextBlock.icon">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.AccentBase}" />
+  </Style>
+  <Style Selector="Button.tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
   </Style>
   <!-- A segment of a switch with one choice (the output of the live zone). -->
   <Style Selector="Button.seg">
@@ -503,6 +540,22 @@
   </Style>
   <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
     <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
+  </Style>
+  <!-- A disabled field shows a value that you cannot change now (the theme in the view mode).
+       It stays easy to read: no grey block. -->
+  <Style Selector="TextBox:disabled">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
+  </Style>
+  <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceVeil}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+  </Style>
+  <Style Selector="ComboBox:disabled /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceVeil}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Lyra.LineSoft}" />
+  </Style>
+  <Style Selector="ComboBox:disabled /template/ ContentControl#ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource Lyra.TextNormal}" />
   </Style>
   <!-- The tag field of the editor looks like a text box. -->
   <!-- The box around the slides and anchors of the live zone. -->

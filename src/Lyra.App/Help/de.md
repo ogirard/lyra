@@ -88,7 +88,7 @@ Oben stehen alle Listen. Das Symbol zeigt die Art der Liste. Das Feld darüber f
 [keys] Entf :: Lied aus der Liederliste entfernen
 
 # Lieder bearbeiten {#edit}
-„Bearbeiten“ öffnet den Editor. Ctrl+N erstellt ein neues Lied. Der Text ist einfacher Text mit wenigen Zeichen für die Form. Die Knöpfe über dem Text setzen diese Zeichen für Dich.
+„Bearbeiten“ öffnet den Editor. Ctrl+N erstellt ein neues Lied. Der Text ist einfacher Text mit wenigen Zeichen für die Form. Die Knöpfe über dem Text setzen diese Zeichen für Dich. Sie stehen in drei Gruppen: „Format“ (Refrain, Hinweis, fett, kursiv, einrücken), „Navigation“ (Seite, Anker) und „Einfügen“ (Bild, Hintergrund, Notiz, Zitat).
 
 Tags ordnen ein Lied, zum Beispiel „#advent“ oder „#kinder“. Tippe ein Tag und drücke Enter. Lyra schlägt die Tags vor, die es schon gibt. Das „x“ am Tag entfernt es.
 
@@ -112,6 +112,12 @@ Ein Hinweis ist Text, der nicht gesungen wird, zum Beispiel „2×“ oder eine 
 ## Fett, kursiv, einrücken
 
     <b>fett</b>  <i>kursiv</i>
+
+## Notiz und Zitat
+Eine Notiz ist ein Kasten in der Akzentfarbe, zum Beispiel für eine Ansage. Ein Zitat ist ein ruhiger Kasten mit einem Strich links und kursivem Text, zum Beispiel für einen Bibelvers. Markiere die Zeilen und klicke „Notiz“ oder „Zitat“:
+
+    <note>Bitte steht auf.</note>
+    <quote>Der Herr ist mein Hirte.</quote>
 
 „Live testen“ zeigt den aktuellen Stand auf dem Beamer, ohne zu speichern. Die Bemerkung unten ist nur für Dich. Der Beamer zeigt sie nie.
 
@@ -140,6 +146,15 @@ Im Live-Bereich steht eine Zeile mit den Seiten über den Ankern. Die Anker gelt
 - Ein PNG mit transparentem Hintergrund passt zu jedem Theme, hell und dunkel.
 - Ein Doppelklick auf die Zeile zeigt das Bild.
 
+## Hintergrund
+„Hintergrund“ setzt ein Bild hinter die ganze Seite, auf der der Cursor steht. Jede Seite hat ihren eigenen Hintergrund:
+
+    <background key="img-7f3a9c2d41e0b866.jpg" dim="60" />
+
+- dim: So viel Prozent der Theme-Farbe liegen über dem Bild (0 bis 100). Im dunklen Modus dunkelt das Bild ab, im hellen Modus hellt es auf. Ein höherer Wert macht den Text besser lesbar.
+- „Hintergrund“ ersetzt den Hintergrund, den die Seite schon hat.
+- Ein Doppelklick auf die Zeile zeigt das Bild.
+
 Lyra löscht Bilder, die kein Lied und kein Theme mehr braucht. Die Sicherung enthält alle Bilder.
 
 [keys] → / ← :: Nächste, vorige Seite
@@ -149,7 +164,8 @@ Ein Theme legt fest, wie ein Lied auf dem Beamer aussieht: Schrift, Grösse, Far
 
 - „Bearbeiten“ öffnet die Felder. Die Vorschau zeigt jede Änderung sofort mit einem Beispiel-Lied. „Speichern“ übernimmt die Änderungen, „Abbrechen“ verwirft sie.
 - Tippe eine Farbe als Hex-Wert, zum Beispiel #1F7A6C. Oder klicke auf den Farbkreis: Der Farbwähler setzt den Hex-Wert mit „Übernehmen“.
-- „Nacht“, „Papier“ und „See“ sind immer da. Du kannst sie ändern, aber nicht löschen.
+- „Verlauf nach unten“ ist freiwillig: Mit einer zweiten Farbe läuft der Hintergrund von oben nach unten in diese Farbe.
+- „Nacht“, „Papier“ und „See“ sind immer da. Du kannst sie ändern, aber nicht löschen. „Zurücksetzen“ stellt den Stand her, den Lyra mitbringt. So bekommst Du nach einem Update das neue Aussehen.
 
 - Ein Theme ist „Standard“. Lieder ohne eigenes Theme nutzen es.
 - Im Editor wählst Du für ein Lied ein anderes Theme.

@@ -30,6 +30,7 @@ public sealed partial class ModeFields(ColorMode mode, Action changed) : Observa
         Colors.Clear();
         Colors.Add(new ColorField("text", colors.Text, Changed));
         Colors.Add(new ColorField("background", colors.Background, Changed));
+        Colors.Add(new ColorField("backgroundEnd", colors.BackgroundEnd, Changed, optional: true));
         Colors.Add(new ColorField("aside", colors.Aside, Changed));
         Colors.Add(new ColorField("accent", colors.Accent, Changed));
         Colors.Add(new ColorField("titleText", colors.TitleText, Changed));
@@ -50,6 +51,7 @@ public sealed partial class ModeFields(ColorMode mode, Action changed) : Observa
         {
             Text = V("text", old.Text),
             Background = V("background", old.Background),
+            BackgroundEnd = V("backgroundEnd", old.BackgroundEnd),
             Aside = V("aside", old.Aside),
             Accent = V("accent", old.Accent),
             TitleText = V("titleText", old.TitleText),

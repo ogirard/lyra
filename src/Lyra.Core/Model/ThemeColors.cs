@@ -10,6 +10,12 @@ public sealed record ThemeColors
     public required string TitleText { get; init; }
     public required string TitleBackground { get; init; }
 
+    /// <summary>
+    /// The colour at the bottom of the screen ("#RRGGBB"), or empty. With a value, the background
+    /// is a soft gradient from <see cref="Background"/> at the top to this colour.
+    /// </summary>
+    public string BackgroundEnd { get; init; } = "";
+
     /// <summary>The key of a picture in the images folder, or empty.</summary>
     public string BackgroundImage { get; init; } = "";
 
@@ -22,6 +28,7 @@ public sealed record ThemeColors
         {
             Text = Background,
             Background = Text,
+            BackgroundEnd = "",
             TitleText = TitleBackground,
             TitleBackground = TitleText,
         };

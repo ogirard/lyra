@@ -43,4 +43,15 @@ public class MarkupHighlighterTests
         Assert.Equal("", Show(""));
         Assert.Equal("Tag:</b>", Show("</b>"));
     }
+
+    [Fact]
+    public void Finds_notes_quotes_and_the_background_tag()
+    {
+        Assert.Equal("Tag:<note> | Note:N | Tag:</note>", Show("<note>N</note>"));
+        Assert.Equal("Tag:<quote> | Quote:Q | Tag:</quote>", Show("<quote>Q</quote>"));
+        Assert.Equal(
+            "BackgroundTag:<background key=\"a.jpg\" />",
+            Show("<background key=\"a.jpg\" />")
+        );
+    }
 }

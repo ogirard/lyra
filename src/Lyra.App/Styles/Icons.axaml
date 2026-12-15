@@ -39,7 +39,7 @@
   <x:String x:Key="Icon.ChromeClose">&#xE8BB;</x:String>
   <x:String x:Key="Icon.Help">&#xE897;</x:String>
   <x:String x:Key="Icon.Song">&#xEC4F;</x:String>
-  <x:String x:Key="Icon.Blank">&#xE890;</x:String>
+  <x:String x:Key="Icon.Blank">&#xED1A;</x:String>
   <!-- Sliders: the controls of full screen on or off. Not the eye of "blank". -->
   <x:String x:Key="Icon.Controls">&#xE9E9;</x:String>
   <x:String x:Key="Icon.Phone">&#xE8EA;</x:String>
@@ -51,4 +51,14 @@
   <x:String x:Key="Icon.Save">&#xE74E;</x:String>
   <x:String x:Key="Icon.Update">&#xE895;</x:String>
   <x:String x:Key="Icon.Mail">&#xE715;</x:String>
+  <!-- The song editor: format, navigation, objects. -->
+  <x:String x:Key="Icon.Refrain">&#xE8EE;</x:String>
+  <x:String x:Key="Icon.Aside">&#xE946;</x:String>
+  <x:String x:Key="Icon.Indent">&#xE291;</x:String>
+  <x:String x:Key="Icon.Anchor">&#xE7C1;</x:String>
+  <x:String x:Key="Icon.Background">&#xE8B9;</x:String>
+  <x:String x:Key="Icon.Note">&#xE70B;</x:String>
+  <x:String x:Key="Icon.Quote">&#xE90A;</x:String>
+  <x:String x:Key="Icon.More">&#xE712;</x:String>
+  <x:String x:Key="Icon.Reset">&#xE777;</x:String>
 </ResourceDictionary>

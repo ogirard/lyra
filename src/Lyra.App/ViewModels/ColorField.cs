@@ -9,20 +9,26 @@ public sealed partial class ColorField : ObservableObject
 {
     private readonly Action _changed;
 
-    public ColorField(string key, string value, Action changed)
+    public ColorField(string key, string value, Action changed, bool optional = false)
     {
         Key = key;
+        Optional = optional;
         _changed = changed;
         Hex = value;
     }
 
     public string Key { get; }
+
+    /// <summary>An optional colour can be empty: the theme then does not use it.</summary>
+    public bool Optional { get; }
     public string Label => Loc.T("themes.color." + Key);
 
     [ObservableProperty]
     public partial string Hex { get; set; }
 
-    public bool IsValid => Color.TryParse(Hex, out _) && Hex.StartsWith('#') && Hex.Length == 7;
+    public bool IsValid =>
+        (Optional && Hex.Length == 0)
+        || (Color.TryParse(Hex, out _) && Hex.StartsWith('#') && Hex.Length == 7);
 
     /// <summary>The colour of the hex value, or black. The colour picker starts with it.</summary>
     public Color Value => Color.TryParse(Hex, out var c) ? c : Colors.Black;
