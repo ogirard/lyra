@@ -17,6 +17,8 @@ public static partial class MarkupHighlighter
         ["refrain"] = MarkupSpanKind.Refrain,
         ["aside"] = MarkupSpanKind.Aside,
         ["special"] = MarkupSpanKind.Aside,
+        ["note"] = MarkupSpanKind.Note,
+        ["quote"] = MarkupSpanKind.Quote,
     };
 
     public static IReadOnlyList<MarkupSpan> Spans(string? text)
@@ -68,6 +70,7 @@ public static partial class MarkupHighlighter
             "anchor" or "jumpmark" => MarkupSpanKind.AnchorTag,
             "slide" => MarkupSpanKind.SlideTag,
             "image" => MarkupSpanKind.ImageTag,
+            "background" => MarkupSpanKind.BackgroundTag,
             _ => MarkupSpanKind.Tag,
         };
 

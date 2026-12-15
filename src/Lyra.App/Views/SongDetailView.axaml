@@ -67,7 +67,7 @@
             ToolTip.Tip="{l:Tr detail.more}"
             Click="OnMore"
           >
-            <TextBlock Text="···" FontWeight="Bold" />
+            <TextBlock Classes="icon" Text="{StaticResource Icon.More}" />
           </Button>
         </StackPanel>
       </Grid>

@@ -13,6 +13,10 @@ public sealed record SongDocument(IReadOnlyList<Slide> Slides)
 
     public string FirstLine => Lines.FirstOrDefault(l => !l.IsBlank)?.PlainText.Trim() ?? "";
 
+    /// <summary>The keys of all pictures of the song: the pictures in the text and the backgrounds.</summary>
     public IEnumerable<string> ImageKeys =>
-        Lines.Where(l => l.Image is not null).Select(l => l.Image!.Key);
+        Lines
+            .Where(l => l.Image is not null)
+            .Select(l => l.Image!.Key)
+            .Concat(Slides.Where(s => s.Background is not null).Select(s => s.Background!.Key));
 }

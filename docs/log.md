@@ -2,6 +2,19 @@
 
 Newest entry first.
 
+## 2026-12-15 – UI polish, panels, slide backgrounds
+
+- New markup: `<note>`, `<quote>` and `<background key="K" dim="60" />`. The old tags and the legacy import do not change. The data version stays 1. ADR 0012.
+- The editor toolbar has three labelled groups: Format, Navigation, Insert. New buttons "Hintergrund", "Notiz", "Zitat". Completion proposes the new tags and the `dim` values.
+- The built-in themes have a new look: a soft vertical gradient (new optional colour `backgroundEnd`), new sizes and colours, and Georgia for "Papier". An existing data folder keeps its stored themes. The new button "Zurücksetzen" in the theme editor restores the shipped state, with undo.
+- The projector fades the text softly at the top and the bottom edge. A title band has an accent line. A refrain bar runs over the full block.
+- Icons: all marks in the song text preview use the icon font. New icons for refrain, aside, indent, anchor, background, note, quote, more and reset.
+- App polish: softer pane shadows, a deeper shadow for the control bar, equal gaps in the live zone, readable disabled fields, and an icon button for "save search as list" (the result count had no room).
+- The phone remote and the homepage have a new look with the same tokens: cards, soft shadows, line icons, larger touch targets. The homepage names the new features.
+- Fix: a bad `dim` value gives the default 60.
+- Tests: note, quote and background in `MarkupTests`, `MarkupCompletionTests`, `MarkupHighlighterTests`, `StoreTests`, `SlideTests`.
+- All screenshots are new.
+
 ## 2026-12-14 – Release 1.2.0
 
 - VERSION 1.2.0 and the release notes.

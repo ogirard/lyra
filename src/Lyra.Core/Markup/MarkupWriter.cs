@@ -11,6 +11,8 @@ public static class MarkupWriter
     // The order in which tags open. A tag that comes later nests inside a tag that comes earlier.
     private static readonly RunStyle[] Order =
     [
+        RunStyle.Note,
+        RunStyle.Quote,
         RunStyle.Refrain,
         RunStyle.Aside,
         RunStyle.Bold,
@@ -27,13 +29,23 @@ public static class MarkupWriter
             {
                 sb.Append('\n');
             }
-            if (i > 0 || slide.Name.Length > 0)
+            var head = i > 0 || slide.Name.Length > 0;
+            if (head)
             {
                 sb.Append(SlideTag(slide.Name));
-                if (slide.Lines.Count > 0)
+            }
+            if (slide.Background is { } background)
+            {
+                if (head)
                 {
                     sb.Append('\n');
                 }
+                sb.Append(background.Tag);
+                head = true;
+            }
+            if (head && slide.Lines.Count > 0)
+            {
+                sb.Append('\n');
             }
             WriteLines(sb, slide.Lines);
         }
@@ -151,6 +163,8 @@ public static class MarkupWriter
         tag.Style switch
         {
             RunStyle.None => $"<indent n=\"{tag.Indent}\">",
+            RunStyle.Note => "<note>",
+            RunStyle.Quote => "<quote>",
             RunStyle.Refrain => "<refrain>",
             RunStyle.Aside => "<aside>",
             RunStyle.Bold => "<b>",
@@ -162,6 +176,8 @@ public static class MarkupWriter
         tag.Style switch
         {
             RunStyle.None => "</indent>",
+            RunStyle.Note => "</note>",
+            RunStyle.Quote => "</quote>",
             RunStyle.Refrain => "</refrain>",
             RunStyle.Aside => "</aside>",
             RunStyle.Bold => "</b>",

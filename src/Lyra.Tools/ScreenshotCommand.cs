@@ -51,7 +51,11 @@ public static class ScreenshotCommand
             .SetupWithoutStarting();
 
         var host = AppHost.Start("0.0.0-screenshot");
-        AddPictureSlide(host, Path.Combine(root, "design", "logo", "lyra-logo-dark.png"));
+        AddPictureSlide(
+            host,
+            Path.Combine(root, "design", "logo", "lyra-logo-dark.png"),
+            Path.Combine(root, "design", "backgrounds", "bg-dark.jpg")
+        );
         var written = new List<string>();
         foreach (var lang in new[] { "de", "en" })
         {
@@ -270,15 +274,22 @@ public static class ScreenshotCommand
     }
 
     // The sample song 10 gets a second slide with the Lyra logo, to show slides and pictures.
-    private static void AddPictureSlide(AppHost host, string picture)
+    private static void AddPictureSlide(AppHost host, string picture, string background)
     {
         var song = host.Store.Songs.First(s => s.Number == 10);
         var tag = SongImage.Create(host.Store.ImportImage(picture)) with { Width = 35 };
+        var ground = new SlideBackground(host.Store.ImportImage(background), 45);
         host.Store.SaveSong(
             song with
             {
                 Text =
                     song.Text
+                    + $"\n<slide name=\"Psalm 23\" />\n{ground.Tag}\n"
+                    + "<quote>The Lord is my shepherd; I shall not want.\n"
+                    + "He maketh me to lie down in green pastures:\n"
+                    + "he leadeth me beside the still waters.</quote>\n"
+                    + "<aside>Psalm 23, 1–2</aside>\n\n"
+                    + "<note>Please stand for the next song.</note>"
                     + $"\n<slide name=\"Lyra\" />\n{tag.Tag}\n<aside>Lyra – github.com/ogirard/lyra</aside>",
             }
         );

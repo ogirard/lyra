@@ -34,6 +34,9 @@ Lyra started more than 25 years ago as a hobby project of the owner. One church 
 | Aside | Text that people do not sing (old name: special) |
 | Slide | A page of a song text. A slide covers the slide before it in full |
 | Picture | An image in a song text, stored in the data folder |
+| Note | A framed box in the accent colour for a short message, such as "Please stand" |
+| Quote | A calm box with an accent bar and italic text, such as a Bible verse |
+| Slide background | A picture behind a full slide. The theme background lies over it with a set strength (dim), so the text stays easy to read |
 | Theme | Font, sizes and colours of the presentation, with a light and a dark colour set (old name: style) |
 | List | A named set of songs. A song list keeps its songs in an order. A search list keeps a search and shows its current results |
 | Song tag | A short label of a song, such as `#advent`. The UI calls it "Tag". It is not a markup tag |

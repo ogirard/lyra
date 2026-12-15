@@ -14,11 +14,14 @@ public sealed class MarkupCompletionTests
         Assert.Equal("<refrain></refrain>", refrain.Insert);
         Assert.Equal("<refrain>".Length, refrain.Caret);
         Assert.True(items.Single(i => i.Label == "image").PicksImage);
+        Assert.Equal("<note></note>", items.Single(i => i.Label == "note").Insert);
+        Assert.Equal("<quote></quote>", items.Single(i => i.Label == "quote").Insert);
     }
 
     [Theory]
     [InlineData("<image key=\"k\" align=\"", "left")]
     [InlineData("<image key=\"k\" align=\"left\" width=\"", "50%")]
+    [InlineData("<background key=\"k\" dim=\"", "40")]
     public void A_picture_attribute_proposes_its_values(string text, string expected)
     {
         var (start, items) = MarkupCompletion.At(text, text.Length);

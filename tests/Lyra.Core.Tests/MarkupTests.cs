@@ -54,6 +54,11 @@ public class MarkupTests
     [InlineData("Song\n<slide name=\"Prayer\" />\nAmen")]
     [InlineData("A\n<image key=\"img-1.jpg\" align=\"left\" width=\"480px\" />\nB")]
     [InlineData("<slide name=\"Start\" />\nA\n<slide />")]
+    [InlineData("<note>Please stand.</note>")]
+    [InlineData("<quote>The Lord is\nmy shepherd.</quote>\nPsalm 23")]
+    [InlineData("<note><refrain><b>all</b> three</refrain></note>")]
+    [InlineData("<slide name=\"Psalm\" />\n<background key=\"bg.jpg\" dim=\"45\" />\nText")]
+    [InlineData("<background key=\"bg.jpg\" dim=\"60\" />\nText")]
     public void Writes_canonical_markup_unchanged(string text) =>
         Assert.Equal(text, MarkupWriter.Normalize(text));
 
@@ -179,5 +184,50 @@ public class MarkupTests
     public void A_picture_without_a_key_is_ignored()
     {
         Assert.Equal("AB", SongDocument.Parse("A<image />B").PlainText);
+    }
+
+    [Fact]
+    public void Note_and_quote_style_their_lines()
+    {
+        var doc = SongDocument.Parse("<note>N</note>\n<quote>Q1\nQ2</quote>\nplain");
+
+        Assert.True(doc.Lines[0].Has(RunStyle.Note));
+        Assert.True(doc.Lines[1].Has(RunStyle.Quote));
+        Assert.True(doc.Lines[2].Has(RunStyle.Quote));
+        Assert.False(doc.Lines[3].Has(RunStyle.Note | RunStyle.Quote));
+        Assert.Equal("N\nQ1\nQ2\nplain", doc.PlainText);
+    }
+
+    [Theory]
+    [InlineData("<background key=\"a.jpg\" />", 60)]
+    [InlineData("<background key=\"a.jpg\" dim=\"20\" />", 20)]
+    [InlineData("<background key=\"a.jpg\" dim=\"900\" />", 100)]
+    [InlineData("<background key=\"a.jpg\" dim=\"x\" />", 60)]
+    public void Reads_the_background_of_a_slide(string tag, int dim)
+    {
+        var doc = SongDocument.Parse($"First\n<slide name=\"S\" />\n{tag}\nText");
+
+        Assert.Null(doc.Slides[0].Background);
+        Assert.Equal(new SlideBackground("a.jpg", dim), doc.Slides[1].Background);
+        Assert.Equal("Text", doc.Slides[1].Lines.Single(l => l.PlainText.Length > 0).PlainText);
+    }
+
+    [Fact]
+    public void A_slide_with_only_a_background_stays()
+    {
+        var doc = SongDocument.Parse("A\n<slide />\n<background key=\"a.jpg\" />");
+
+        Assert.Equal(2, doc.Slides.Count);
+        Assert.NotNull(doc.Slides[1].Background);
+    }
+
+    [Fact]
+    public void The_picture_keys_include_the_backgrounds()
+    {
+        var doc = SongDocument.Parse(
+            "<background key=\"bg.jpg\" />\n<image key=\"pic.png\" />\nText"
+        );
+
+        Assert.Equal(["bg.jpg", "pic.png"], doc.ImageKeys.Order());
     }
 }

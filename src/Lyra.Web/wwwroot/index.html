@@ -21,6 +21,17 @@
   </script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+    <symbol id="i-anchor" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5.5-5.5 4 4L16 14l4 4"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 8 7 9.5 4.1-1.5 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15 10.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+  </svg>
   <header class="top">
     <a class="brand" href="#">
       <img class="logo-light" src="img/lyra-mark.png" alt="" width="30" height="30">
@@ -59,7 +70,8 @@
           <span lang="en">In a service, the song text must be on the wall fast, calmly and easy to read. Lyra finds each song in seconds and shows on the projector only what the people sing.</span>
         </p>
         <div class="actions">
-          <a class="button primary" href="#install"><span lang="de">Lyra installieren</span><span lang="en">Install Lyra</span></a>
+          <a class="button primary" href="#install"><svg><use href="#i-download"/></svg><span lang="de">Lyra installieren</span><span lang="en">Install Lyra</span></a>
+          <a class="button" href="#features"><span lang="de">Was Lyra kann</span><span lang="en">What Lyra does</span></a>
           <span class="version" id="version"></span>
         </div>
       </div>
@@ -70,33 +82,41 @@
     </section>
 
     <section id="features" class="features">
+      <p class="eyebrow"><span lang="de">Funktionen</span><span lang="en">Features</span></p>
       <h2><span lang="de">Was Lyra kann</span><span lang="en">What Lyra does</span></h2>
       <div class="grid">
         <article>
+          <span class="icon"><svg><use href="#i-search"/></svg></span>
           <h3><span lang="de">Sofort gefunden</span><span lang="en">Found at once</span></h3>
           <p><span lang="de">Nummer, Titel oder ein Wort aus dem Text: Lyra findet das Lied, während Du tippst.</span><span lang="en">Number, title or a word of the text: Lyra finds the song while you type.</span></p>
         </article>
         <article>
+          <span class="icon"><svg><use href="#i-anchor"/></svg></span>
           <h3><span lang="de">Immer an der richtigen Stelle</span><span lang="en">Always at the right place</span></h3>
           <p><span lang="de">Strophe, Refrain oder Zwischenteil: Der Text steht dort, wo die Gemeinde gerade singt.</span><span lang="en">Verse, refrain or bridge: the text is where the people sing now.</span></p>
         </article>
         <article>
+          <span class="icon"><svg><use href="#i-palette"/></svg></span>
           <h3><span lang="de">Schön auf jedem Beamer</span><span lang="en">Good on each projector</span></h3>
           <p><span lang="de">Schöne Standard-Themes in hell und dunkel, passend zu Raum und Tageszeit. Oder Deine eigenen.</span><span lang="en">Beautiful default themes in light and dark, for the room and the time of day. Or your own themes.</span></p>
         </article>
         <article>
-          <h3><span lang="de">Seiten und Bilder</span><span lang="en">Slides and pictures</span></h3>
-          <p><span lang="de">Ein Lied kann mehrere Seiten haben, auch mit Bildern.</span><span lang="en">A song can have more than one slide, also with pictures.</span></p>
+          <span class="icon"><svg><use href="#i-image"/></svg></span>
+          <h3><span lang="de">Seiten, Bilder und mehr</span><span lang="en">Slides, pictures and more</span></h3>
+          <p><span lang="de">Ein Lied kann mehrere Seiten haben: mit Bildern, einem Hintergrundbild, Zitaten und Notizen.</span><span lang="en">A song can have more than one slide: with pictures, a background picture, quotes and notes.</span></p>
         </article>
         <article>
+          <span class="icon"><svg><use href="#i-phone"/></svg></span>
           <h3><span lang="de">Fernbedienung am Handy</span><span lang="en">Remote on the phone</span></h3>
           <p><span lang="de">QR-Code scannen, und das Handy steuert die Präsentation. Ohne App, nur im eigenen Netzwerk.</span><span lang="en">Scan the QR code, and the phone controls the presentation. No app, only in your own network.</span></p>
         </article>
         <article>
+          <span class="icon"><svg><use href="#i-list"/></svg></span>
           <h3><span lang="de">Gottesdienst vorbereiten</span><span lang="en">Prepare the service</span></h3>
           <p><span lang="de">Listen für den Ablauf, Tags wie #advent und gespeicherte Suchen, die immer aktuell bleiben.</span><span lang="en">Lists for the order of the service, tags such as #advent, and saved searches that stay current.</span></p>
         </article>
         <article>
+          <span class="icon"><svg><use href="#i-shield"/></svg></span>
           <h3><span lang="de">Sicher und aktuell</span><span lang="en">Safe and current</span></h3>
           <p><span lang="de">Deine Daten bleiben auf Deinem PC, mit Sicherungen. Neue Versionen kommen mit einem Klick.</span><span lang="en">Your data stays on your PC, with backups. New versions come with one click.</span></p>
         </article>
@@ -104,6 +124,7 @@
     </section>
 
     <section class="gallery">
+      <p class="eyebrow"><span lang="de">Auf dem Beamer</span><span lang="en">On the projector</span></p>
       <h2><span lang="de">Drei schöne Standard-Themes für den Beamer</span><span lang="en">Three beautiful default themes for the projector</span></h2>
       <p class="sub"><span lang="de">Nacht, Papier und See, jedes in hell und dunkel. Deine eigenen Themes ergänzt Du jederzeit. Die Lieder hier sind gemeinfreie Beispiele.</span><span lang="en">Night, Paper and Lake, each in light and dark. You can add your own themes at any time. The songs here are public domain samples.</span></p>
       <div class="tiles">
@@ -115,12 +136,13 @@
         <figure class="shot"><img data-shot="editor" alt="Editor" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Der Editor mit Vorschau</span><span lang="en">The editor with preview</span></figcaption></figure>
         <figure class="shot"><img data-shot="themes" alt="Themes" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Themes für hell und dunkel</span><span lang="en">Themes for light and dark</span></figcaption></figure>
         <figure class="shot"><img data-shot="lists-search" alt="Listen" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Listen und gespeicherte Suchen</span><span lang="en">Lists and saved searches</span></figcaption></figure>
-        <figure class="shot"><img data-shot="slide" alt="Seiten" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Seiten mit Bildern</span><span lang="en">Slides with pictures</span></figcaption></figure>
+        <figure class="shot"><img data-shot="slide" alt="Seiten" width="1440" height="900" loading="lazy"><figcaption><span lang="de">Seiten mit Hintergrundbild, Zitat und Notiz</span><span lang="en">Slides with a background picture, a quote and a note</span></figcaption></figure>
       </div>
     </section>
 
     <section id="install" class="install">
-      <h2><span lang="de">Installation in drei Schritten</span><span lang="en">Install in three steps</span></h2>
+      <div class="head"><p class="eyebrow"><span lang="de">Loslegen</span><span lang="en">Get started</span></p>
+      <h2><span lang="de">Installation in drei Schritten</span><span lang="en">Install in three steps</span></h2></div>
       <p class="note mobile-only"><span lang="de">Lyra läuft auf einem Windows-PC. Öffne diese Seite dort, um Lyra zu installieren.</span><span lang="en">Lyra runs on a Windows PC. Open this page there to install Lyra.</span></p>
       <ol class="steps">
         <li>
@@ -131,7 +153,7 @@
           <h3><span lang="de">Diesen Befehl einfügen</span><span lang="en">Paste this command</span></h3>
           <div class="command">
             <code id="cmd">irm https://lyra.familiegirard.ch/install.ps1 | iex</code>
-            <button type="button" class="chip" id="copy"><span lang="de">Kopieren</span><span lang="en">Copy</span></button>
+            <button type="button" class="chip" id="copy"><svg><use href="#i-copy"/></svg><span lang="de">Kopieren</span><span lang="en">Copy</span></button>
           </div>
           <p class="note"><span lang="de">Lyra kommt nach %LOCALAPPDATA%\Programs\Lyra, mit Verknüpfung im Startmenü und auf dem Desktop.</span><span lang="en">Lyra goes to %LOCALAPPDATA%\Programs\Lyra, with a shortcut in the Start menu and on the desktop.</span></p>
         </li>
@@ -144,7 +166,7 @@
         <div class="aside">
           <h3><span lang="de">Ohne PowerShell</span><span lang="en">Without PowerShell</span></h3>
           <p><span lang="de">Lade die EXE herunter, lege sie in einen Ordner und starte sie. Lyra braucht keine Installation.</span><span lang="en">Download the EXE, put it in a folder and start it. Lyra needs no installation.</span></p>
-          <p><a id="download" href="/download/Lyra.exe"><span lang="de">Lyra.exe herunterladen</span><span lang="en">Download Lyra.exe</span></a></p>
+          <p><a id="download" class="button small" href="/download/Lyra.exe"><svg><use href="#i-download"/></svg><span lang="de">Lyra.exe herunterladen</span><span lang="en">Download Lyra.exe</span></a></p>
         </div>
         <div class="aside">
           <h3><span lang="de">Daten aus dem alten Lyra übernehmen</span><span lang="en">Take over the data of the old Lyra</span></h3>

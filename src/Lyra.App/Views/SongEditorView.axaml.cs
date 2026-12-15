@@ -213,6 +213,12 @@ public partial class SongEditorView : UserControl
     private void OnItalic(object? sender, RoutedEventArgs e) =>
         Wrap("<i>", "</i>", wholeLines: false);
 
+    private void OnNote(object? sender, RoutedEventArgs e) =>
+        Wrap("<note>", "</note>", wholeLines: true);
+
+    private void OnQuote(object? sender, RoutedEventArgs e) =>
+        Wrap("<quote>", "</quote>", wholeLines: true);
+
     private void OnIndent(object? sender, RoutedEventArgs e) =>
         Wrap("<indent n=\"1\">", "</indent>", wholeLines: true);
 
@@ -288,23 +294,67 @@ public partial class SongEditorView : UserControl
         }
     }
 
+    // The background of the slide of the caret. A slide has one background: a new one replaces it.
+    private async void OnBackground(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is not { } top || DataContext is not SongEditorViewModel vm)
+        {
+            return;
+        }
+        var files = await top.StorageProvider.OpenFilePickerAsync(ImageDialogs.Open());
+        if (
+            files.FirstOrDefault()?.TryGetLocalPath() is not { } path
+            || vm.ImportBackground(path) is not { } tag
+        )
+        {
+            return;
+        }
+        var text = TextEditor.Text ?? "";
+        var caret = TextEditor.CaretOffset;
+        var slides = _colorizer.Spans.Where(s => s.Kind == MarkupSpanKind.SlideTag).ToList();
+        var current = slides.LastOrDefault(s => s.Start < caret);
+        var next = slides.FirstOrDefault(s => s.Start >= caret);
+        var from = current.Length > 0 ? current.End : 0;
+        if (from < text.Length && text[from] == '\n')
+        {
+            from++;
+        }
+        var to = next.Length > 0 ? next.Start : text.Length;
+        var old = _colorizer.Spans.FirstOrDefault(s =>
+            s.Kind == MarkupSpanKind.BackgroundTag && s.Start >= from && s.Start < to
+        );
+        if (old.Length > 0)
+        {
+            TextEditor.Document.Replace(old.Start, old.Length, tag);
+        }
+        else
+        {
+            TextEditor.Document.Insert(from, tag + "\n");
+        }
+        TextEditor.Focus();
+    }
+
     // A double click on an image tag shows the picture.
     private async void OnDoubleTapped(object? sender, TappedEventArgs e)
     {
         var text = TextEditor.Text ?? "";
         var at = TextEditor.CaretOffset;
         var span = _colorizer.Spans.FirstOrDefault(s =>
-            s.Kind == MarkupSpanKind.ImageTag && s.Start <= at && at <= s.End
+            s.Kind is MarkupSpanKind.ImageTag or MarkupSpanKind.BackgroundTag
+            && s.Start <= at
+            && at <= s.End
         );
         if (span.Length == 0)
         {
             return;
         }
-        var image = SongDocument.Parse(text[span.Start..span.End]).Lines.FirstOrDefault()?.Image;
-        if (image is not null)
+        var tag = SongDocument.Parse(text[span.Start..span.End]);
+        var key = tag.Lines.FirstOrDefault()?.Image?.Key
+            ?? tag.Slides.FirstOrDefault()?.Background?.Key;
+        if (key is not null)
         {
             e.Handled = true;
-            await Dialogs.ShowPicture(this, image.Key);
+            await Dialogs.ShowPicture(this, key);
         }
     }
 

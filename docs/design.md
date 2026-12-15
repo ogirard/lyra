@@ -48,7 +48,8 @@ Rules:
 - Song titles and the presentation title: a calm serif as an option. Candidates: Source Serif 4, Literata.
 - Song text in the presentation: the sans, medium weight, large line height (about 1.35). The theme can select another font.
 - Song numbers: tabular figures, so that a list of numbers lines up.
-- All fonts have an open licence (OFL) and go into the EXE.
+- All app fonts have an open licence (OFL) and go into the EXE. One exception: the theme "Papier" uses the Windows font Georgia. If it is not there, the sans shows.
+- Icons: the app uses the Windows font Segoe Fluent Icons through the `Icon.*` resources in `Styles/Icons.axaml`. The web pages use inline line icons (24 px grid, 1.75 px stroke, round caps). No emoji and no text symbol stands in for an icon.
 
 ## 5. Layout of the app
 
@@ -68,6 +69,7 @@ One window, three zones. No tabs for the main tasks.
 
 - The search field has the focus at start. Number + Enter shows a song. This path needs zero mouse moves.
 - The live zone is always visible while a song is on show. It shows exactly what the projector shows.
+- The editor toolbar has three labelled groups: Format (refrain, aside, bold, italic, indent), Navigation (slide, anchor) and Insert (image, background, note, quote). Format marks change how text looks. Navigation marks are jump targets of the live zone.
 - The theme editor starts in a view mode: "Bearbeiten", then "Abbrechen" or "Speichern". The preview follows each change. The colour circle opens a colour picker. Each mode has its own colours and background picture.
 - The projector window on a PC with one screen is a normal window (1280 × 720 at first, then its last place). It shows the full screen controls on a mouse move, with "Vollbild öffnen" in place of "Vollbild beenden". A projector screen never shows controls.
 - The live header has a dot and a switch "Vollbild | Beamer (Fenster) | Aus". The switch shows only while a song is live. The dot is an empty ring without a song, red while a song is live, and red with a soft pulse plus a red "Live" while a window shows the song.
@@ -88,7 +90,10 @@ One window, three zones. No tabs for the main tasks.
 ## 6. Presentation themes
 
 - A theme has a light and a dark colour set. The operator selects the mode for the presentation, independent of the app mode.
-- Built-in themes "Nacht" (warm white on deep blue-black), "Papier" (dark ink on warm white) and "See" (soft light text on deep green-blue). Each data folder has them, also after a legacy import. The operator can change them but not delete them.
+- Built-in themes "Nacht" (warm white on deep blue-black, no title), "Papier" (dark ink on warm white, serif, number and title with an accent bar) and "See" (soft light text on deep green-blue, title band). Each has a soft vertical gradient. Each data folder has them, also after a legacy import. The operator can change them but not delete them. "Reset" in the theme editor restores the shipped state.
+- The text fades out softly at the top and the bottom edge of the text window. A title band has a thin accent line below it.
+- A note is a rounded box with an accent tint and a thin accent frame. A quote is a rounded box with a faint tint, an accent bar at the left and italic text. A refrain bar runs without a gap over the full block.
+- A slide background covers the full slide. The theme ground lies over it with the strength `dim`.
 - Unsung text shows smaller, italic, in `text.quiet` of the theme.
 - A refrain shows with a thin accent line at the left and a small indent, or in bold. The theme selects which.
 - The title bar is optional (number and title, title only, none).

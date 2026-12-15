@@ -1,5 +1,6 @@
 using Avalonia.Headless.XUnit;
 using Lyra.App.Presentation;
+using Lyra.Core.Markup;
 using Lyra.Core.Model;
 
 namespace Lyra.App.Tests;
@@ -47,5 +48,29 @@ public sealed class SlideTests
 
         Assert.Equal(second.Id, state.Song!.Id);
         Assert.Equal(0, state.SlideIndex);
+    }
+
+    [AvaloniaFact]
+    public void Panels_and_the_background_reach_the_layout()
+    {
+        var state = new PresentationState();
+        var text = """
+            <background key="bg.jpg" dim="40" />
+            <quote>One
+            Two</quote>
+            plain
+            <note>Stand</note>
+            <refrain>Ref</refrain>
+            """;
+        state.Show(Song.Create(1, "Song", text));
+
+        var layout = state.Layout!;
+        Assert.Equal(new SlideBackground("bg.jpg", 40), layout.Background);
+        Assert.Equal(
+            [RunStyle.Quote, RunStyle.Note, RunStyle.Refrain],
+            layout.Blocks.Select(b => b.Kind)
+        );
+        Assert.True(layout.Blocks[0].Height > layout.Blocks[1].Height);
+        Assert.True(layout.Blocks[0].Top < layout.Blocks[1].Top);
     }
 }

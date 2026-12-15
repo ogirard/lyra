@@ -7,8 +7,11 @@ public enum MarkupSpanKind
     AnchorTag,
     SlideTag,
     ImageTag,
+    BackgroundTag,
     Bold,
     Italic,
     Refrain,
     Aside,
+    Note,
+    Quote,
 }

@@ -30,3 +30,4 @@ Deciders: <names>
 | [0009](0009-own-title-bar.md) | The main window draws its own title bar | accepted |
 | [0010](0010-slides-and-pictures-in-the-song-markup.md) | Slides and pictures in the song markup | accepted |
 | [0011](0011-phone-remote-in-the-local-network.md) | Phone remote in the local network | accepted |
+| [0012](0012-panels-and-slide-backgrounds.md) | Panels and slide backgrounds in the song markup | accepted |

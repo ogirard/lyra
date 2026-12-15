@@ -50,7 +50,7 @@ docs/
 | Type | Fields |
 |---|---|
 | `Song` | `id` (GUID), `number` (unique integer), `title`, `text` (Lyra markup), `remark`, `themeId` (optional), `tags` (song tags: lower case, without "#"), `created`, `modified` |
-| `Theme` | `id`, `name`, text font and size, title mode, title font and size, a `light` and a `dark` colour set (text, background, title text, title background, accent), optional background image (stored in the data folder) |
+| `Theme` | `id`, `name`, text font and size, title mode, title font and size, a `light` and a `dark` colour set (text, background, optional `backgroundEnd` for a vertical gradient, title text, title background, accent), optional background image (stored in the data folder) |
 | `SongList` | `id`, `name`, `created`, ordered `songIds`. A search list has `query` and `titleOnly` instead, and Lyra runs the search each time it shows the list |
 | `Settings` | UI language, app theme mode (light, dark, auto), presentation mode (light, dark), default theme, presentation screen, key map, update source, mail address for crash reports |
 
@@ -70,6 +70,8 @@ The text stays one continuous string with a small tag set. The import maps the o
 | `<pagebreak />` | removed | Not in use |
 | – | `<slide name="X" />` | Starts a new slide, ADR 0010 |
 | – | `<image key="K" align="center" width="60%" />` | A picture on a line of its own, ADR 0010 |
+| – | `<note>`, `<quote>` | Panels: a note box and a quote box, ADR 0012 |
+| – | `<background key="K" dim="60" />` | A picture behind the full slide, ADR 0012 |
 
 A parser in `Lyra.Core` turns the text into a document tree: slides, lines, runs, anchors and pictures. See [slides and pictures](specs/slides-and-pictures.md). The renderer and the search both use this tree.
 The parser repairs unbalanced tags and never fails on bad input.

@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace Lyra.Core.Markup;
 
-/// <summary>What the editor proposes at the caret: the tags after "&lt;", the values of a picture attribute.</summary>
+/// <summary>What the editor proposes at the caret: the tags after "&lt;", the values of a picture or background attribute.</summary>
 public static partial class MarkupCompletion
 {
     private static readonly CompletionItem[] Tags =
@@ -12,6 +12,8 @@ public static partial class MarkupCompletion
         Tag("anchor", "<anchor name=\"|\" />", "editor.tool.anchorTip"),
         Tag("slide", "<slide name=\"|\" />", "editor.tool.slideTip"),
         new("image", "", 0, "editor.tool.imageTip", PicksImage: true),
+        Tag("note", "<note>|</note>", "editor.tool.noteTip"),
+        Tag("quote", "<quote>|</quote>", "editor.tool.quoteTip"),
         Tag("b", "<b>|</b>", "editor.tool.bold"),
         Tag("i", "<i>|</i>", "editor.tool.italic"),
         Tag("indent", "<indent n=\"1\">|</indent>", "editor.tool.indent"),
@@ -21,6 +23,7 @@ public static partial class MarkupCompletion
     {
         ["align"] = ["left", "center", "right"],
         ["width"] = ["100%", "75%", "50%", "25%"],
+        ["dim"] = ["40", "60", "80"],
     };
 
     /// <summary>The start of the text to replace and the proposals, or no proposal.</summary>
@@ -51,6 +54,6 @@ public static partial class MarkupCompletion
     private static CompletionItem Tag(string label, string snippet, string helpKey) =>
         new(label, snippet.Replace("|", ""), snippet.IndexOf('|'), helpKey);
 
-    [GeneratedRegex(@"<image\b[^<>]*\b(align|width)=""$")]
+    [GeneratedRegex(@"<(?:image|background)\b[^<>]*\b(align|width|dim)=""$")]
     private static partial Regex ImageAttribute();
 }

@@ -8,7 +8,7 @@ using Run = Avalonia.Controls.Documents.Run;
 
 namespace Lyra.App.Views;
 
-/// <summary>Shows a song document as styled text in the app: refrain bold, aside quiet and italic.</summary>
+/// <summary>Shows a song document as styled text in the app: refrain bold, aside quiet and italic, a note in the accent colour, a quote italic.</summary>
 public sealed class SongText : SelectableTextBlock
 {
     public static readonly StyledProperty<SongDocument?> DocumentProperty =
@@ -48,6 +48,14 @@ public sealed class SongText : SelectableTextBlock
             ? b
             : Brushes.Gray;
 
+    private FontFamily IconFont =>
+        this.TryFindResource("Lyra.IconFont", out var v) && v is FontFamily f
+            ? f
+            : FontFamily.Default;
+
+    private string Icon(string key) =>
+        this.TryFindResource(key, out var v) && v is string s ? s : "";
+
     private void Build()
     {
         var inlines = new InlineCollection();
@@ -61,17 +69,21 @@ public sealed class SongText : SelectableTextBlock
                 {
                     inlines.Add(new LineBreak());
                 }
-                inlines.Add(
-                    Label("▣ " + (slide.Name.Length > 0 ? slide.Name : (s + 1).ToString()))
+                Label(
+                    inlines,
+                    "Icon.Slide",
+                    slide.Name.Length > 0 ? slide.Name : (s + 1).ToString()
                 );
-                inlines.Add(new LineBreak());
+            }
+            if (slide.Background is not null)
+            {
+                Label(inlines, "Icon.Background", Loc.T("background.label"));
             }
             for (var i = 0; i < slide.Lines.Count; i++)
             {
                 foreach (var anchor in slide.Anchors.Where(a => a.LineIndex == i))
                 {
-                    inlines.Add(Label("▸ " + anchor.Name));
-                    inlines.Add(new LineBreak());
+                    Label(inlines, "Icon.Anchor", anchor.Name);
                 }
                 AddLine(inlines, slide.Lines[i]);
                 if (i < slide.Lines.Count - 1)
@@ -83,19 +95,43 @@ public sealed class SongText : SelectableTextBlock
         Inlines = inlines;
     }
 
-    private Run Label(string text) =>
-        new(text)
+    // A small line in the accent colour: an icon of the icon font and a name.
+    private void Label(InlineCollection inlines, string icon, string text, bool lineBreak = true)
+    {
+        var brush = Res("Lyra.AccentStrong");
+        inlines.Add(
+            new Run(Icon(icon) + " ")
+            {
+                Foreground = brush,
+                FontFamily = IconFont,
+                FontSize = 11,
+                BaselineAlignment = BaselineAlignment.Center,
+            }
+        );
+        inlines.Add(
+            new Run(text)
+            {
+                Foreground = brush,
+                FontSize = 12,
+                FontWeight = FontWeight.SemiBold,
+            }
+        );
+        if (lineBreak)
         {
-            Foreground = Res("Lyra.AccentStrong"),
-            FontSize = 12,
-            FontWeight = FontWeight.SemiBold,
-        };
+            inlines.Add(new LineBreak());
+        }
+    }
 
     private void AddLine(InlineCollection inlines, DocLine line)
     {
         if (line.Image is { } image)
         {
-            inlines.Add(Label($"▧ {Loc.T("image.preview")} · {image.WidthText}"));
+            Label(
+                inlines,
+                "Icon.Image",
+                $"{Loc.T("image.preview")} · {image.WidthText}",
+                lineBreak: false
+            );
             return;
         }
         if (line.Indent > 0)
@@ -109,9 +145,13 @@ public sealed class SongText : SelectableTextBlock
             {
                 r.FontWeight = FontWeight.SemiBold;
             }
-            if (run.Style.HasFlag(RunStyle.Italic))
+            if (run.Style.HasFlag(RunStyle.Italic) || run.Style.HasFlag(RunStyle.Quote))
             {
                 r.FontStyle = FontStyle.Italic;
+            }
+            if (run.Style.HasFlag(RunStyle.Note))
+            {
+                r.Foreground = Res("Lyra.AccentStrong");
             }
             if (run.Style.HasFlag(RunStyle.Aside))
             {

@@ -20,6 +20,9 @@ public sealed record LaidOutLine(
     Rect PictureRect = default
 );
 
+/// <summary>A block behind some lines, in reference pixels from the top of the text: a note or quote panel, or a refrain bar.</summary>
+public sealed record LaidOutBlock(RunStyle Kind, double Top, double Height);
+
 /// <summary>
 /// The layout of one slide of a song on a virtual canvas of <see cref="Theme.ReferenceHeight"/>
 /// pixels height. The projector and all previews draw this layout, scaled to their size.
@@ -34,6 +37,8 @@ public sealed class SongLayout
     public required IReadOnlyList<(Anchor Anchor, double Top)> Anchors { get; init; }
     public required double ContentHeight { get; init; }
     public required double LineStep { get; init; }
+    public IReadOnlyList<LaidOutBlock> Blocks { get; init; } = [];
+    public SlideBackground? Background { get; init; }
     public TextLayout? Title { get; init; }
     public TextLayout? Number { get; init; }
 
@@ -161,31 +166,72 @@ public static class SongLayoutEngine
         var refrainInset = theme.RefrainStyle is RefrainStyle.AccentBar or RefrainStyle.BoldAndBar
             ? size0 * 0.6
             : 0;
+        var panelInset = size0 * 0.7;
+        var panelPad = size0 * 0.32;
+        var panels = BlockStyles(slide.Lines, RunStyle.Note | RunStyle.Quote);
+        var refrains = BlockStyles(slide.Lines, RunStyle.Refrain);
+        var blocks = new List<LaidOutBlock>();
+        var panelTop = 0.0;
+        var refrainTop = 0.0;
 
         for (var i = 0; i < slide.Lines.Count; i++)
         {
             var line = slide.Lines[i];
+            var panel = panels[i];
+            var panelStarts = panel != RunStyle.None && (i == 0 || panels[i - 1] != panel);
+            var panelEnds =
+                panel != RunStyle.None && (i == slide.Lines.Count - 1 || panels[i + 1] != panel);
+            if (panelStarts)
+            {
+                // A gap before the panel, then the inner space above its first line.
+                y += i > 0 && !slide.Lines[i - 1].IsBlank ? panelPad : 0;
+                panelTop = y;
+                y += panelPad;
+            }
+            if (refrains[i] != RunStyle.None && (i == 0 || refrains[i - 1] == RunStyle.None))
+            {
+                refrainTop = y;
+            }
             foreach (var a in slide.Anchors.Where(a => a.LineIndex == i))
             {
-                anchors.Add((a, y));
+                anchors.Add((a, panelStarts ? panelTop : y));
             }
+            LayOut(line, panel);
+            if (
+                refrains[i] != RunStyle.None
+                && (i == slide.Lines.Count - 1 || refrains[i + 1] == RunStyle.None)
+            )
+            {
+                blocks.Add(new LaidOutBlock(RunStyle.Refrain, refrainTop, y - refrainTop));
+            }
+            if (panelEnds)
+            {
+                y += panelPad;
+                blocks.Add(new LaidOutBlock(panel, panelTop, y - panelTop));
+                y += i < slide.Lines.Count - 1 && !slide.Lines[i + 1].IsBlank ? panelPad : 0;
+            }
+        }
+
+        void LayOut(DocLine line, RunStyle panel)
+        {
             if (line.Image is { } image)
             {
                 var picture = PictureLine(line, image, textArea, lineStep, y);
                 lines.Add(picture);
                 y += picture.Height;
-                continue;
+                return;
             }
             if (line.IsBlank)
             {
                 lines.Add(new LaidOutLine(line, null, y, lineStep * 0.6, 0, false));
                 y += lineStep * 0.6;
-                continue;
+                return;
             }
             var refrain = line.Has(RunStyle.Refrain);
             var aside = line.Has(RunStyle.Aside);
-            var indent = line.Indent * (size0 / 40.0) + (refrain ? refrainInset : 0);
-            var maxWidth = Math.Max(size0 * 4, textArea.Width - indent);
+            var inset = panel != RunStyle.None ? panelInset : 0;
+            var indent = line.Indent * (size0 / 40.0) + (refrain ? refrainInset : 0) + inset;
+            var maxWidth = Math.Max(size0 * 4, textArea.Width - indent - inset);
             var layout = BuildLine(line, theme, colors, family, size0, maxWidth);
             var height = Math.Max(layout.Height, aside ? lineStep * theme.AsideScale : lineStep);
             lines.Add(new LaidOutLine(line, layout, y, height, indent, refrain));
@@ -201,9 +247,40 @@ public static class SongLayoutEngine
             Anchors = anchors,
             ContentHeight = y,
             LineStep = lineStep,
+            Blocks = blocks,
+            Background = slide.Background,
             Title = title,
             Number = number,
         };
+    }
+
+    // The block style of each line. A blank line between two lines of one block belongs to it.
+    private static RunStyle[] BlockStyles(IReadOnlyList<DocLine> lines, RunStyle styles)
+    {
+        var result = new RunStyle[lines.Count];
+        for (var i = 0; i < lines.Count; i++)
+        {
+            result[i] = Enum.GetValues<RunStyle>()
+                .FirstOrDefault(s => s != RunStyle.None && styles.HasFlag(s) && lines[i].Has(s));
+        }
+        for (var i = 1; i < lines.Count - 1; i++)
+        {
+            if (!lines[i].IsBlank)
+            {
+                continue;
+            }
+            var next = i + 1;
+            while (next < lines.Count - 1 && lines[next].IsBlank)
+            {
+                next++;
+            }
+            var before = result[i - 1];
+            if (before != RunStyle.None && result[next] == before)
+            {
+                result[i] = before;
+            }
+        }
+        return result;
     }
 
     // A picture keeps its aspect ratio and is never wider than the text area or higher than it.
@@ -264,7 +341,8 @@ public static class SongLayoutEngine
             var bold =
                 run.Style.HasFlag(RunStyle.Bold)
                 || (run.Style.HasFlag(RunStyle.Refrain) && refrainBold && !aside);
-            var italic = run.Style.HasFlag(RunStyle.Italic) || aside;
+            var italic =
+                run.Style.HasFlag(RunStyle.Italic) || aside || run.Style.HasFlag(RunStyle.Quote);
             var typeface = new Typeface(
                 family,
                 italic ? FontStyle.Italic : FontStyle.Normal,
