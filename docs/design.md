@@ -48,8 +48,9 @@ Rules:
 - Song titles and the presentation title: a calm serif as an option. Candidates: Source Serif 4, Literata.
 - Song text in the presentation: the sans, medium weight, large line height (about 1.35). The theme can select another font.
 - Song numbers: tabular figures, so that a list of numbers lines up.
-- All app fonts have an open licence (OFL) and go into the EXE. One exception: the theme "Papier" uses the Windows font Georgia. If it is not there, the sans shows.
-- Icons: the app uses the Windows font Segoe Fluent Icons through the `Icon.*` resources in `Styles/Icons.axaml`. The web pages use inline line icons (24 px grid, 1.75 px stroke, round caps). No emoji and no text symbol stands in for an icon.
+- All fonts have an open licence (OFL) and go into the EXE: Inter for the app and the sans themes, Source Serif 4 for the theme "Papier". The font list of the theme editor shows these two first. The homepage and the phone remote load Inter from their own server.
+- Text and icons have grey edges (no ClearType). Coloured edges show on a projector and on thin icon lines.
+- Icons: one set for the app, the phone remote and the homepage, the Fluent System Icons (regular, 20 px grid, MIT). `design/icons/icons.json` lists them, and `design/icons/build-icons.py` makes the icon font, `Styles/Icons.axaml` and the SVG symbols of both pages. Sizes: 20 px, 16 px in dense rows, 24 px for the song step. Only the window buttons use the Windows icon font. ADR 0013. No emoji and no text symbol stands in for an icon.
 
 ## 5. Layout of the app
 

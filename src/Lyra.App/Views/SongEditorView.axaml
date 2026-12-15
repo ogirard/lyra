@@ -159,7 +159,11 @@
                         Click="OnRemoveTag"
                         ToolTip.Tip="{l:Tr tags.remove}"
                       >
-                        <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="9" />
+                        <TextBlock
+                          Classes="icon"
+                          Text="{StaticResource Icon.Close}"
+                          FontSize="11"
+                        />
                       </Button>
                     </StackPanel>
                   </Border>

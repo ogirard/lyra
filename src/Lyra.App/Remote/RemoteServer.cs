@@ -55,6 +55,7 @@ public sealed class RemoteServer : IAsyncDisposable
         );
         app.MapGet("/tokens.css", () => Page("Lyra.Remote.tokens.css", "text/css; charset=utf-8"));
         app.MapGet("/icon.png", () => Page("Lyra.Remote.icon.png", "image/png"));
+        app.MapGet("/inter.woff2", () => Page("Lyra.Remote.inter.woff2", "font/woff2"));
         app.Map("/ws", Accept);
         await app.StartAsync();
         _app = app;

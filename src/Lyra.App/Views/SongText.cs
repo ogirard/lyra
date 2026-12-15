@@ -104,7 +104,7 @@ public sealed class SongText : SelectableTextBlock
             {
                 Foreground = brush,
                 FontFamily = IconFont,
-                FontSize = 11,
+                FontSize = 13,
                 BaselineAlignment = BaselineAlignment.Center,
             }
         );

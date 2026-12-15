@@ -1,7 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Controls.Primitives;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Lyra.App.Presentation;
 using Lyra.App.Services;
@@ -15,6 +17,13 @@ namespace Lyra.App;
 
 public partial class App : Application
 {
+    static App() =>
+        // Grey edges for text and icons, in windows and popups. Coloured (ClearType) edges show on a
+        // projector and on thin icon lines.
+        TemplatedControl.TemplateAppliedEvent.AddClassHandler<TopLevel>(
+            (top, _) => TextOptions.SetTextRenderingMode(top, TextRenderingMode.Antialias)
+        );
+
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
     public override void OnFrameworkInitializationCompleted()

@@ -43,7 +43,7 @@
         <TextBlock
           Classes="icon"
           Text="{StaticResource Icon.Phone}"
-          FontSize="12"
+          FontSize="16"
           VerticalAlignment="Center"
         />
         <TextBlock Text="{Binding PhonesText}" VerticalAlignment="Center" />

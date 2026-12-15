@@ -7,6 +7,9 @@ public static class BuiltInThemes
     public static readonly Guid PaperId = new("0b6f6f3e-8c1d-4a52-9d0e-6a2d3c1f0a02");
     public static readonly Guid LakeId = new("0b6f6f3e-8c1d-4a52-9d0e-6a2d3c1f0a03");
 
+    /// <summary>The serif font that Lyra ships in the EXE.</summary>
+    public const string SerifFont = "Source Serif 4";
+
     public static bool Contains(Guid id) => id == NightId || id == PaperId || id == LakeId;
 
     /// <summary>The given themes, then each built-in theme that is not among them.</summary>
@@ -56,7 +59,7 @@ public static class BuiltInThemes
         {
             Id = PaperId,
             Name = "Papier",
-            FontFamily = "Georgia",
+            FontFamily = SerifFont,
             FontSize = 56,
             LineHeight = 1.4,
             TitleMode = TitleMode.NumberAndTitle,

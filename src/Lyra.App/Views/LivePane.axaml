@@ -41,7 +41,7 @@
             l:KeyHints.Keys="F5"
           >
             <StackPanel Orientation="Horizontal" Spacing="5">
-              <TextBlock Classes="icon" Text="{StaticResource Icon.FullScreen}" FontSize="12" />
+              <TextBlock Classes="icon" Text="{StaticResource Icon.FullScreen}" FontSize="16" />
               <TextBlock Text="{l:Tr live.here}" />
             </StackPanel>
           </Button>
@@ -52,7 +52,7 @@
             ToolTip.Tip="{l:Tr live.output.windowTip}"
           >
             <StackPanel Orientation="Horizontal" Spacing="5">
-              <TextBlock Classes="icon" Text="{StaticResource Icon.Screen}" FontSize="12" />
+              <TextBlock Classes="icon" Text="{StaticResource Icon.Screen}" FontSize="16" />
               <TextBlock Text="{Binding WindowLabel}" />
             </StackPanel>
           </Button>
@@ -137,7 +137,7 @@
     <!-- Title and source -->
     <StackPanel Grid.Row="2" Margin="0,12,0,0" Spacing="2" IsVisible="{Binding IsLive}">
       <StackPanel Orientation="Horizontal" Spacing="8">
-        <TextBlock Classes="songIcon" FontSize="14" />
+        <TextBlock Classes="songIcon" FontSize="16" />
         <TextBlock Text="{Binding Title}" Classes="h3" TextTrimming="CharacterEllipsis" />
       </StackPanel>
       <StackPanel Orientation="Horizontal" Spacing="10">
@@ -248,7 +248,7 @@
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
               >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.Slide}" FontSize="12" />
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Slide}" FontSize="16" />
                 <TextBlock Text="{Binding SlidePosition}" />
               </StackPanel>
               <Button
@@ -334,7 +334,7 @@
         <TextBlock
           Classes="icon"
           Text="{StaticResource Icon.Palette}"
-          FontSize="13"
+          FontSize="16"
           Opacity="0.7"
           VerticalAlignment="Center"
         />
@@ -364,7 +364,7 @@
           l:KeyHints.Keys="C"
         >
           <StackPanel Orientation="Horizontal" Spacing="6">
-            <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" FontSize="12" />
+            <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" FontSize="16" />
             <TextBlock Text="{l:Tr live.controls}" />
           </StackPanel>
         </ToggleButton>
@@ -380,7 +380,7 @@
             <TextBlock
               Classes="icon"
               Text="{StaticResource Icon.Blank}"
-              FontSize="12"
+              FontSize="16"
             /><TextBlock Text="{l:Tr live.blank}" />
           </StackPanel>
         </Button>
@@ -395,14 +395,14 @@
               <TextBlock
                 Classes="icon"
                 Text="{StaticResource Icon.Sun}"
-                FontSize="12"
+                FontSize="16"
               /><TextBlock Text="{l:Tr live.toLight}" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding !IsDarkMode}">
               <TextBlock
                 Classes="icon"
                 Text="{StaticResource Icon.Moon}"
-                FontSize="12"
+                FontSize="16"
               /><TextBlock Text="{l:Tr live.toDark}" />
             </StackPanel>
           </Panel>
@@ -419,7 +419,7 @@
             <TextBlock
               Classes="icon"
               Text="{StaticResource Icon.Stop}"
-              FontSize="12"
+              FontSize="16"
             /><TextBlock Text="{l:Tr live.stop}" />
           </StackPanel>
         </Button>

@@ -7,6 +7,7 @@
 *.avif binary
 *.ttf binary
 *.otf binary
+*.woff2 binary
 deploy/lyra text eol=lf
 *.py text eol=lf
 deploy/hook/* text eol=lf

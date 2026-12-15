@@ -32,6 +32,10 @@
       Include="..\Lyra.Web\wwwroot\img\apple-touch-icon.png"
       LogicalName="Lyra.Remote.icon.png"
     />
+    <EmbeddedResource
+      Include="..\Lyra.Web\wwwroot\fonts\InterVariable.woff2"
+      LogicalName="Lyra.Remote.inter.woff2"
+    />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Avalonia" />
