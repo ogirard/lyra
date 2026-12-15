@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## 2026-12-15 – Release 1.3.0
+
+- VERSION 1.3.0 and the release notes.
+
 ## 2026-12-15 – UI polish, panels, slide backgrounds
 
 - New markup: `<note>`, `<quote>` and `<background key="K" dim="60" />`. The old tags and the legacy import do not change. The data version stays 1. ADR 0012.

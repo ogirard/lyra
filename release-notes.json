@@ -1,4 +1,8 @@
 {
+  "1.3.0": {
+    "de": "Lyra hat ein neues Aussehen: klarere Flächen, einheitliche Icons und neue Farben für «Nacht», «Papier» und «See». Deine Themes bleiben, wie sie sind: «Zurücksetzen» im Theme-Editor lädt das neue Aussehen. Lieder können jetzt Notizen, Zitate und ein Hintergrundbild pro Seite haben. Die Knöpfe im Editor sind nach Format, Navigation und Einfügen geordnet. Auch die Handy-Fernbedienung ist neu gestaltet.",
+    "en": "Lyra has a new look: clearer panes, one set of icons and new colours for “Nacht”, “Papier” and “See”. Your themes stay as they are: “Reset” in the theme editor loads the new look. Songs can now have notes, quotes and a background picture for each slide. The buttons in the editor are in the groups Format, Navigation and Insert. The phone remote also has a new look."
+  },
   "1.2.0": {
     "de": "Neu: die Handy-Fernbedienung. Schalte sie in den Einstellungen ein und scanne den QR-Code im Live-Bereich. Das Handy zeigt die gleichen Knöpfe wie der Live-Bereich, mit Vorschau. Es braucht keine App, nur das gleiche Netzwerk wie der PC. Ein geheimer Schlüssel im QR-Code schützt die Fernbedienung. Beim ersten Start fragt Windows, ob Lyra im Netzwerk erreichbar sein darf: Erlaube es für private Netzwerke.",
     "en": "New: the phone remote. Switch it on in the settings and scan the QR code in the live zone. The phone shows the same buttons as the live zone, with a preview. It needs no app, only the same network as the PC. A secret key in the QR code protects the remote. At the first start, Windows asks if Lyra can be reached in the network: allow it for private networks."
