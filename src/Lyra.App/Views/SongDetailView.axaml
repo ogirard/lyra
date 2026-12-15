@@ -13,7 +13,7 @@
         <StackPanel Spacing="4">
           <Border Classes="songMark" Margin="0,0,0,4">
             <StackPanel Orientation="Horizontal" Spacing="6">
-              <TextBlock Classes="songIcon" FontSize="13" />
+              <TextBlock Classes="songIcon" FontSize="16" />
               <TextBlock Classes="number" Text="{Binding Detail.Number}" FontSize="15" />
             </StackPanel>
           </Border>
@@ -48,7 +48,7 @@
               <TextBlock
                 Classes="icon"
                 Text="{StaticResource Icon.Play}"
-                FontSize="12"
+                FontSize="16"
               /><TextBlock Text="{l:Tr detail.present}" />
             </StackPanel>
           </Button>
@@ -57,7 +57,7 @@
               <TextBlock
                 Classes="icon"
                 Text="{StaticResource Icon.Edit}"
-                FontSize="12"
+                FontSize="16"
               /><TextBlock Text="{l:Tr detail.edit}" />
             </StackPanel>
           </Button>

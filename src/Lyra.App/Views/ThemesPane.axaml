@@ -73,7 +73,7 @@
           <TextBlock
             Classes="icon"
             Text="{StaticResource Icon.Add}"
-            FontSize="12"
+            FontSize="16"
           /><TextBlock Text="{l:Tr themes.new}" />
         </StackPanel>
       </Button>

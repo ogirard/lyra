@@ -101,14 +101,13 @@ public sealed class RemoteServerTests
 
         Assert.Contains("\"live.blank\":\"Leer\"", page);
         Assert.DoesNotContain(handler.Key, page);
-        Assert.Equal(
-            HttpStatusCode.OK,
-            (
-                await http.GetAsync(
-                    $"http://127.0.0.1:{server.Port}/tokens.css",
-                    TestContext.Current.CancellationToken
-                )
-            ).StatusCode
-        );
+        foreach (var file in new[] { "tokens.css", "icon.png", "inter.woff2" })
+        {
+            var answer = await http.GetAsync(
+                $"http://127.0.0.1:{server.Port}/{file}",
+                TestContext.Current.CancellationToken
+            );
+            Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        }
     }
 }

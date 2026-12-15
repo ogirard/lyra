@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Lyra.App.Presentation;
 using Lyra.App.Services;
 using Lyra.Core.Diagnostics;
 using Lyra.Core.Model;
@@ -24,11 +25,10 @@ public sealed partial class ThemesViewModel : ObservableObject
         _toast = toast;
         Dark = new ModeFields(ColorMode.Dark, Changed);
         Light = new ModeFields(ColorMode.Light, Changed);
-        Fonts = FontManager
-            .Current.SystemFonts.Select(f => f.Name)
-            .Prepend("Inter")
+        // The fonts of the EXE come first. They are there on each PC.
+        Fonts = SongLayoutEngine
+            .EmbeddedFonts.Concat(FontManager.Current.SystemFonts.Select(f => f.Name).Order())
             .Distinct()
-            .OrderBy(n => n)
             .ToList();
         host.StoreReplaced += (_, _) => Reload();
         Loc.Instance.LanguageChanged += (_, _) => PreviewSong = SampleSong();

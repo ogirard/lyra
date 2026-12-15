@@ -91,10 +91,18 @@ public static class SongLayoutEngine
         return layout;
     }
 
+    /// <summary>The fonts that the EXE holds, so they look the same on each PC.</summary>
+    public static IReadOnlyList<string> EmbeddedFonts { get; } = ["Inter", BuiltInThemes.SerifFont];
+
     public static FontFamily FontOf(string name) =>
-        string.IsNullOrWhiteSpace(name)
-            ? new FontFamily("fonts:Inter#Inter, $Default")
-            : new FontFamily(name + ", fonts:Inter#Inter, $Default");
+        name switch
+        {
+            _ when string.IsNullOrWhiteSpace(name) => new("fonts:Inter#Inter, $Default"),
+            BuiltInThemes.SerifFont => new(
+                $"avares://Lyra/Assets/Fonts#{name}, fonts:Inter#Inter, $Default"
+            ),
+            _ => new(name + ", fonts:Inter#Inter, $Default"),
+        };
 
     private static SongLayout Build(
         Song song,

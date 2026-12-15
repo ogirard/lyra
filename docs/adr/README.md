@@ -31,3 +31,4 @@ Deciders: <names>
 | [0010](0010-slides-and-pictures-in-the-song-markup.md) | Slides and pictures in the song markup | accepted |
 | [0011](0011-phone-remote-in-the-local-network.md) | Phone remote in the local network | accepted |
 | [0012](0012-panels-and-slide-backgrounds.md) | Panels and slide backgrounds in the song markup | accepted |
+| [0013](0013-fonts-and-icons-in-the-exe.md) | Fonts and icons in the EXE | accepted |

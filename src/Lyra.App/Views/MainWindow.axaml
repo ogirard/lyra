@@ -78,7 +78,7 @@
               IsVisible="{Binding HasQuery}"
               ToolTip.Tip="{l:Tr search.clear}"
             >
-              <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="11" />
+              <TextBlock Classes="icon" Text="{StaticResource Icon.Close}" FontSize="14" />
             </Button>
           </StackPanel>
         </Panel>
@@ -161,7 +161,7 @@
             ToolTip.Tip="{l:Tr window.minimize}"
             chrome:WindowDecorationProperties.ElementRole="MinimizeButton"
           >
-            <TextBlock Classes="icon" Text="{StaticResource Icon.Minimize}" FontSize="10" />
+            <TextBlock Classes="caption" Text="{StaticResource Icon.Minimize}" FontSize="10" />
           </Button>
           <Button
             Classes="caption"
@@ -171,7 +171,7 @@
           >
             <TextBlock
               x:Name="MaximizeGlyph"
-              Classes="icon"
+              Classes="caption"
               Text="{StaticResource Icon.Maximize}"
               FontSize="10"
             />
@@ -182,7 +182,7 @@
             ToolTip.Tip="{l:Tr window.close}"
             chrome:WindowDecorationProperties.ElementRole="CloseButton"
           >
-            <TextBlock Classes="icon" Text="{StaticResource Icon.ChromeClose}" FontSize="10" />
+            <TextBlock Classes="caption" Text="{StaticResource Icon.ChromeClose}" FontSize="10" />
           </Button>
         </StackPanel>
       </Grid>
@@ -335,7 +335,7 @@
             <TextBlock
               Classes="icon"
               Text="{StaticResource Icon.Close}"
-              FontSize="10"
+              FontSize="12"
               Foreground="{DynamicResource Lyra.SurfaceBase}"
             />
           </Button>
