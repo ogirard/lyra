@@ -1,4 +1,8 @@
 {
+  "1.3.1": {
+    "de": "Der Live-Bereich ist übersichtlicher: «Style» enthält Theme und Hell oder Dunkel, «Präsentation» enthält «Text aus», «Steuerung» und «Beenden». «Leer» heisst jetzt «Text aus», und die Icons sind klarer. Die Knöpfe bleiben beim Wechsel zwischen den meisten Liedern am gleichen Ort. Im Vollbild verdeckt nichts mehr die erste Zeile: Nummer und Titel stehen in der Leiste unten. Auch die Handy-Fernbedienung ist angepasst.",
+    "en": "The live zone is clearer: “Style” holds the theme and light or dark, “Presentation” holds “Hide text”, “Controls” and “Stop”. “Blank” is now “Hide text”, and the icons are clearer. The buttons stay in the same place for most songs. In full screen, nothing covers the first line: the number and the title are in the bar at the bottom. The phone remote has the same changes."
+  },
   "1.3.0": {
     "de": "Lyra hat ein neues Aussehen: klarere Flächen, einheitliche Icons und neue Farben für «Nacht», «Papier» und «See». Deine Themes bleiben, wie sie sind: «Zurücksetzen» im Theme-Editor lädt das neue Aussehen. Lieder können jetzt Notizen, Zitate und ein Hintergrundbild pro Seite haben. Die Knöpfe im Editor sind nach Format, Navigation und Einfügen geordnet. Auch die Handy-Fernbedienung ist neu gestaltet.",
     "en": "Lyra has a new look: clearer panes, one set of icons and new colours for “Nacht”, “Papier” and “See”. Your themes stay as they are: “Reset” in the theme editor loads the new look. Songs can now have notes, quotes and a background picture for each slide. The buttons in the editor are in the groups Format, Navigation and Insert. The phone remote also has a new look."

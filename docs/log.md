@@ -2,6 +2,10 @@
 
 Newest entry first.
 
+## 2026-12-17 – Release 1.3.1
+
+- VERSION 1.3.1 and the release notes.
+
 ## 2026-12-17 – Two sections in the live zone
 
 - The live zone has the sections "Style" (theme, light or dark) and "Presentation" (text, controls, stop). Each control is 36 px high, with more space between the sections. The phone remote has the same sections.
