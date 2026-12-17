@@ -327,9 +327,17 @@ public sealed partial class LiveViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ToggleMode()
+    private void ToggleMode() =>
+        SetMode(State.Mode == ColorMode.Dark ? ColorMode.Light : ColorMode.Dark);
+
+    /// <summary>Selects the light or the dark mode of the projector.</summary>
+    [RelayCommand]
+    private void SetMode(ColorMode mode)
     {
-        var mode = State.Mode == ColorMode.Dark ? ColorMode.Light : ColorMode.Dark;
+        if (mode == State.Mode)
+        {
+            return;
+        }
         _host.UpdateSettings(s => s with { PresentationMode = mode });
         ActionTrail.Add("Live: mode " + mode);
         RefreshTexts();

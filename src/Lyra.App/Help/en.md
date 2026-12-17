@@ -34,13 +34,17 @@ The live zone at the right shows a preview of the projector. Below it are the an
 An anchor is a jump mark, for example "Verse 2" or "Refrain". Click an anchor or press its number.
 
 - The arrows at the far left and the far right change to the song before or after in the list. The names of these songs are below them.
-- "Blank" hides the text. A second click shows it again.
-- "Light" and "Dark" change the mode of the projector.
-- "Stop" ends the presentation.
 - The mouse wheel over the preview scrolls the text on the projector.
-- Above the three buttons at the bottom, you can choose another theme for this song on the spot. Lyra does not save it: it holds until you close Lyra. "Reset" loads the saved theme again.
 - When a song has many anchors, their list scrolls. In full screen, the row of anchors scrolls sideways. The current anchor always stays in view.
-- "Controls" switches the controls in full screen on or off. When they are off, a mouse move shows only the button "Show controls" at the bottom centre.
+
+"Style" sets the look:
+- Choose another theme for this song on the spot. Lyra does not save it: it holds until you close Lyra. The round arrow loads the saved theme again.
+- The sun and the moon select the light or dark mode of the projector.
+
+"Presentation" sets what shows:
+- "Hide text" hides the text. "Show text" shows it again.
+- "Controls" switches the bar with the buttons in full screen on or off. When it is off, a mouse move shows only the button "Show controls" at the bottom centre.
+- "Stop" ends the presentation.
 
 [keys] 1–9 :: Jump to an anchor
 [keys] Tab / Shift+Tab :: Next, previous anchor
@@ -57,14 +61,14 @@ While a song is live, you choose at the top of the live zone where it shows:
 - "Projector" (or "Window" without a second screen) shows the song in the projector window. Without a projector, the window shows the same buttons as the full screen when you move the mouse. "Open full screen" changes to the full screen.
 - "Off" closes the window. The presentation continues in the live zone.
 - The dot next to "Live" glows red while a window shows the song. Without a song, it is an empty ring.
-- "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The song number shows at the top left with them. A permanent number or title is a setting of the theme.
+- "Full screen" shows the song on this screen when you have no projector. The buttons show at the bottom when you move the mouse. The bar also shows the number and the title of the song. A permanent number or title is a setting of the theme.
 - Esc leaves the full screen.
 
 [keys] F5 :: Full screen on this screen
 [keys] Esc :: Leave full screen
 
 # Phone remote {#remote}
-With the phone remote, you control the presentation from a phone. The phone shows the same buttons as the live zone: preview, slides, anchors, scroll, previous and next song, theme, blank, light or dark, and stop. You do not install an app.
+With the phone remote, you control the presentation from a phone. The phone shows the same buttons as the live zone: preview, slides, anchors, scroll, previous and next song, theme, light or dark, hide text, controls, and stop. You do not install an app.
 
 - Switch on the remote in the settings, or click the phone at the top right of the live zone.
 - At the first start, Windows asks if Lyra can be reached in the network. Allow it for private networks only.

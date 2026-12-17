@@ -2,6 +2,21 @@
 
 Newest entry first.
 
+## 2026-12-17 – Two sections in the live zone
+
+- The live zone has the sections "Style" (theme, light or dark) and "Presentation" (text, controls, stop). Each control is 36 px high, with more space between the sections. The phone remote has the same sections.
+- Light or dark is a switch with a sun and a moon. The chosen mode is filled. Before, the button showed the other mode.
+- "Leer" is now "Text aus" and changes to "Text ein" ("Hide text", "Show text"). Its icon is an empty projection screen or a screen with text.
+- The icon of "Steuerung" is a screen with a bar at the bottom, not the sliders. The button in the control bar and the button "Steuerung zeigen" add an arrow down or up.
+- The box of slides and anchors has room for three anchors, also when a song or a slide has fewer or none. The buttons below keep their place. A test covers this.
+- In a low window, the preview gets smaller, so that the buttons of the live zone stay in view. A test in `MainWindowTests` covers this.
+
+## 2026-12-17 – Song title in the control bar only
+
+- Full screen no longer shows the number and the title at the top left. The box covered the first line of the song.
+- The control bar shows the mark of the song (the note and the number in the warm colour, as in the song view) and a larger title. The dot between the number and the title is gone.
+- A test in `MainWindowTests` covers this. All screenshots with the live zone or the control bar are new.
+
 ## 2026-12-15 – Release 1.3.0
 
 - VERSION 1.3.0 and the release notes.

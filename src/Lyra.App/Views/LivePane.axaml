@@ -6,10 +6,11 @@
   xmlns:p="using:Lyra.App.Presentation"
   xmlns:c="using:Lyra.App.Controls"
   xmlns:v="using:Lyra.App.Views"
+  xmlns:m="using:Lyra.Core.Model"
   x:Class="Lyra.App.Views.LivePane"
   x:DataType="vm:LiveViewModel"
 >
-  <Grid x:Name="Root" RowDefinitions="Auto,Auto,Auto,Auto,*" Margin="16,14,16,14">
+  <Grid x:Name="Root" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="16,14,16,14">
     <!-- Header -->
     <Grid ColumnDefinitions="Auto,*,Auto,Auto" MinHeight="30">
       <Panel Width="18" Height="18" Margin="0,0,6,0" VerticalAlignment="Center">
@@ -153,61 +154,79 @@
     </StackPanel>
 
     <!-- Slides, then the anchors of the slide on show, in the order of the text -->
-    <!-- A light box. It is as high as its content, up to the free height of the pane, then it scrolls. -->
+    <!-- A light box. It has room for three anchors, so that the buttons below keep their place from
+         song to song. More content makes it higher, up to the free height of the pane, then it scrolls. -->
     <Border
       x:Name="JumpBox"
       Grid.Row="3"
       Classes="jumpBox"
       Margin="0,14,0,14"
-      IsVisible="{Binding HasJumps}"
+      IsVisible="{Binding IsLive}"
     >
-      <ScrollViewer x:Name="JumpScroll" VerticalScrollBarVisibility="Auto">
-        <StackPanel Spacing="10" Margin="6">
-          <ItemsControl ItemsSource="{Binding Slides}" IsVisible="{Binding HasSlides}">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <WrapPanel ItemSpacing="4" LineSpacing="4" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="vm:SlideButton">
-                <Button
-                  Classes="chip"
-                  Classes.current="{Binding IsCurrent}"
-                  Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).ShowSlideCommand}"
-                  CommandParameter="{Binding}"
-                >
-                  <TextBlock
-                    Text="{Binding Label}"
-                    TextTrimming="CharacterEllipsis"
-                    MaxWidth="160"
-                  />
-                </Button>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-          <ItemsControl ItemsSource="{Binding Anchors}" IsVisible="{Binding HasAnchors}">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Spacing="2" />
-              </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="vm:AnchorButton">
-                <Button
-                  Classes="anchorRow"
-                  Classes.current="{Binding IsCurrent}"
-                  l:KeyHints.Keys="{Binding Key}"
-                  Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
-                  CommandParameter="{Binding}"
-                >
-                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
-                </Button>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </StackPanel>
-      </ScrollViewer>
+      <Panel>
+        <TextBlock
+          Classes="quiet"
+          Text="{l:Tr live.noAnchors}"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          IsVisible="{Binding !HasJumps}"
+        />
+        <ScrollViewer
+          x:Name="JumpScroll"
+          VerticalScrollBarVisibility="Auto"
+          IsVisible="{Binding HasJumps}"
+        >
+          <StackPanel x:Name="JumpStack" Spacing="10" Margin="6">
+            <ItemsControl
+              x:Name="SlideRow"
+              ItemsSource="{Binding Slides}"
+              IsVisible="{Binding HasSlides}"
+            >
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel ItemSpacing="4" LineSpacing="4" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:SlideButton">
+                  <Button
+                    Classes="chip"
+                    Classes.current="{Binding IsCurrent}"
+                    Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).ShowSlideCommand}"
+                    CommandParameter="{Binding}"
+                  >
+                    <TextBlock
+                      Text="{Binding Label}"
+                      TextTrimming="CharacterEllipsis"
+                      MaxWidth="160"
+                    />
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ItemsControl ItemsSource="{Binding Anchors}" IsVisible="{Binding HasAnchors}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="2" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:AnchorButton">
+                  <Button
+                    Classes="anchorRow"
+                    Classes.current="{Binding IsCurrent}"
+                    l:KeyHints.Keys="{Binding Key}"
+                    Command="{Binding $parent[ItemsControl].((vm:LiveViewModel)DataContext).JumpToCommand}"
+                    CommandParameter="{Binding}"
+                  >
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  </Button>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Panel>
     </Border>
 
     <!-- Controls -->
@@ -328,102 +347,104 @@
           Text="{Binding NextLabel}"
         />
       </Grid>
-      <!-- A theme for this song, for this session only. "Reset" loads the saved theme again.
-           At the right: the controls of "full screen here" on or off. -->
-      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,0">
-        <TextBlock
-          Classes="icon"
-          Text="{StaticResource Icon.Palette}"
-          FontSize="16"
-          Opacity="0.7"
-          VerticalAlignment="Center"
-        />
-        <ComboBox
-          Grid.Column="1"
-          Classes="compact"
-          Classes.override="{Binding HasThemeOverride}"
-          ItemsSource="{Binding ThemeChoices}"
-          SelectedItem="{Binding LiveTheme}"
-          HorizontalAlignment="Stretch"
-          MinWidth="0"
-          ToolTip.Tip="{l:Tr live.theme.tip}"
-        />
-        <Button
-          Grid.Column="2"
-          Classes="subtle"
-          Content="{l:Tr live.theme.reset}"
-          Command="{Binding ResetThemeCommand}"
-          IsVisible="{Binding HasThemeOverride}"
-          ToolTip.Tip="{l:Tr live.theme.resetTip}"
-        />
-        <ToggleButton
-          Grid.Column="3"
-          Classes="compact"
-          IsChecked="{Binding State.ControlsOn}"
-          ToolTip.Tip="{l:Tr live.controls.tip}"
-          l:KeyHints.Keys="C"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="6">
-            <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" FontSize="16" />
-            <TextBlock Text="{l:Tr live.controls}" />
-          </StackPanel>
-        </ToggleButton>
-      </Grid>
-      <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
-        <Button
-          HorizontalAlignment="Stretch"
-          Command="{Binding ToggleBlankCommand}"
-          l:KeyHints.Keys="B"
-          ToolTip.Tip="{l:Tr live.blankTip}"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-            <TextBlock
-              Classes="icon"
-              Text="{StaticResource Icon.Blank}"
-              FontSize="16"
-            /><TextBlock Text="{l:Tr live.blank}" />
-          </StackPanel>
-        </Button>
-        <Button
-          Grid.Column="1"
-          HorizontalAlignment="Stretch"
-          Command="{Binding ToggleModeCommand}"
-          ToolTip.Tip="{l:Tr live.modeTip}"
-        >
-          <Panel HorizontalAlignment="Center">
-            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsDarkMode}">
-              <TextBlock
-                Classes="icon"
-                Text="{StaticResource Icon.Sun}"
-                FontSize="16"
-              /><TextBlock Text="{l:Tr live.toLight}" />
+      <!-- Two sections: the style of the song, and the presentation. Each control has the same height. -->
+      <StackPanel Spacing="8" Margin="0,10,0,0">
+        <TextBlock Classes="label" Text="{l:Tr live.style}" />
+        <!-- A theme for this song, for this session only. "Reset" loads the saved theme again. -->
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <ComboBox
+            Classes="compact even"
+            Classes.override="{Binding HasThemeOverride}"
+            ItemsSource="{Binding ThemeChoices}"
+            SelectedItem="{Binding LiveTheme}"
+            HorizontalAlignment="Stretch"
+            MinWidth="0"
+            ToolTip.Tip="{l:Tr live.theme.tip}"
+          />
+          <Button
+            Grid.Column="1"
+            Classes="icon even"
+            Margin="8,0,0,0"
+            Command="{Binding ResetThemeCommand}"
+            IsVisible="{Binding HasThemeOverride}"
+            ToolTip.Tip="{l:Tr live.theme.resetTip}"
+          >
+            <TextBlock Classes="icon" Text="{StaticResource Icon.Reset}" FontSize="18" />
+          </Button>
+          <Border Grid.Column="2" Classes="well even" Margin="8,0,0,0" Padding="3">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+              <Button
+                Classes="seg mode"
+                Classes.on="{Binding !IsDarkMode}"
+                Command="{Binding SetModeCommand}"
+                CommandParameter="{x:Static m:ColorMode.Light}"
+                ToolTip.Tip="{l:Tr live.lightTip}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Sun}" FontSize="18" />
+              </Button>
+              <Button
+                Classes="seg mode"
+                Classes.on="{Binding IsDarkMode}"
+                Command="{Binding SetModeCommand}"
+                CommandParameter="{x:Static m:ColorMode.Dark}"
+                ToolTip.Tip="{l:Tr live.darkTip}"
+              >
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Moon}" FontSize="18" />
+              </Button>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding !IsDarkMode}">
-              <TextBlock
-                Classes="icon"
-                Text="{StaticResource Icon.Moon}"
-                FontSize="16"
-              /><TextBlock Text="{l:Tr live.toDark}" />
+          </Border>
+        </Grid>
+      </StackPanel>
+      <StackPanel Spacing="8" Margin="0,10,0,0">
+        <TextBlock Classes="label" Text="{l:Tr live.presentation}" />
+        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+          <Button
+            Classes="even"
+            HorizontalAlignment="Stretch"
+            Command="{Binding ToggleBlankCommand}"
+            l:KeyHints.Keys="B"
+            ToolTip.Tip="{l:Tr live.blankTip}"
+          >
+            <Panel>
+              <StackPanel Orientation="Horizontal" Spacing="5" IsVisible="{Binding !State.IsBlank}">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" FontSize="18" />
+                <TextBlock Text="{l:Tr live.blank}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="5" IsVisible="{Binding State.IsBlank}">
+                <TextBlock Classes="icon" Text="{StaticResource Icon.Unblank}" FontSize="18" />
+                <TextBlock Text="{l:Tr live.unblank}" />
+              </StackPanel>
+            </Panel>
+          </Button>
+          <!-- The controls of "full screen here" on or off. -->
+          <ToggleButton
+            Grid.Column="1"
+            Classes="compact even"
+            HorizontalAlignment="Stretch"
+            IsChecked="{Binding State.ControlsOn}"
+            ToolTip.Tip="{l:Tr live.controls.tip}"
+            l:KeyHints.Keys="C"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" FontSize="18" />
+              <TextBlock Text="{l:Tr live.controls}" />
             </StackPanel>
-          </Panel>
-        </Button>
-        <Button
-          Grid.Column="2"
-          Classes="danger"
-          HorizontalAlignment="Stretch"
-          Command="{Binding StopCommand}"
-          l:KeyHints.Keys="Esc"
-          ToolTip.Tip="{l:Tr live.stopTip}"
-        >
-          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
-            <TextBlock
-              Classes="icon"
-              Text="{StaticResource Icon.Stop}"
-              FontSize="16"
-            /><TextBlock Text="{l:Tr live.stop}" />
-          </StackPanel>
-        </Button>
-      </Grid>
+          </ToggleButton>
+          <Button
+            Grid.Column="2"
+            Classes="danger even"
+            HorizontalAlignment="Stretch"
+            Command="{Binding StopCommand}"
+            l:KeyHints.Keys="Esc"
+            ToolTip.Tip="{l:Tr live.stopTip}"
+          >
+            <StackPanel Orientation="Horizontal" Spacing="5">
+              <TextBlock Classes="icon" Text="{StaticResource Icon.Stop}" FontSize="18" />
+              <TextBlock Text="{l:Tr live.stop}" />
+            </StackPanel>
+          </Button>
+        </Grid>
+      </StackPanel>
     </StackPanel>
   </Grid>
 </UserControl>

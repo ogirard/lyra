@@ -88,65 +88,15 @@ public sealed class PresentationWindow : Window
     }
 
     /// <summary>
-    /// Puts the controls and the song number over the song. Both show on a mouse move and hide
-    /// together. A permanent number or title is a setting of the theme, not of this overlay.
+    /// Puts the controls over the song. They show on a mouse move. The control bar names the song.
+    /// A permanent number or title is a setting of the theme, not of this overlay.
     /// The controls stay clickable while they fade out, so that one click always acts.
     /// The screenshot tool calls this too.
     /// </summary>
     public void AddControls(Control controls)
     {
         _controls = controls;
-        // The song number and title at the top left, with the controls, on the same glass.
-        var number = new TextBlock { Classes = { "number" }, FontSize = 18 };
-        number.Bind(
-            TextBlock.TextProperty,
-            new Binding("Song.Number") { Source = _state, StringFormat = "{0}" }
-        );
-        var title = new TextBlock
-        {
-            FontSize = 18,
-            FontWeight = Avalonia.Media.FontWeight.SemiBold,
-            MaxWidth = 720,
-            TextTrimming = Avalonia.Media.TextTrimming.CharacterEllipsis,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-        };
-        title.Bind(TextBlock.TextProperty, new Binding("Song.Title") { Source = _state });
-        var mark = new Panel
-        {
-            Margin = new Thickness(24, 20),
-            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
-            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top,
-            Opacity = _state.TextOpacity,
-            IsHitTestVisible = false,
-            Children =
-            {
-                new BackdropBlur { State = _state, CornerRadius = new CornerRadius(14) },
-                new Border
-                {
-                    Classes = { "overlayBar" },
-                    CornerRadius = new CornerRadius(14),
-                    Padding = new Thickness(16, 9),
-                    Child = new StackPanel
-                    {
-                        Orientation = Avalonia.Layout.Orientation.Horizontal,
-                        Spacing = 8,
-                        Children =
-                        {
-                            new TextBlock { Classes = { "songIcon" }, FontSize = 15 },
-                            number,
-                            new TextBlock
-                            {
-                                Text = "·",
-                                FontSize = 18,
-                                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                            },
-                            title,
-                        },
-                    },
-                },
-            },
-        };
-        // The controls and the number follow the presentation mode, not the app.
+        // The controls follow the presentation mode, not the app.
         void ApplyMode() =>
             RequestedThemeVariant =
                 _state.Mode == ColorMode.Dark
@@ -158,11 +108,6 @@ public sealed class PresentationWindow : Window
             if (e.PropertyName == nameof(PresentationState.Mode))
             {
                 ApplyMode();
-            }
-            else if (e.PropertyName == nameof(PresentationState.TextOpacity))
-            {
-                // The number and title hide with the text (blank).
-                mark.Opacity = _state.TextOpacity;
             }
         };
         _overlay = new Panel
@@ -176,14 +121,10 @@ public sealed class PresentationWindow : Window
                     Duration = TimeSpan.FromMilliseconds(150),
                 },
             ],
-            Children = { mark, controls, ShowControlsButton(controls) },
+            Children = { controls, ShowControlsButton(controls) },
         };
-        // Controls off: only the small button shows. The number and the title go with the bar.
-        void ApplyControls()
-        {
-            mark.IsVisible = _state.ControlsOn;
-            controls.IsVisible = _state.ControlsOn;
-        }
+        // Controls off: only the small button shows.
+        void ApplyControls() => controls.IsVisible = _state.ControlsOn;
         ApplyControls();
         _state.PropertyChanged += (_, e) =>
         {
@@ -210,8 +151,8 @@ public sealed class PresentationWindow : Window
                     new TextBlock
                     {
                         Classes = { "icon" },
-                        FontSize = 11,
-                        Text = Application.Current?.FindResource("Icon.Controls") as string,
+                        FontSize = 16,
+                        Text = Application.Current?.FindResource("Icon.ControlsShow") as string,
                     },
                     new TextBlock { Text = Loc.T("live.controls.show") },
                 },
@@ -230,7 +171,7 @@ public sealed class PresentationWindow : Window
         return button;
     }
 
-    /// <summary>Shows the controls and the number at once, without the fade. For the screenshot tool.</summary>
+    /// <summary>Shows the controls at once, without the fade. For the screenshot tool.</summary>
     public void ShowOverlayNow()
     {
         if (_overlay is not null)

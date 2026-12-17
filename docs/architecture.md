@@ -165,7 +165,7 @@ Rules for compatibility:
 
 - A second top-level window, no border, full bounds of the selected screen. The settings remember the screen by its device name, with a fallback to "not the primary screen".
 - With one screen only, the presentation opens as a normal window (for tests and for practice).
-- "Full screen here" (F5 or the button in the live zone) shows the presentation full screen on the screen of the main window. A mouse move shows a control bar and the button "Leave full screen". The bar hides after 2.5 seconds. The song number shows quietly at the top left and hides with "blank". This window has the focus and uses the same live keys. Esc or F5 ends the mode. ADR 0007.
+- "Full screen here" (F5 or the button in the live zone) shows the presentation full screen on the screen of the main window. A mouse move shows a control bar and the button "Leave full screen". The bar hides after 2.5 seconds. The bar shows the number and the title of the song. This window has the focus and uses the same live keys. Esc or F5 ends the mode. ADR 0007.
 - The mouse wheel over the preview scrolls the presentation by two steps for each notch.
 - The renderer is one custom control. It draws the document tree with the theme, in the light or the dark colour set.
 - The text is continuous. Scroll moves are animated (about 250 ms) so that the congregation can follow.

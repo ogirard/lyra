@@ -33,20 +33,45 @@ public partial class LivePane : UserControl
         }
     }
 
-    // The box of slides and anchors takes the height that the other parts leave free, at least
-    // 96 px. Inside it, the list scrolls.
+    // The box with three anchors: three rows of 30 px, two gaps of 2 px, and 18 px for the frame.
+    private const double ThreeAnchorsHeight = 112;
+    private const double MinJumpHeight = 76;
+    private const double MinPreviewHeight = 90;
+
+    // The box of slides and anchors has room for three anchors. It grows up to the height that the
+    // other parts leave free, at least 76 px. Inside it, the list scrolls. In a low window, the preview gets smaller first, so that
+    // the buttons at the bottom stay in view.
     private void FitJumpBox()
     {
-        var used = 0.0;
-        for (var row = 0; row < 3; row++)
+        var rows = Root.RowDefinitions;
+        var box = JumpBox.IsVisible ? JumpBox.Margin.Top + JumpBox.Margin.Bottom : 0;
+        var rest =
+            Bounds.Height
+            - Root.Margin.Top
+            - Root.Margin.Bottom
+            - rows[0].ActualHeight
+            - rows[2].ActualHeight
+            - ControlsPanel.DesiredSize.Height
+            - box;
+        var preview = Math.Max(
+            MinPreviewHeight,
+            Math.Floor(rest - PreviewFrame.Margin.Top - (JumpBox.IsVisible ? MinJumpHeight : 0))
+        );
+        if (Math.Abs(PreviewFrame.MaxHeight - preview) >= 1)
         {
-            used += Root.RowDefinitions[row].ActualHeight;
+            PreviewFrame.MaxHeight = preview;
         }
-        used += ControlsPanel.DesiredSize.Height + JumpBox.Margin.Top + JumpBox.Margin.Bottom;
-        var free = Math.Max(96, Math.Floor(Root.Bounds.Height - used));
+        var free = Math.Max(MinJumpHeight, Math.Floor(rest - rows[1].ActualHeight));
         if (Math.Abs(JumpBox.MaxHeight - free) >= 1)
         {
             JumpBox.MaxHeight = free;
+        }
+        // The slides stand above the anchors, so a slide without anchors keeps the same height.
+        var slides = SlideRow.IsVisible ? SlideRow.Bounds.Height + JumpStack.Spacing : 0;
+        var min = Math.Min(free, ThreeAnchorsHeight + slides);
+        if (Math.Abs(JumpBox.MinHeight - min) >= 1)
+        {
+            JumpBox.MinHeight = min;
         }
     }
 }

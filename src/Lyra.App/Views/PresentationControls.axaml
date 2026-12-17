@@ -34,11 +34,23 @@
           <Border Classes="well" Padding="12,10" MinWidth="660">
             <StackPanel Spacing="8">
               <Grid ColumnDefinitions="*,Auto">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <TextBlock Classes="songIcon" FontSize="16" />
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <!-- The mark of the song, as in the song view: the note and the number. -->
+                  <Border Classes="songMark">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <TextBlock Classes="songIcon" FontSize="18" />
+                      <TextBlock
+                        Classes="number"
+                        Text="{Binding State.Song.Number}"
+                        FontSize="17"
+                      />
+                    </StackPanel>
+                  </Border>
                   <TextBlock
-                    Text="{Binding Title}"
+                    Text="{Binding State.Song.Title}"
                     Classes="h3"
+                    FontSize="18"
+                    VerticalAlignment="Center"
                     TextTrimming="CharacterEllipsis"
                     MaxWidth="520"
                   />
@@ -174,10 +186,24 @@
                 ToolTip.Tip="{l:Tr live.blankTip}"
                 l:KeyHints.Keys="B"
               >
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
-                  <TextBlock Text="{l:Tr live.blank}" />
-                </StackPanel>
+                <Panel>
+                  <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    IsVisible="{Binding !State.IsBlank}"
+                  >
+                    <TextBlock Classes="icon" Text="{StaticResource Icon.Blank}" />
+                    <TextBlock Text="{l:Tr live.blank}" />
+                  </StackPanel>
+                  <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    IsVisible="{Binding State.IsBlank}"
+                  >
+                    <TextBlock Classes="icon" Text="{StaticResource Icon.Unblank}" />
+                    <TextBlock Text="{l:Tr live.unblank}" />
+                  </StackPanel>
+                </Panel>
               </Button>
               <Button
                 Grid.Column="1"
@@ -187,7 +213,7 @@
                 ToolTip.Tip="{l:Tr live.controls.hideTip}"
                 l:KeyHints.Keys="C"
               >
-                <TextBlock Classes="icon" Text="{StaticResource Icon.Controls}" />
+                <TextBlock Classes="icon" Text="{StaticResource Icon.ControlsHide}" />
               </Button>
             </Grid>
             <!-- Full screen: leave it. In the normal window: switch to full screen. -->

@@ -84,7 +84,11 @@ One window, three zones. No tabs for the main tasks.
 - A switch with two or three fixed options (language, app mode, projector mode) is a segmented switch: all options are visible, the chosen one is filled. The homepage uses the same form.
 - A song has a mark: a note icon and the number on a warm ground. Lists show the note small in front of the number.
 - A soft picture lies behind the main window and the homepage (`design/backgrounds/bg-light.jpg`, `bg-dark.jpg`). A veil of the base colour (`surface-veil`) calms it. Panes and homepage cards are frosted glass (`surface-glass`), so the picture shines through a little.
-- The controls of full screen are acrylic: `surface-acrylic` over a soft copy of the song. The copy follows each draw of the song. The number and the title of the song stand at the top left on the same glass.
+- The live zone has two sections below the move buttons. "Style" holds the theme and the switch for light or dark (sun and moon). "Presentation" holds hide text, controls and stop. Each control is 36 px high. The phone remote has the same sections.
+- The icon of "hide text" is an empty projection screen, and the icon of "show text" is a screen with text. The icon of "controls" is a screen with a bar at the bottom, because it switches that bar.
+- The box of slides and anchors has room for three anchors, so that the buttons below keep their place from song to song. A song without anchors shows "No anchors" in the box.
+- In a low window, the preview of the live zone gets smaller, so that the buttons stay in view.
+- The controls of full screen are acrylic: `surface-acrylic` over a soft copy of the song. The copy follows each draw of the song. The bar names the song with its mark (note and number on a warm ground) and the title. Nothing covers the song text at the top.
 - A colour token with alpha uses the web form `#RRGGBBAA` in `tokens.json`. The generator writes `#AARRGGBB` for Avalonia.
 - A key cap has a border and a deeper bottom edge. A muted "+" separates the caps of a combination (`Ctrl` + `F`), a muted "/" separates alternatives.
 

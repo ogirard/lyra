@@ -34,13 +34,17 @@ Der Live-Bereich rechts zeigt eine Vorschau des Beamers. Darunter stehen die Ank
 Ein Anker ist eine Sprungmarke, zum Beispiel „Strophe 2“ oder „Refrain“. Klicke einen Anker an oder drücke seine Zahl.
 
 - Die Pfeile ganz links und ganz rechts wechseln zum Lied davor oder danach in der Liste. Darunter stehen die Namen dieser Lieder.
-- „Leer“ blendet den Text aus. Ein zweiter Klick zeigt ihn wieder.
-- „Hell“ und „Dunkel“ wechseln den Modus des Beamers.
-- „Beenden“ beendet die Präsentation.
 - Das Mausrad über der Vorschau scrollt den Text auf dem Beamer.
-- Über den drei Knöpfen unten wählst Du spontan ein anderes Theme für dieses Lied. Lyra speichert es nicht: Es gilt, bis Du Lyra schliesst. „Zurücksetzen“ lädt wieder das gespeicherte Theme.
 - Hat ein Lied viele Anker, scrollt ihre Liste. Im Vollbild scrollt die Reihe der Anker zur Seite. Der aktuelle Anker bleibt immer sichtbar.
-- „Steuerung“ schaltet die Steuerung im Vollbild ein oder aus. Ist sie aus, zeigt eine Mausbewegung unten in der Mitte nur den Knopf „Steuerung zeigen“.
+
+Unter „Style“ bestimmst Du das Aussehen:
+- Wähle spontan ein anderes Theme für dieses Lied. Lyra speichert es nicht: Es gilt, bis Du Lyra schliesst. Der runde Pfeil lädt wieder das gespeicherte Theme.
+- Sonne und Mond wählen den hellen oder dunklen Modus des Beamers.
+
+Unter „Präsentation“ steuerst Du, was zu sehen ist:
+- „Text aus“ blendet den Text aus. „Text ein“ zeigt ihn wieder.
+- „Steuerung“ schaltet die Leiste mit den Knöpfen im Vollbild ein oder aus. Ist sie aus, zeigt eine Mausbewegung unten in der Mitte nur den Knopf „Steuerung zeigen“.
+- „Beenden“ beendet die Präsentation.
 
 [keys] 1–9 :: Zum Anker springen
 [keys] Tab / Shift+Tab :: Nächster, voriger Anker
@@ -57,14 +61,14 @@ Während ein Lied live ist, wählst Du oben im Live-Bereich, wo es erscheint:
 - „Beamer“ (oder „Fenster“ ohne zweiten Bildschirm) zeigt das Lied im Beamer-Fenster. Das Fenster ohne Beamer zeigt bei einer Mausbewegung die gleichen Knöpfe wie das Vollbild. „Vollbild öffnen“ wechselt ins Vollbild.
 - „Aus“ schliesst das Fenster. Die Präsentation läuft im Live-Bereich weiter.
 - Der Punkt neben „Live“ leuchtet rot, solange ein Fenster das Lied zeigt. Ohne Lied ist er ein leerer Kreis.
-- „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Mit ihnen erscheint oben links die Liednummer. Eine feste Nummer oder einen Titel stellst Du im Theme ein.
+- „Vollbild“ zeigt das Lied auf diesem Bildschirm, wenn Du keinen Beamer hast. Unten erscheinen die Knöpfe, sobald Du die Maus bewegst. Die Leiste zeigt auch Nummer und Titel des Liedes. Eine feste Nummer oder einen Titel stellst Du im Theme ein.
 - Esc verlässt das Vollbild.
 
 [keys] F5 :: Vollbild auf diesem Bildschirm
 [keys] Esc :: Vollbild verlassen
 
 # Handy-Fernbedienung {#remote}
-Mit der Handy-Fernbedienung steuerst Du die Präsentation vom Handy aus. Das Handy zeigt die gleichen Knöpfe wie der Live-Bereich: Vorschau, Seiten, Anker, Scrollen, voriges und nächstes Lied, Theme, Leer, Hell oder Dunkel und Beenden. Du installierst keine App.
+Mit der Handy-Fernbedienung steuerst Du die Präsentation vom Handy aus. Das Handy zeigt die gleichen Knöpfe wie der Live-Bereich: Vorschau, Seiten, Anker, Scrollen, voriges und nächstes Lied, Theme, Hell oder Dunkel, Text aus, Steuerung und Beenden. Du installierst keine App.
 
 - Schalte die Fernbedienung in den Einstellungen ein, oder klicke auf das Handy oben rechts im Live-Bereich.
 - Beim ersten Start fragt Windows, ob Lyra im Netzwerk erreichbar sein darf. Erlaube es nur für private Netzwerke.

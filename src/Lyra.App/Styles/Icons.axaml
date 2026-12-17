@@ -32,8 +32,11 @@
   <x:String x:Key="Icon.Phone">&#xF5E0;</x:String>
   <x:String x:Key="Icon.Close">&#xF369;</x:String>
   <x:String x:Key="Icon.Stop">&#xF72A;</x:String>
-  <x:String x:Key="Icon.Blank">&#xE5F5;</x:String>
-  <x:String x:Key="Icon.Controls">&#xF587;</x:String>
+  <x:String x:Key="Icon.Blank">&#xE9D5;</x:String>
+  <x:String x:Key="Icon.Unblank">&#xF0395;</x:String>
+  <x:String x:Key="Icon.Controls">&#xE8AC;</x:String>
+  <x:String x:Key="Icon.ControlsHide">&#xE8AD;</x:String>
+  <x:String x:Key="Icon.ControlsShow">&#xE8AE;</x:String>
   <x:String x:Key="Icon.Song">&#xE851;</x:String>
   <x:String x:Key="Icon.Save">&#xF67F;</x:String>
   <x:String x:Key="Icon.Update">&#xF190;</x:String>

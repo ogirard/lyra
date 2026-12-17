@@ -9,7 +9,8 @@
     "FullScreen": "full_screen_maximize", "BackToWindow": "full_screen_minimize",
     "List": "text_bullet_list_ltr", "Library": "library", "History": "history",
     "Palette": "color", "Settings": "settings", "Help": "question_circle", "Phone": "phone",
-    "Close": "dismiss", "Stop": "stop", "Blank": "eye_off", "Controls": "options",
+    "Close": "dismiss", "Stop": "stop", "Blank": "projection_screen", "Unblank": "projection_screen_text",
+    "Controls": "panel_bottom", "ControlsHide": "panel_bottom_contract", "ControlsShow": "panel_bottom_expand",
     "Song": "music_note_1", "Save": "save", "Update": "arrow_sync", "More": "more_horizontal", "Reset": "arrow_reset",
     "Bold": "text_bold", "Italic": "text_italic", "Indent": "text_indent_increase_ltr",
     "Refrain": "arrow_repeat_all", "Aside": "info", "Anchor": "flag",
@@ -18,8 +19,9 @@
   "remote": {
     "prevSong": "previous", "nextSong": "next", "left": "arrow_left", "right": "arrow_right",
     "up": "chevron_up", "down": "chevron_down", "top": "arrow_upload", "end": "arrow_download",
-    "slide": "document", "blank": "eye_off", "sun": "weather_sunny", "moon": "weather_moon", "stop": "stop",
-    "controls": "options", "palette": "color", "full": "full_screen_maximize", "screen": "desktop"
+    "slide": "document", "blank": "projection_screen", "unblank": "projection_screen_text", "reset": "arrow_reset",
+    "sun": "weather_sunny", "moon": "weather_moon", "stop": "stop",
+    "controls": "panel_bottom", "full": "full_screen_maximize", "screen": "desktop"
   },
   "web": {
     "search": "search", "anchor": "flag", "palette": "color", "image": "image", "phone": "phone",

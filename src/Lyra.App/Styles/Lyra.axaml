@@ -318,6 +318,16 @@
     <Setter Property="Background" Value="{DynamicResource Lyra.AccentSoft}" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.TextStrong}" />
   </Style>
+  <!-- The sections "style" and "presentation" of the live zone: each control has the same height. -->
+  <Style Selector=":is(Control).even">
+    <Setter Property="Height" Value="36" />
+  </Style>
+  <Style Selector="Button.even, ToggleButton.even">
+    <Setter Property="Padding" Value="2,0" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
   <Style Selector="Border.kbd > TextBlock">
     <Setter Property="FontSize" Value="{StaticResource Lyra.Font.SizeXs}" />
     <Setter Property="Foreground" Value="{DynamicResource Lyra.TextQuiet}" />
@@ -397,6 +407,13 @@
     <Setter Property="Padding" Value="8,3" />
     <Setter Property="FontSize" Value="12" />
     <Setter Property="CornerRadius" Value="5" />
+  </Style>
+  <!-- Light or dark: two icons side by side. -->
+  <Style Selector="Button.seg.mode">
+    <Setter Property="Width" Value="38" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
   </Style>
   <Style Selector="Button.seg.on">
     <Setter Property="Background" Value="{DynamicResource Lyra.SurfaceRaised}" />
@@ -482,9 +499,10 @@
   </Style>
   <!-- An anchor in the live zone: one row each, the current one has an accent bar. -->
   <Style Selector="Button.anchorRow">
+    <Setter Property="Height" Value="30" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
-    <Setter Property="Padding" Value="12,6" />
+    <Setter Property="Padding" Value="12,0" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BorderThickness" Value="3,0,0,0" />
