@@ -25,6 +25,7 @@ from pathlib import Path
 APPS = {
     "lyra": ["/usr/local/bin/lyra", "update"],
     "blockwerk": ["/usr/local/bin/blockwerk", "update"],
+    "husiprofi": ["/usr/local/bin/husiprofi", "update"],
 }
 HOME = Path.home()
 TOKENS = Path(os.environ.get("DEPLOY_HOOK_TOKENS", HOME / ".config" / "deploy-hook"))

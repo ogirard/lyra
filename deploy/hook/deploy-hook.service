@@ -1,5 +1,5 @@
 [Unit]
-Description=Deploy hook for Lyra and Blockwerk (see docs/server-setup.md in the Lyra repo)
+Description=Deploy hook for Lyra, Blockwerk and Husi Profi (see docs/server-setup.md in the Lyra repo)
 After=network-online.target docker.service
 Wants=network-online.target
 
