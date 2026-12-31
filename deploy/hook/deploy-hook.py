@@ -28,6 +28,7 @@ APPS = {
     "husiprofi": ["/usr/local/bin/husiprofi", "update"],
     "speed": ["/usr/local/bin/speed", "update"],
     "kontor": ["/usr/local/bin/kontor", "update"],
+    "familiegirard": ["/usr/local/bin/familiegirard", "update"],
 }
 HOME = Path.home()
 TOKENS = Path(os.environ.get("DEPLOY_HOOK_TOKENS", HOME / ".config" / "deploy-hook"))
