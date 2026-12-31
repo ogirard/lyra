@@ -30,6 +30,7 @@ APPS = {
     "kontor": ["/usr/local/bin/kontor", "update"],
     "familiegirard": ["/usr/local/bin/familiegirard", "update"],
     "minecraft": ["/usr/local/bin/minecraft", "update"],
+    "biblio": ["/usr/local/bin/biblio", "update"],
 }
 HOME = Path.home()
 TOKENS = Path(os.environ.get("DEPLOY_HOOK_TOKENS", HOME / ".config" / "deploy-hook"))
