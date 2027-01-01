@@ -34,6 +34,7 @@ APPS = {
     "learn-jazz-piano": ["/usr/local/bin/learn-jazz-piano", "update"],
     "animal-world": ["/usr/local/bin/animal-world", "update"],
     "world-explorer": ["/usr/local/bin/world-explorer", "update"],
+    "agenda": ["/usr/local/bin/agenda", "update"],
 }
 HOME = Path.home()
 TOKENS = Path(os.environ.get("DEPLOY_HOOK_TOKENS", HOME / ".config" / "deploy-hook"))
