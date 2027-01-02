@@ -2,6 +2,11 @@
 
 Newest entry first.
 
+## 2027-01-02 – Mark the deploy hook as replaced
+
+- Pi `rasparis`: the agent of the App Platform took over the deploy hook. Addresses, port and tokens are the same.
+- Added a note to `docs/server-setup.md`. The old service is off.
+
 ## 2026-12-17 – Release 1.3.1
 
 - VERSION 1.3.1 and the release notes.

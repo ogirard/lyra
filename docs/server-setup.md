@@ -7,7 +7,7 @@ This runbook sets up the Lyra web site on the Raspberry Pi `rasparis` (arm64, Do
 - DNS: `lyra.familiegirard.ch` is a CNAME to `fam-girard-fuchur.asuscomm.com`.
 - Caddy: the block `lyra.familiegirard.ch` in `/etc/caddy/Caddyfile` sends requests to `localhost:8090`. It shows a placeholder page when the container does not run.
 - The folder `~/lyra` holds `docker-compose.yml`. The command `/usr/local/bin/lyra` and the timer `lyra-update.timer` are installed.
-- The deploy hook `deploy-hook.service` runs. Caddy sends `/hooks/*` of the Lyra and the Blockwerk site to it.
+- The deploy hook `deploy-hook.service` runs (replaced on 2027-01-02, see [Deploy hook](#deploy-hook)). Caddy sends `/hooks/*` of the Lyra and the Blockwerk site to it.
 
 ## First setup
 
@@ -43,6 +43,10 @@ This runbook sets up the Lyra web site on the Raspberry Pi `rasparis` (arm64, Do
    ```
 
 ## Deploy hook
+
+> **Replaced on 2027-01-02.** The agent of the App Platform (`app-platform-agent.service`) now serves the same addresses on the same port. It uses the same tokens, so the release workflow of Lyra is unchanged.
+>
+> Do not install or start `deploy-hook.service`. Both services use port 9010. The steps for the tokens and for Caddy below are still valid. The rest of this section describes the old service.
 
 The release workflows of Lyra and Blockwerk update the Pi through a small service ([ADR 0006](adr/0006-a-release-updates-the-pi-through-a-deploy-hook.md)).
 
